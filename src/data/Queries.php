@@ -21,4 +21,25 @@ function getProductsByCategory($conn, $category) {
     $result = $conn->query($sql);
     return $result;
 }
+// 1. Function to Add a new product (Member 6 - Task 1)
+function addProduct($conn, $name, $category, $description, $price, $stock, $imageName) {
+    $sql = "INSERT INTO products (product_name, category, description, price, stock, image) 
+            VALUES ('$name', '$category', '$description', $price, $stock, '$imageName')";
+    return $conn->query($sql);
+}
+
+// 2. Function to Delete a product (Member 6 - Task 2)
+function deleteProduct($conn, $id) {
+    $sql = "DELETE FROM products WHERE product_id = $id";
+    return $conn->query($sql);
+}
+
+// 3. Function to Update product details (Member 6 - Task 1)
+function updateProduct($conn, $id, $name, $category, $description, $price, $stock, $imageName) {
+    $sql = "UPDATE products SET 
+            product_name='$name', category='$category', description='$description', 
+            price=$price, stock=$stock, image='$imageName' 
+            WHERE product_id=$id";
+    return $conn->query($sql);
+}
 ?>
