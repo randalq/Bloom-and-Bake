@@ -33,6 +33,8 @@ CREATE TABLE products (
     price DECIMAL(10,2) NOT NULL,
     stock INT NOT NULL,
     image VARCHAR(255) NOT NULL
+    admin_id INT,
+    FOREIGN KEY (admin_id) REFERENCES customers(admin_id)
 );
 
 -- =========================
@@ -45,6 +47,7 @@ CREATE TABLE orders (
     order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     order_status VARCHAR(50) DEFAULT 'Pending',
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    FOREIGN KEY (admin_id) REFERENCES customers(admin_id)
 );
 
 -- =========================
