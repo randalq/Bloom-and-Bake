@@ -32,7 +32,7 @@ CREATE TABLE products (
     description TEXT,
     price DECIMAL(10,2) NOT NULL,
     stock INT NOT NULL,
-    image VARCHAR(255) NOT NULL
+    image VARCHAR(255) NOT NULL,
     admin_id INT,
     FOREIGN KEY (admin_id) REFERENCES customers(admin_id)
 );
