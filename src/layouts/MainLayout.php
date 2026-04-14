@@ -1,7 +1,11 @@
+
+
 <?php 
+// Member : Shaden ALqahtani
 //This is the PHP opening tag.
 //It allows us to write server-side logic later 
 // Right now it’s empty, but it's prepared for future functionality
+
 function renderHeader($title) {
 ?>
 
@@ -19,7 +23,7 @@ function renderHeader($title) {
    <!-- 
     This is the Header section.
     Its goal is to provide navigation and branding.
-    - The website name (Bloom & Bake)
+    - Our website name (Bloom & Bake)
     - Navigation menu to move between pages
     - Cart icon and checkout link for shopping functionality
     -->
@@ -54,15 +58,12 @@ function renderFooter() {
     <p> Hand picked flowers and delicious cakes for your loved ones in KSA.</p>
 
  <!-- 
-    Each "product" div represents a single item.
-    It includes:
-    - Image of the product
-    - Product name
-    - Price
-    - Button to view more details
+    Each product div represents a single item, It includes:
+     Image ,Product's name, Price ,Button to view more details
     Goal: give users a quick overview and allow navigation to detailed pages
     -->
 
+    <!--This section below display diffierent types of flowers. -->
     <div class="product">
         <img src="rose_bouquet.jpg" alt="Red Rose Bouquet">
         <h3>Red Rose Bouquet</h3>
@@ -84,7 +85,10 @@ function renderFooter() {
         <button onclick="window.location.href='product-sunflowers.php'">View Details</button>
     </div>
 
-
+ <!-- 
+    These sections below display different cake options.
+    Goal: provide variety of products for users to choose from.
+    -->
 
     <div class="product">
         <div class="product">
@@ -95,10 +99,6 @@ function renderFooter() {
         </div>
     </div>
 
-  <!-- 
-    These sections display different cake options.
-    Goal: provide variety of products for users to choose from.
-    -->
    
  <div class="product">
         <img src="vanilla_cake.jpg" alt="Vanilla Cake">
@@ -115,8 +115,8 @@ function renderFooter() {
     </div>
 </main>
 
-<!-- 
-This is the Footer section.
+<!--
+ This is the Footer section.
 The goal is to show basic information like:
 - Copyright
 - Branding
@@ -125,10 +125,12 @@ It appears at the bottom of the page.
 -->
 
 <footer>
-    <p>&copy 2026 Bloom & Bake Gift Shop | Follow us on social media!</p>
+    <p> &copy 2026 Bloom & Bake Gift Shop | Follow us on social media! </p>
 </footer>
 
 </body>
 </html>
+
+<?php
 }
 ?>

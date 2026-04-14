@@ -1,4 +1,5 @@
 <?php
+// Member: Shaden Alqahtani
 // This page introduces the website and shows featured products.
 
 include 'MainLayout.php';

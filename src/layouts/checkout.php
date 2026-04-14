@@ -1,4 +1,5 @@
 <?php
+// Member: Shaden Alqahtani
 // CHECKOUT PAGE:
 // Simulates order summary.
 
