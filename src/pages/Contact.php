@@ -3,7 +3,7 @@
 // CONTACT PAGE:
 // Allows users to reach out.
 
-include 'MainLayout.php';
+include '../layouts/MainLayout.php';
 renderHeader("Contact");
 ?>
 

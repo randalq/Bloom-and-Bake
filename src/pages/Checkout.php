@@ -3,7 +3,7 @@
 // CHECKOUT PAGE:
 // Simulates order summary.
 
-include 'MainLayout.php';
+include '../layouts/MainLayout.php';
 renderHeader("Checkout");
 ?>
 

@@ -3,7 +3,7 @@
 // CAKES PAGE:
 // Displays cake products.
 
-include 'MainLayout.php';
+include '../layouts/MainLayout.php';
 renderHeader("Cakes");
 ?>
 

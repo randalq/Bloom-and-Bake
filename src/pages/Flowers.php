@@ -3,7 +3,7 @@
 // FLOWERS PAGE:
 // Displays all flower products.
 
-include 'MainLayout.php';
+include '../layouts/MainLayout.php';
 renderHeader("Flowers");
 ?>
 

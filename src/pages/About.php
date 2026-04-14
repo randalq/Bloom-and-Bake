@@ -3,7 +3,7 @@
 // ABOUT PAGE:
 // Provides information about the business.
 
-include 'MainLayout.php';
+include '../layouts/MainLayout.php';
 renderHeader("About Us");
 ?>
 
