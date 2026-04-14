@@ -34,7 +34,7 @@ CREATE TABLE products (
     stock INT NOT NULL,
     image VARCHAR(255) NOT NULL,
     admin_id INT,
-    FOREIGN KEY (admin_id) REFERENCES customers(admin_id)
+    FOREIGN KEY (admin_id) REFERENCES admin(admin_id)
 );
 
 -- =========================
@@ -43,11 +43,12 @@ CREATE TABLE products (
 CREATE TABLE orders (
     order_id INT AUTO_INCREMENT PRIMARY KEY,
     customer_id INT NOT NULL,
+    admin_id INT,  
     total_price DECIMAL(10,2) NOT NULL,
     order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     order_status VARCHAR(50) DEFAULT 'Pending',
-    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
-    FOREIGN KEY (admin_id) REFERENCES customers(admin_id)
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+    FOREIGN KEY (admin_id) REFERENCES admin(admin_id)  
 );
 
 -- =========================
@@ -75,7 +76,25 @@ CREATE TABLE payments (
     payment_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
-
+-- =========================
+-- Table: cart 
+-- =========================
+CREATE TABLE cart (
+    cart_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+-- =========================
+-- Table: cart_items 
+-- =========================
+CREATE TABLE cart_items (
+    cart_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    cart_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    FOREIGN KEY (cart_id) REFERENCES cart(cart_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
 -- =========================
 -- Initial Data: admin
 -- =========================
