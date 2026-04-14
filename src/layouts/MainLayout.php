@@ -2,6 +2,7 @@
 //This is the PHP opening tag.
 //It allows us to write server-side logic later 
 // Right now it’s empty, but it's prepared for future functionality
+function renderHeader($title) {
 ?>
 
 <!DOCTYPE html>
@@ -9,7 +10,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flower & Cake Gift Shop</title>
+    <title><?= $title ?></title>
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -37,7 +38,11 @@
             <a href="checkout.php" class="checkout-link">Checkout</a>
         </div>
     </header>
-  
+    <?php
+}
+
+function renderFooter() {
+?>
 <!-- 
     This is the Main section.
     It contains the main content of the page.
@@ -120,9 +125,10 @@ It appears at the bottom of the page.
 -->
 
 <footer>
-    <p>© 2024 Bloom & Bake Gift Shop | Follow us on social media!</p>
+    <p>&copy 2026 Bloom & Bake Gift Shop | Follow us on social media!</p>
 </footer>
 
 </body>
 </html>
-
+}
+?>
