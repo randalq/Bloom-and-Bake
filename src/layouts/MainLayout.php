@@ -19,7 +19,7 @@ function renderHeader($title) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Dynamic title based on page -->
+    <!-- Dynamic title based on page -->
     <title><?= $title ?></title>
     <link rel="stylesheet" href="/src/assets/Style.css">
 
@@ -27,31 +27,8 @@ function renderHeader($title) {
 
 <body>
 
-<!-- 
-HEADER SECTION:
- goal is to provide branding and navigation.
-- Website name (Bloom & Bake)
-- Navigation menu to move between pages
-- Cart icon with checkout link
--->
-
-<header>
-    <h1>Bloom & Bake</h1>
-
-    <nav>
-        <!-- Navigation links (fixed paths to match project structure) -->
-        <a href="/src/pages/HomePage.php">Home</a>
-        <a href="/src/pages/Flowers.php">Flowers</a>
-        <a href="/src/pages/Cakes.php">Cakes</a>
-        <a href="/src/pages/About.php">About</a>
-        <a href="/src/pages/Contact.php">Contact</a>
-    </nav>
-
-    <div class="cart-icon">
-        🛒
-        <a href="/src/pages/Checkout.php" class="checkout-link">Checkout</a>
-    </div>
-</header>
+<!-- Navbar component included here to reuse it across all pages -->
+<?php include '../components/Navbar.php'; ?>
 
 <?php
 }

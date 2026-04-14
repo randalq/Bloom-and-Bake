@@ -1,27 +1,36 @@
 <?php
 // Member: Shaden Alqahtani
 // CONTACT PAGE:
-// Allows users to reach out.
+// Allows users to contact via email or WhatsApp directly.
 
 include '../layouts/MainLayout.php';
 renderHeader("Contact");
 ?>
 
 <main>
-    <h2>Contact Us</h2>
-<!--اضيف روابط تودي لصفحه الايميل والواتس --> 
-    <form>
-        <label>Name:Bloom</label><br>
-        <input type="text"><br><br>
+    <h2> Contact Us </h2>
+    <p> Feel free to reach out to us anytime :) </p>
 
-        <label>Email: </label><br>
-        <input type="email"><br><br>
+    <!-- EMAIL -->
+    <div class="contact-item">
+        <span>📧</span>
+        <a href="mailto:Bloom&Bake@gmail.com">Bloom&Bake@gmail.com</a>
+    </div>
 
-        <label>Message:</label><br>
-        <textarea></textarea><br><br>
+    <!-- WHATSAPP -->
+    <div class="contact-item">
+        <span>💬</span>
+        <a href="https://wa.me/966548929263" target="_blank">
+            Chat with us on WhatsApp
+        </a>
+    </div>
 
-        <button type="submit">Send</button>
-    </form>
+    <!-- SOCIAL -->
+    <div class="contact-item">
+        <span>📷</span>
+        <a href="https://instagram.com/" target="_blank">Instagram</a>
+    </div>
+
 </main>
 
 <?php renderFooter(); ?>
