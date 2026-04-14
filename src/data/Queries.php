@@ -21,7 +21,7 @@ function getProductsByCategory($conn, $category) {
     $result = $conn->query($sql);
     return $result;
 }
-// 1. Function to Add a new product (Member 6 - Task 1)
+
 function addProduct($conn, $name, $category, $description, $price, $stock, $imageName) {
     $sql = "INSERT INTO products (product_name, category, description, price, stock, image) 
             VALUES ('$name', '$category', '$description', $price, $stock, '$imageName')";
