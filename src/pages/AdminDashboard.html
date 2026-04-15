@@ -1,26 +1,46 @@
 <!--
-    Student: Dema Alghamdi
-    Purpose: Static admin dashboard page.
+    Name: Dema Alghamdi
+    Purpose: Displays the main admin dashboard with navigation 
+    to Users, Orders, and Products pages.
 -->
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../assets/Style.css">
 </head>
 <body>
+    <main class="dashboard-page">
+        <header class="dashboard-header">
+            <div class="dashboard-header-text">
+                <h1>Welcome, Admin</h1>
+                <p>Bloom &amp; Bake Admin Panel</p>
+            </div>
 
-<h2>Admin Dashboard</h2>
+            <div class="dashboard-header-action">
+                <a href="Login.html" class="logout-button">Logout</a>
+            </div>
+        </header>
 
-<p>Welcome Admin</p>
+        <section class="dashboard-sections">
+            <a href="Users.html" class="dashboard-card">
+                <div class="card-icon"></div>
+                <h2>Users</h2>
+            </a>
 
-<ul>
-    <li><a href="#">Add Product</a></li>
-    <li><a href="#">Modify Product</a></li>
-    <li><a href="#">Delete Product</a></li>
-</ul>
+            <a href="Orders.html" class="dashboard-card">
+                <div class="card-icon"></div>
+                <h2>Orders</h2>
+            </a>
 
-<a href="Login.html">Logout</a>
-
+            <a href="Products.html" class="dashboard-card">
+                <div class="card-icon"></div>
+                <h2>Products</h2>
+            </a>
+        </section>
+    </main>
 </body>
 </html>
