@@ -5,7 +5,7 @@
 ?>
 
 <!-- 
-HEADER SECTION:
+Header Section:
  goal is to provide branding and navigation.
 - Website name (Bloom & Bake)
 - Navigation menu to move between pages

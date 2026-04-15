@@ -1,6 +1,5 @@
 <?php 
 // Member : Shaden ALqahtani
-// This is the PHP layout file.
 // It is used to avoid repeating header and footer in every page.
 // The goal is to keep the design consistent across all pages.
 
@@ -10,12 +9,6 @@ function renderHeader($title) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- 
-    HEAD SECTION:
-    This section defines the page settings.
-    The goal is to control how the page appears in the browser.
-    -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -37,12 +30,12 @@ function renderFooter() {
 ?>
 
 <!-- 
-FOOTER SECTION:
+Footer Section:
 The goal is to show basic information such as:
 - Copyright
 - Branding
 - Social media reference
-appears at the bottom of every page.
+Appears at the bottom of every page.
 -->
 
 <footer>

@@ -25,7 +25,7 @@ renderHeader("Contact");
         </a>
     </div>
 
-    <!-- SOCIAL -->
+    <!-- SOCIAL-->
     <div class="contact-item">
         <span>📷</span>
         <a href="https://instagram.com/" target="_blank">Instagram</a>
