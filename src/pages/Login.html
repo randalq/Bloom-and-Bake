@@ -1,0 +1,43 @@
+<!--
+    Student: Dema Alghamdi
+    Purpose: Login page for both admin and customer.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <script>
+        function loginUser() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            // Static check (simulate admin login)
+            if (username === "admin1" && password === "12345") {
+                window.location.href = "AdminDashboard.html";
+            } 
+            else {
+                // Any other user = customer (you can change later)
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Login</h2>
+
+<form onsubmit="return false;">
+    <label>Username:</label><br>
+    <input type="text" id="username" placeholder="Enter username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password" placeholder="Enter password"><br><br>
+
+    <button type="button" onclick="loginUser()">Login</button>
+</form>
+
+</body>
+</html>
