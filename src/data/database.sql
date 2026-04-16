@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 15, 2026 at 10:16 AM
+-- Generation Time: Apr 17, 2026 at 12:27 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -30,17 +30,22 @@ SET time_zone = "+00:00";
 CREATE TABLE `admin` (
   `admin_id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL
+  `password` varchar(255) NOT NULL,
+  `email` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `admin`
 --
 
-INSERT INTO `admin` (`admin_id`, `username`, `password`) VALUES
-(223000, 'admin1', '12345'),
-(223111, 'admin2', '1111'),
-(223222, 'admin3', '1212');
+INSERT INTO `admin` (`admin_id`, `username`, `password`, `email`) VALUES
+(223000, 'Muneera', '12345', 'Muneera@example.com'),
+(223111, 'Shaden', '1111', 'Shaden@example.com'),
+(223222, 'Ranad', '1212', 'Ranad@example.com'),
+(223333, 'Layan', '121233', 'Layan@example.com'),
+(223444, 'Reema', '5544212', 'Reema@example.com'),
+(223555, 'Dema', '667732', 'Dema@example.com'),
+(223666, 'Renad', '656542', 'Renad@example.com');
 
 -- --------------------------------------------------------
 
@@ -75,6 +80,7 @@ CREATE TABLE `cart_items` (
 CREATE TABLE `customers` (
   `customer_id` int(11) NOT NULL,
   `customer_name` varchar(100) NOT NULL,
+  `Password` varchar(255) NOT NULL,
   `customer_phone` varchar(20) NOT NULL,
   `customer_email` varchar(100) DEFAULT NULL,
   `customer_address` varchar(255) NOT NULL
@@ -223,7 +229,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `admin`
 --
 ALTER TABLE `admin`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=223223;
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=223667;
 
 --
 -- AUTO_INCREMENT for table `cart`
