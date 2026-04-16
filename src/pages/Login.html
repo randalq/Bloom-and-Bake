@@ -1,6 +1,6 @@
 <!--
     Name: Dema Alghamdi
-    Purpose: Displays the login page for admin and users and redirects to the dashboard.
+    Purpose: Displays the login page for costumer and admin and redirects to admin dashboard if correct credentials are entered.
 -->
 
 <!DOCTYPE html>
@@ -10,12 +10,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bloom &amp; Bake - Login</title>
     <link rel="stylesheet" href="../assets/Style.css">
+
+    <script>
+        function loginUser(event) {
+            event.preventDefault();
+
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (username === "admin1" && password === "12345") {
+                window.location.href = "AdminDashboard.html";
+            } else {
+                alert("Invalid username or password");
+            }
+        }
+    </script>
 </head>
+
 <body>
     <main class="login-page">
         <section class="login-card">
-            <div class="login-logo">
-                <img src="../images/Bloom&Bake.jpg" alt="Bloom&amp;Bake">
+            <div class="blom&amp;bake-logo">
+                <img src="../Images/Blom&Bake.jpg" alt="Bloom and Bake Logo">
             </div>
 
             <div class="login-header">
@@ -23,10 +39,10 @@
                 <h2>Login</h2>
             </div>
 
-            <form class="login-form" action="AdminDashboard.html">
+            <form class="login-form" onsubmit="loginUser(event)">
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter username">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username">
                 </div>
 
                 <div class="form-group">
