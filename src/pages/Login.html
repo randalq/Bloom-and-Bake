@@ -1,43 +1,42 @@
 <!--
-    Student: Dema Alghamdi
-    Purpose: Login page for both admin and customer.
+    Name: Dema Alghamdi
+    Purpose: Displays the login page for admin and users and redirects to the dashboard.
 -->
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
-
-    <script>
-        function loginUser() {
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
-
-            // Static check (simulate admin login)
-            if (username === "admin1" && password === "12345") {
-                window.location.href = "AdminDashboard.html";
-            } 
-            else {
-                // Any other user = customer (you can change later)
-                window.location.href = "index.html";
-            }
-        }
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom &amp; Bake - Login</title>
+    <link rel="stylesheet" href="../assets/Style.css">
 </head>
-
 <body>
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-logo">
+                <img src="../images/Bloom&Bake.jpg" alt="Bloom&amp;Bake">
+            </div>
 
-<h2>Login</h2>
+            <div class="login-header">
+                <h1>Bloom &amp; Bake</h1>
+                <h2>Login</h2>
+            </div>
 
-<form onsubmit="return false;">
-    <label>Username:</label><br>
-    <input type="text" id="username" placeholder="Enter username"><br><br>
+            <form class="login-form" action="AdminDashboard.html">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter username">
+                </div>
 
-    <label>Password:</label><br>
-    <input type="password" id="password" placeholder="Enter password"><br><br>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password">
+                </div>
 
-    <button type="button" onclick="loginUser()">Login</button>
-</form>
-
+                <button type="submit">Login</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>
