@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
+</head>
+
+<body>
+
+
+    <header>
+        <h1>Bloom & Bake</h1>
+        <nav>
+            <a href="HomePage.html" class="active">Home</a>
+            <a href="Flowers.html">Flowers</a>
+            <a href="Cakes.html">Cakes</a>
+        </nav>
+        <div class="cart-icon"> 🛒
+            <a href="Checkout.html">Checkout</a>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <section class="checkout-header">
+            <p class="checkout-tag">🛒 Your selected items</p>
+            <h1>Checkout</h1>
+            <p class="checkout-subtitle">Review your order before purchase.</p>
+        </section>
+
+        <section class="checkout-layout">
+            <div class="checkout-table-box">
+                <table class="cart-table">
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Remove</th>
+                    </tr>
+
+
+                    <tr>
+                        <td class="product-info">
+                            <img src="../assets/images/flower-1.jpeg" alt="Blush Garden Bouquet">
+                            <span>Blush Garden Bouquet</span>
+                        </td>
+                        <td>180 SAR</td>
+                        <td>
+                            <input type="number" value="1" min="1" class="qty-input">
+                            <button class="update-btn small-btn">Update</button>
+                        </td>
+                        <td>180 SAR</td>
+                        <td>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td class="product-info">
+                            <img src="../assets/images/cake-1.jpeg" alt="Birthday Drip Cake">
+                            <span>Birthday Drip Cake</span>
+                        </td>
+                        <td>120 SAR</td>
+                        <td>
+                            <input type="number" value="2" min="1" class="qty-input">
+                            <button class="update-btn small-btn">Update</button>
+                        </td>
+                        <td>240 SAR</td>
+                        <td>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+
+            <!-- Summary -->
+            <aside class="summary-card">
+                <h2>Order Summary</h2>
+                <p>Total Items: <span>3</span></p>
+                <p>Total Price: <span>420 SAR</span></p>
+
+                <div class="summary-buttons">
+                    <div class="left-buttons">
+                        <a href="Cakes.html" class="continue-btn">Continue Shopping</a>
+                        <button class="clear-btn">Delete All</button>
+                    </div>
+
+                    <div class="right-buttons">
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+    <script>
+        // This part is or Login check
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            alert("You must login before checkout!");
+            window.location.href = "Login.html";
+        }
+    </script>
+
+    <footer>
+        <nav class="footer-links">
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+        <p>&copy 2026 Bloom & Bake Gift Shop | Follow us on social media!</p>
+    </footer>
+
+</body>
+
+</html>
