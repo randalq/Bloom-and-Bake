@@ -1,0 +1,80 @@
+<!-- Member: Shaden Alqahtani -->
+<!-- 
+Header Section:
+goal is to provide branding and navigation.
+- Website name (Bloom & Bake)
+- Navigation menu to move between pages
+- Cart icon with checkout link
+-->
+
+<header>
+    <h1>Bloom & Bake</h1>
+
+    <nav>
+        <a href="HomePage.html">Home</a>
+        <a href="Flowers.html">Flowers</a>
+        <a href="Cakes.html">Cakes</a>
+    </nav>
+
+    <div class="cart-icon"> 🛒
+        <a href="Checkout.html">Checkout</a>
+    </div>
+    <!-- 
+Header Section:
+goal is to provide branding and navigation.
+- Website name (Bloom & Bake)
+- Navigation menu to move between pages
+- Cart icon with checkout link
+-->
+
+    <header>
+        <h1>Bloom & Bake</h1>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Flowers.html">Flowers</a>
+            <a href="Cakes.html">Cakes</a>
+        </nav>
+
+        <div class="cart-icon"> 🛒
+            <a href="Checkout.html">Checkout</a>
+        </div>
+
+        <div class="login-link">
+            <a href="Login.html" id="authLink">Login</a>
+        </div>
+    </header>
+
+    <!-- 
+    Authentication Link:
+    goal is to allow the user to login or logout.
+    - Shows "Login" if user is not logged in
+    - Changes to "Logout" after successful login
+    -->
+    <div class="login-link">
+        <a href="Login.html" id="authLink">Login</a>
+    </div>
+</header>
+
+<!-- 
+Authentication Script:
+goal is to control login state using localStorage.
+- Checks if user is logged in
+- Changes link text from Login to Logout
+- Handles logout action and redirects user
+-->
+<script>
+    const authLink = document.getElementById("authLink");
+
+    // Check login state
+    if (localStorage.getItem("isLoggedIn") === "true") {
+        authLink.textContent = "Logout";
+        authLink.href = "#";
+
+        authLink.onclick = function() {
+            localStorage.removeItem("isLoggedIn");
+            alert("Logged out successfully");
+            window.location.href = "HomePage.html";
+        };
+    }
+</script>
