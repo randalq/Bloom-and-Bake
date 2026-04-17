@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 17, 2026 at 12:27 AM
+-- Generation Time: Apr 17, 2026 at 12:08 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -45,7 +45,8 @@ INSERT INTO `admin` (`admin_id`, `username`, `password`, `email`) VALUES
 (223333, 'Layan', '121233', 'Layan@example.com'),
 (223444, 'Reema', '5544212', 'Reema@example.com'),
 (223555, 'Dema', '667732', 'Dema@example.com'),
-(223666, 'Renad', '656542', 'Renad@example.com');
+(223666, 'Renad', '656542', 'Renad@example.com'),
+(223777, 'Rand', '676788', 'Rand@example.com');
 
 -- --------------------------------------------------------
 
@@ -152,12 +153,22 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`product_id`, `product_name`, `category`, `description`, `price`, `stock`, `image`, `admin_id`) VALUES
-(226, 'Tulip Basket', 'Flowers', 'Mixed tulip basket', 150.00, 8, 'tulip_basket.jpg', 223111),
-(337, 'Sunflower Box', 'Flowers', 'Bright sunflower arrangement', 110.00, 7, 'sunflower_box.jpg', 223000),
-(553, 'Chocolate Cake', 'Cakes', 'Chocolate cream cake', 95.00, 675, 'chocolate_cake.jpg', 223111),
-(554, 'Vanilla Cake', 'Cakes', 'Vanilla birthday cake', 85.00, 5, 'vanilla_cake.jpg', 223000),
-(778, 'Red Rose Bouquet', 'Flowers', 'Fresh bouquet of red roses', 120.00, 10, 'rose_bouquet.jpg', 223000),
-(887, 'Strawberry Cake', 'Cakes', 'Fresh strawberry cake', 105.00, 999, 'strawberry_cake.jpg', 223222);
+(226, 'Caramel Wedding Cake', 'Cakes', 'A delicious wedding cake for your special day', 650.00, 8, 'Caramel Wedding Cake.jpg', 223111),
+(337, 'Carrot Cake', 'Cakes', 'A delicious carrot cake for any celebration.\r\n\r\n', 160.00, 7, 'Carrot Cake.jpg', 223000),
+(521, 'Red Roses Bouquet\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion.', 150.00, 4, 'Red Roses Bouquet.jpg\r\n', 223111),
+(528, 'Soft Lily Vase\r\n', 'Flowers', 'Elegant lily arrangement, timeless beauty', 360.00, 5, 'Soft Lily Vase.jpg', 223555),
+(543, 'Blush Peony Bouquet\r\n', 'Flowers', 'Beautiful blush peonies in a lovely bouquet', 220.00, 7, 'Blush Peony Bouquet.jpg\r\n', 223333),
+(553, 'Red Velvet Cake\r\n', 'Cakes', 'A delicious red velvet cake for your special day', 150.00, 6, 'Red Velvet Cake.jpg', 223111),
+(554, 'Birthday Cake', 'Cakes', 'A delicious birthday cake for any celebration', 150.00, 5, 'Birthday Cake.jpg', 223000),
+(564, 'Pink Rose Garden Bouquet\r\n', 'Flowers', 'Freshly cut pink roses in a elegant bouquet', 540.00, 7, 'Pink Rose Garden Bouquet.jpg\r\n', 223444),
+(566, 'Pastel Garden Vase\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion.\r\n\r\n', 340.00, 8, 'Pastel Garden Vase.jpg\r\n', 223333),
+(568, 'Spring Delight Bouquet\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion', 330.00, 8, 'Spring Delight Bouquet.jpg\r\n', 223444),
+(577, 'Peach Blossom Vase\r\n', 'Flowers', 'Elegant peach blossom arrangement, timeless beauty', 670.00, 6, 'Peach Blossom Vase.jpg\r\n', 223222),
+(579, 'Soft Floral Vase\r\n', 'Flowers', 'A delightful floral arrangement', 180.00, 8, 'Soft Floral Vase.jpg\r\n', 223000),
+(778, 'Bow Cake\r\n', 'Cakes', 'A delicious bow cake for any celebration\r\n\r\n', 150.00, 10, 'Bow Cake\r\n.jpg', 223000),
+(787, 'Kids Cake', 'Cakes', 'Bright and cheerful, perfect for kids\' parties', 195.00, 5, 'Kids Cake.jpg', 223555),
+(887, 'Chocolate Cake', 'Cakes', 'A delicious chocolate cake for any celebration', 220.00, 9, 'Chocolate Cake.jpg', 223222),
+(999, 'Fruit Cake', 'Cakes', 'A delicious fruit cake for any celebration', 170.00, 7, 'Fruit Cake.jpg', 223444);
 
 --
 -- Indexes for dumped tables
@@ -229,7 +240,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `admin`
 --
 ALTER TABLE `admin`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=223667;
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=223778;
 
 --
 -- AUTO_INCREMENT for table `cart`
@@ -271,7 +282,7 @@ ALTER TABLE `payments`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=888;
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1000;
 
 --
 -- Constraints for dumped tables
