@@ -1,8 +1,4 @@
 /* Members: Layan Almesfer , Reema Alghamdi , Renad Alqahtani */
-
-
-/*Reset & Base*/
-
 :root {
     --bg-color: #f1efed;
     --primary-color: #b88f7d;
@@ -27,7 +23,7 @@ body {
 }
 
 
-/*Header & Navigation*/
+/*Header & Nav*/
 
 header {
     width: 100%;
@@ -97,9 +93,8 @@ header nav a.active {
     height: 22px;
     object-fit: contain;
     display: block;
-    /* Removes weird spacing at the bottom of images */
     opacity: 0.8;
-    /* Optional: Softens the image slightly to match the text color */
+
     transition: opacity 0.3s ease;
 }
 
@@ -107,18 +102,11 @@ header nav a.active {
     opacity: 1;
 }
 
-
-/* Add this under your Header & Navigation section */
-
 .header-actions {
     display: flex;
     align-items: center;
     gap: 2rem;
-    /* Controls the space between Cart and Login */
 }
-
-
-/* Resetting the login link to look like a standard nav link */
 
 .login-link {
     font-size: 1rem;
@@ -126,7 +114,6 @@ header nav a.active {
     text-decoration: none;
     transition: color 0.3s;
     text-transform: capitalize;
-    /* Removes the all-caps look */
 }
 
 .login-link:hover {
@@ -134,18 +121,14 @@ header nav a.active {
 }
 
 
-/* Add this right below your .cart-icon styles */
-
 .user-icon {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    /* Matches the gap used in the cart-icon */
 }
 
 .user-icon img {
     width: 20px;
-    /* Adjust this size if needed, usually slightly smaller than the cart */
     height: 20px;
     object-fit: contain;
     display: block;
@@ -289,7 +272,7 @@ header {
 }
 
 
-/*Best Seller Badge*/
+/*Best Seller */
 
 .best-seller {
     position: absolute;
@@ -586,7 +569,7 @@ figcaption {
 }
 
 
-/*Tabs & Specs*/
+/*Tabs*/
 
 .tabs-section {
     display: grid;
@@ -651,7 +634,7 @@ figcaption {
 }
 
 
-/* --- Footer (Enhanced 3-Column Layout) --- */
+/* --- Footer --- */
 
 footer {
     background-color: #4a3a30;
@@ -749,10 +732,6 @@ footer {
     color: #8a7a72;
 }
 
-
-/*------------------------------------------*/
-
-
 /*Login Page*/
 
 .login-page {
@@ -838,9 +817,6 @@ footer {
 }
 
 
-/*------------------------------------------*/
-
-
 /*Admin Dashboard*/
 
 .dashboard-page {
@@ -921,8 +897,6 @@ footer {
     color: #4a3a30;
 }
 
-
-/*--------- Products ,Orders ,Users tables in admin dashboard -----------*/
 
 .management-page {
     max-width: 1100px;
@@ -1159,11 +1133,7 @@ footer {
     align-self: center;
 }
 
-
-/*------------------------------------------*/
-
-
-/* Checkout Page (Updated) */
+/* Checkout Page */
 
 .checkout-page {
     width: 90%;
@@ -1243,7 +1213,6 @@ footer {
 
 .cart-table tr:last-child td {
     border-bottom: none;
-    /* Removes the line under the last row */
 }
 
 
@@ -1361,9 +1330,6 @@ footer {
     text-decoration: underline;
 }
 
-
-/* Base style for all secondary buttons */
-
 .update-btn,
 .delete-btn,
 .clear-btn {
@@ -1381,8 +1347,6 @@ footer {
 }
 
 
-/* Update Button: Neutral brown, turns gold on hover */
-
 .update-btn {
     color: #7b685d;
 }
@@ -1391,9 +1355,6 @@ footer {
     border-color: #c9ab79;
     color: #c9ab79;
 }
-
-
-/* Delete/Clear Buttons: Soft gray, turns muted red ONLY on hover */
 
 .delete-btn,
 .clear-btn {
@@ -1406,8 +1367,6 @@ footer {
     color: #a98787;
 }
 
-
-/* Primary Action: Solid Brand Gold */
 
 .buy-btn {
     width: 100%;
@@ -1426,16 +1385,12 @@ footer {
     letter-spacing: 1px;
 }
 
-
-/* Hover */
-
 .buy-btn:hover {
     background-color: #788a70;
-    /* أغمق شوي */
 }
 
 
-/* --- Homepage Hero Section (Updated) --- */
+/* --- Homepage Hero Section --- */
 
 .hero-section {
     position: relative;
@@ -1451,10 +1406,6 @@ footer {
     overflow: hidden;
 }
 
-
-/* This adds a gradient overlay to the left side so your text is always readable, 
-   even if your background image is busy or bright. */
-
 .hero-section::before {
     content: "";
     position: absolute;
@@ -1463,8 +1414,6 @@ footer {
     z-index: 1;
 }
 
-
-/* Constrains the text to the left side */
 
 .hero-content {
     position: relative;
@@ -1487,7 +1436,6 @@ footer {
 .hero-heading {
     font-family: 'Playfair Display', serif;
     font-size: 64px;
-    /* Large text like the reference */
     font-weight: bold;
     color: #4a3a30;
     line-height: 1.1;
@@ -1516,12 +1464,10 @@ footer {
     color: #ffffff;
     text-decoration: none;
     border-radius: 8px;
-    /* Slightly rounded corners */
     font-weight: 600;
     font-size: 16px;
     transition: opacity 0.3s;
     border: 2px solid #8B9E80;
-    /* Adds a border that matches the background for a more defined button */
     font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -1547,10 +1493,6 @@ footer {
     border-color: #e1d5c7;
     background-color: #e1d5c7;
 }
-
-
-/*------------------------------------------*/
-
 
 /* About & Contact Pages */
 
@@ -1587,8 +1529,6 @@ footer {
 }
 
 
-/* Contact Links Styling */
-
 .contact-item {
     display: flex;
     align-items: center;
@@ -1612,7 +1552,6 @@ footer {
 
 .contact-item span {
     font-size: 20px;
-    /* Adjust emoji size */
 }
 
 .contact-item a {
@@ -1626,11 +1565,7 @@ footer {
 
 .contact-item:hover a {
     color: #8B9E80;
-    /* Your soft green accent color */
 }
-
-
-/* === FIX Featured Title Center + Lines === */
 
 .category-section-header {
     display: flex;
@@ -1654,7 +1589,6 @@ footer {
 }
 
 
-/* الخطين */
 
 .section-heading::before,
 .section-heading::after {
