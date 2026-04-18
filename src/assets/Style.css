@@ -1,4 +1,8 @@
+/* Members: Layan Almesfer , Reema Alghamdi , Renad Alqahtani */
+
+
 /*Reset & Base*/
+
 :root {
     --bg-color: #f1efed;
     --primary-color: #b88f7d;
@@ -10,6 +14,7 @@
     --white: #ffffff;
     --border-color: #e7ddd6;
 }
+
 * {
     margin: 0;
     padding: 0;
@@ -21,7 +26,9 @@ body {
     color: var(--text-color);
 }
 
+
 /*Header & Navigation*/
+
 header {
     width: 100%;
     padding: 1rem 5%;
@@ -86,11 +93,13 @@ header nav a.active {
 }
 
 .cart-icon img {
-    width: 22px; 
+    width: 22px;
     height: 22px;
     object-fit: contain;
-    display: block; /* Removes weird spacing at the bottom of images */
-    opacity: 0.8; /* Optional: Softens the image slightly to match the text color */
+    display: block;
+    /* Removes weird spacing at the bottom of images */
+    opacity: 0.8;
+    /* Optional: Softens the image slightly to match the text color */
     transition: opacity 0.3s ease;
 }
 
@@ -98,36 +107,45 @@ header nav a.active {
     opacity: 1;
 }
 
+
 /* Add this under your Header & Navigation section */
+
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 2rem; /* Controls the space between Cart and Login */
+    gap: 2rem;
+    /* Controls the space between Cart and Login */
 }
 
+
 /* Resetting the login link to look like a standard nav link */
+
 .login-link {
     font-size: 1rem;
     color: #7b685d;
     text-decoration: none;
     transition: color 0.3s;
-    text-transform: capitalize; /* Removes the all-caps look */
+    text-transform: capitalize;
+    /* Removes the all-caps look */
 }
 
 .login-link:hover {
     color: #c9ab79;
 }
 
+
 /* Add this right below your .cart-icon styles */
 
 .user-icon {
     display: flex;
     align-items: center;
-    gap: 0.5rem; /* Matches the gap used in the cart-icon */
+    gap: 0.5rem;
+    /* Matches the gap used in the cart-icon */
 }
 
 .user-icon img {
-    width: 20px; /* Adjust this size if needed, usually slightly smaller than the cart */
+    width: 20px;
+    /* Adjust this size if needed, usually slightly smaller than the cart */
     height: 20px;
     object-fit: contain;
     display: block;
@@ -139,20 +157,24 @@ header nav a.active {
     opacity: 1;
 }
 
+
 /* Ensure the login link text aligns nicely */
+
 .user-icon .login-link {
     font-size: 1rem;
     color: #7b685d;
     text-decoration: none;
     transition: color 0.3s;
-    text-transform: capitalize; 
+    text-transform: capitalize;
 }
 
 .user-icon:hover .login-link {
     color: #c9ab79;
 }
 
+
 /*Sections & Typography*/
+
 .section {
     padding: 2rem 5%;
     display: flex;
@@ -160,13 +182,11 @@ header nav a.active {
     gap: 2.5rem;
 }
 
-.section > section {
+.section>section {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
-
-
 
 .section-description {
     font-size: 15px;
@@ -174,13 +194,17 @@ header nav a.active {
     line-height: 1.7;
 }
 
+
 /*Category Page*/
+
 .category-section {
     padding: 2rem 5%;
     border-bottom: 1px solid #e7dfd5;
 }
 
+
 /* Featured title only */
+
 .category-section:first-of-type .category-section-header {
     display: flex;
     justify-content: center;
@@ -227,12 +251,16 @@ header nav a.active {
     margin-left: 1.25rem;
 }
 
+
 /* Keep header above everything */
+
 header {
     z-index: 9999;
 }
 
+
 /*Product Grid*/
+
 .category-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -242,7 +270,9 @@ header {
     padding: 0;
 }
 
+
 /*Product Cards*/
+
 .product-card {
     background-color: #ffffff;
     border-radius: 16px;
@@ -258,22 +288,20 @@ header {
     transform: translateY(-4px);
 }
 
+
 /*Best Seller Badge*/
+
 .best-seller {
     position: absolute;
     top: 14px;
     left: 14px;
-
-    background-color: var(--brand-green); 
+    background-color: var(--brand-green);
     color: #ffffff;
-
     font-size: 11px;
     font-weight: 600;
     padding: 6px 14px;
-
-    border-radius: 999px; 
+    border-radius: 999px;
     letter-spacing: 1px;
-
     z-index: 2;
 }
 
@@ -293,7 +321,6 @@ header {
 .product-card:hover figure img {
     transform: scale(1.04);
 }
-
 
 .product-details {
     padding: 18px 18px 20px;
@@ -348,22 +375,14 @@ header {
     transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-
-
-
-
-
 .description {
     font-size: 13px;
     color: #a89a8e;
     line-height: 1.5;
-
-    min-height: 48px;  
+    min-height: 48px;
     max-width: 90%;
     margin: 0 auto 14px;
 }
-
-
 
 .secondary-button:hover {
     background-color: #bc8f7b;
@@ -372,7 +391,9 @@ header {
     box-shadow: 0 4px 14px rgba(188, 143, 123, 0.35);
 }
 
+
 /*Product Details Page*/
+
 .product-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -564,7 +585,9 @@ figcaption {
     margin: 0;
 }
 
+
 /*Tabs & Specs*/
+
 .tabs-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -627,7 +650,9 @@ figcaption {
     line-height: 1.6;
 }
 
+
 /* --- Footer (Enhanced 3-Column Layout) --- */
+
 footer {
     background-color: #4a3a30;
     padding: 4rem 5% 2rem;
@@ -669,7 +694,9 @@ footer {
     color: #c9ab79;
 }
 
+
 /* Subscription Form */
+
 .subscribe-form {
     display: flex;
     gap: 0.5rem;
@@ -722,8 +749,12 @@ footer {
     color: #8a7a72;
 }
 
+
 /*------------------------------------------*/
+
+
 /*Login Page*/
+
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -806,8 +837,12 @@ footer {
     border-color: #c9ab79;
 }
 
+
 /*------------------------------------------*/
+
+
 /*Admin Dashboard*/
+
 .dashboard-page {
     min-height: 100vh;
     padding: 3rem 5%;
@@ -886,9 +921,250 @@ footer {
     color: #4a3a30;
 }
 
+
+/*--------- Products ,Orders ,Users tables in admin dashboard -----------*/
+
+.management-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: #f7f3ec;
+    min-height: 100vh;
+}
+
+.management-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e7dfd5;
+}
+
+.management-header-with-action {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.management-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.management-header-right {
+    align-self: flex-end;
+}
+
+.management-header h1 {
+    font-size: 28px;
+    font-weight: normal;
+    color: #4a3a30;
+    margin: 0.2rem 0;
+}
+
+.management-header p {
+    font-size: 14px;
+    color: #a89a8e;
+    margin: 0;
+}
+
+.back-link {
+    font-size: 13px;
+    color: #a89a8e;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    width: fit-content;
+}
+
+.back-link::before {
+    content: "← ";
+}
+
+.back-link:hover {
+    color: #c9ab79;
+}
+
+.management-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #e7dfd5;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #4a3a30;
+    font-size: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #c9ab79;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.filter-buttons button {
+    width: auto;
+    background-color: #ffffff;
+    color: #7b685d;
+    border: 1px solid #e7dfd5;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.filter-buttons button:hover,
+.filter-buttons button.active {
+    background-color: #8B9E80;
+    color: #ffffff;
+    border-color: #8B9E80;
+}
+
+.table-section {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(123, 104, 93, 0.08);
+    border: 1px solid #e7dfd5;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table thead {
+    background-color: #8B9E80;
+}
+
+.data-table th {
+    padding: 14px 18px;
+    text-align: left;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.data-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0ebe1;
+    color: #4a3a30;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: #faf7f2;
+}
+
+.table-footer {
+    padding: 12px 18px;
+    background-color: #f7f3ec;
+    border-top: 1px solid #e7dfd5;
+}
+
+.table-footer p {
+    font-size: 13px;
+    color: #a89a8e;
+    margin: 0;
+}
+
+.primary-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    background-color: #8B9E80;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: Georgia, "Times New Roman", serif;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    letter-spacing: 0.3px;
+}
+
+.primary-action:hover {
+    background-color: #788a70;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 400px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.map-section h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #4a3a30;
+    letter-spacing: 0.3px;
+    align-self: center;
+}
+
+.map-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid #e7dfd5;
+    display: block;
+}
+
+.map-section>p {
+    font-size: 16px;
+    color: #7b685d;
+    margin: 0;
+    align-self: center;
+}
+
+
 /*------------------------------------------*/
-/*------------------------------------------*/
+
+
 /* Checkout Page (Updated) */
+
 .checkout-page {
     width: 90%;
     max-width: 1200px;
@@ -966,10 +1242,13 @@ footer {
 }
 
 .cart-table tr:last-child td {
-    border-bottom: none; /* Removes the line under the last row */
+    border-bottom: none;
+    /* Removes the line under the last row */
 }
 
+
 /* Product Info & Image Styling */
+
 .checkout-table-box .product-info {
     display: flex;
     align-items: center;
@@ -1016,7 +1295,9 @@ footer {
     border-color: #c9ab79;
 }
 
+
 /* Summary Card */
+
 .summary-card {
     flex: 1 1 30%;
     background-color: #ffffff;
@@ -1050,7 +1331,9 @@ footer {
     color: #4a3a30;
 }
 
+
 /* Checkout Buttons */
+
 .summary-buttons {
     display: flex;
     flex-direction: column;
@@ -1078,8 +1361,12 @@ footer {
     text-decoration: underline;
 }
 
+
 /* Base style for all secondary buttons */
-.update-btn, .delete-btn, .clear-btn {
+
+.update-btn,
+.delete-btn,
+.clear-btn {
     background-color: #ffffff;
     border: 1px solid #e7dfd5;
     border-radius: 999px;
@@ -1093,30 +1380,41 @@ footer {
     letter-spacing: 0.5px;
 }
 
+
 /* Update Button: Neutral brown, turns gold on hover */
+
 .update-btn {
     color: #7b685d;
 }
+
 .update-btn:hover {
     border-color: #c9ab79;
     color: #c9ab79;
 }
 
+
 /* Delete/Clear Buttons: Soft gray, turns muted red ONLY on hover */
-.delete-btn, .clear-btn {
+
+.delete-btn,
+.clear-btn {
     color: #a89a8e;
 }
-.delete-btn:hover, .clear-btn:hover {
-    border-color: #a98787; 
+
+.delete-btn:hover,
+.clear-btn:hover {
+    border-color: #a98787;
     color: #a98787;
 }
 
+
 /* Primary Action: Solid Brand Gold */
+
 .buy-btn {
     width: 100%;
     padding: 14px;
     font-size: 16px;
-    background-color: #8B9E80; /* الأخضر */
+    background-color: #8B9E80;
+    /* الأخضر */
     color: #ffffff;
     border: none;
     border-radius: 999px;
@@ -1128,12 +1426,17 @@ footer {
     letter-spacing: 1px;
 }
 
+
 /* Hover */
+
 .buy-btn:hover {
-    background-color: #788a70; /* أغمق شوي */
+    background-color: #788a70;
+    /* أغمق شوي */
 }
 
+
 /* --- Homepage Hero Section (Updated) --- */
+
 .hero-section {
     position: relative;
     background-image: url('../assets/images/BG-img.jpeg');
@@ -1148,26 +1451,21 @@ footer {
     overflow: hidden;
 }
 
+
 /* This adds a gradient overlay to the left side so your text is always readable, 
    even if your background image is busy or bright. */
+
 .hero-section::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to right,
-        rgba(247, 243, 236, 0.97) 0%,
-        rgba(247, 243, 236, 0.92) 18%,
-        rgba(247, 243, 236, 0.78) 32%,
-        rgba(247, 243, 236, 0.52) 45%,
-        rgba(247, 243, 236, 0.22) 58%,
-        rgba(247, 243, 236, 0.06) 68%,
-        rgba(247, 243, 236, 0) 76%
-    );
+    background: linear-gradient( to right, rgba(247, 243, 236, 0.97) 0%, rgba(247, 243, 236, 0.92) 18%, rgba(247, 243, 236, 0.78) 32%, rgba(247, 243, 236, 0.52) 45%, rgba(247, 243, 236, 0.22) 58%, rgba(247, 243, 236, 0.06) 68%, rgba(247, 243, 236, 0) 76%);
     z-index: 1;
 }
 
+
 /* Constrains the text to the left side */
+
 .hero-content {
     position: relative;
     z-index: 2;
@@ -1188,7 +1486,8 @@ footer {
 
 .hero-heading {
     font-family: 'Playfair Display', serif;
-    font-size: 64px; /* Large text like the reference */
+    font-size: 64px;
+    /* Large text like the reference */
     font-weight: bold;
     color: #4a3a30;
     line-height: 1.1;
@@ -1203,7 +1502,9 @@ footer {
     margin-bottom: 1rem;
 }
 
+
 /* Buttons */
+
 .hero-buttons {
     display: flex;
     gap: 1rem;
@@ -1214,11 +1515,13 @@ footer {
     background-color: #8B9E80;
     color: #ffffff;
     text-decoration: none;
-    border-radius: 8px; /* Slightly rounded corners */
+    border-radius: 8px;
+    /* Slightly rounded corners */
     font-weight: 600;
     font-size: 16px;
     transition: opacity 0.3s;
-    border: 2px solid #8B9E80; /* Adds a border that matches the background for a more defined button */
+    border: 2px solid #8B9E80;
+    /* Adds a border that matches the background for a more defined button */
     font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -1236,7 +1539,7 @@ footer {
     font-weight: 600;
     font-size: 16px;
     transition: all 0.3s;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -1245,8 +1548,12 @@ footer {
     background-color: #e1d5c7;
 }
 
+
 /*------------------------------------------*/
+
+
 /* About & Contact Pages */
+
 .about-page,
 .contact-page {
     max-width: 800px;
@@ -1271,7 +1578,7 @@ footer {
 }
 
 .about-page p,
-.contact-page > p {
+.contact-page>p {
     font-size: 16px;
     color: #7b685d;
     line-height: 1.8;
@@ -1279,7 +1586,9 @@ footer {
     margin: 0 auto 2rem auto;
 }
 
+
 /* Contact Links Styling */
+
 .contact-item {
     display: flex;
     align-items: center;
@@ -1302,7 +1611,8 @@ footer {
 }
 
 .contact-item span {
-    font-size: 20px; /* Adjust emoji size */
+    font-size: 20px;
+    /* Adjust emoji size */
 }
 
 .contact-item a {
@@ -1315,18 +1625,22 @@ footer {
 }
 
 .contact-item:hover a {
-    color: #8B9E80; /* Your soft green accent color */
+    color: #8B9E80;
+    /* Your soft green accent color */
 }
 
+
 /* === FIX Featured Title Center + Lines === */
+
 .category-section-header {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 1rem;
     margin: 1.5rem 0 2rem;
 }
+
 .section-heading {
     position: relative;
     display: inline-block;
@@ -1339,7 +1653,9 @@ footer {
     padding: 0 2rem;
 }
 
+
 /* الخطين */
+
 .section-heading::before,
 .section-heading::after {
     content: "";
