@@ -1,4 +1,5 @@
-<!-- Members: Muneera Alkhaldi , Rand Alqarni-->
+-- Members: Muneera Alkhaldi , Rand Alqarni--
+-- Purpose: Initialize the database structure and support dynamic inventory management.
 
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
