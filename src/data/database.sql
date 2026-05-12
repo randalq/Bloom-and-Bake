@@ -148,6 +148,7 @@ CREATE TABLE `products` (
   `price` decimal(10,2) NOT NULL,
   `stock` int(11) NOT NULL,
   `image` varchar(255) NOT NULL,
+  `best_seller` tinyint(1) NOT NULL DEFAULT 0,
   `admin_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -155,23 +156,23 @@ CREATE TABLE `products` (
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`product_id`, `product_name`, `category`, `description`, `price`, `stock`, `image`, `admin_id`) VALUES
-(226, 'Caramel Wedding Cake', 'Cakes', 'A delicious wedding cake for your special day', 650.00, 8, 'Caramel Wedding Cake.jpg', 223111),
-(337, 'Carrot Cake', 'Cakes', 'A delicious carrot cake for any celebration.\r\n\r\n', 160.00, 7, 'Carrot Cake.jpg', 223000),
-(521, 'Red Roses Bouquet\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion.', 150.00, 4, 'Red Roses Bouquet.jpg\r\n', 223111),
-(528, 'Soft Lily Vase\r\n', 'Flowers', 'Elegant lily arrangement, timeless beauty', 360.00, 5, 'Soft Lily Vase.jpg', 223555),
-(543, 'Blush Peony Bouquet\r\n', 'Flowers', 'Beautiful blush peonies in a lovely bouquet', 220.00, 7, 'Blush Peony Bouquet.jpg\r\n', 223333),
-(553, 'Red Velvet Cake\r\n', 'Cakes', 'A delicious red velvet cake for your special day', 150.00, 6, 'Red Velvet Cake.jpg', 223111),
-(554, 'Birthday Cake', 'Cakes', 'A delicious birthday cake for any celebration', 150.00, 5, 'Birthday Cake.jpg', 223000),
-(564, 'Pink Rose Garden Bouquet\r\n', 'Flowers', 'Freshly cut pink roses in a elegant bouquet', 540.00, 7, 'Pink Rose Garden Bouquet.jpg\r\n', 223444),
-(566, 'Pastel Garden Vase\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion.\r\n\r\n', 340.00, 8, 'Pastel Garden Vase.jpg\r\n', 223333),
-(568, 'Spring Delight Bouquet\r\n', 'Flowers', 'Bright and cheerful, perfect for any occasion', 330.00, 8, 'Spring Delight Bouquet.jpg\r\n', 223444),
-(577, 'Peach Blossom Vase\r\n', 'Flowers', 'Elegant peach blossom arrangement, timeless beauty', 670.00, 6, 'Peach Blossom Vase.jpg\r\n', 223222),
-(579, 'Soft Floral Vase\r\n', 'Flowers', 'A delightful floral arrangement', 180.00, 8, 'Soft Floral Vase.jpg\r\n', 223000),
-(778, 'Bow Cake\r\n', 'Cakes', 'A delicious bow cake for any celebration\r\n\r\n', 150.00, 10, 'Bow Cake\r\n.jpg', 223000),
-(787, 'Kids Cake', 'Cakes', 'Bright and cheerful, perfect for kids\' parties', 195.00, 5, 'Kids Cake.jpg', 223555),
-(887, 'Chocolate Cake', 'Cakes', 'A delicious chocolate cake for any celebration', 220.00, 9, 'Chocolate Cake.jpg', 223222),
-(999, 'Fruit Cake', 'Cakes', 'A delicious fruit cake for any celebration', 170.00, 7, 'Fruit Cake.jpg', 223444);
+INSERT INTO `products` (`product_id`, `product_name`, `category`, `description`, `price`, `stock`, `image`, `best_seller`, `admin_id`) VALUES
+(226, 'Caramel Wedding Cake', 'Cakes', 'A delicious wedding cake for your special day', 650.00, 8, 'product-226.jpeg', 1, 223111),
+(337, 'Carrot Cake', 'Cakes', 'A delicious carrot cake for any celebration.', 160.00, 7, 'product-337.jpeg', 0, 223000),
+(521, 'Red Roses Bouquet', 'Flowers', 'Bright and cheerful, perfect for any occasion.', 150.00, 4, 'product-521.jpeg', 1, 223111),
+(528, 'Soft Lily Vase', 'Flowers', 'Elegant lily arrangement, timeless beauty', 360.00, 5, 'product-528.jpeg', 0, 223555),
+(543, 'Blush Peony Bouquet', 'Flowers', 'Beautiful blush peonies in a lovely bouquet', 220.00, 7, 'product-543.jpeg', 0, 223333),
+(553, 'Red Velvet Cake', 'Cakes', 'A delicious red velvet cake for your special day', 150.00, 6, 'product-553.jpeg', 0, 223111),
+(554, 'Birthday Cake', 'Cakes', 'A delicious birthday cake for any celebration', 150.00, 5, 'product-554.jpeg', 0, 223000),
+(564, 'Pink Rose Garden Bouquet', 'Flowers', 'Freshly cut pink roses in a elegant bouquet', 540.00, 7, 'product-564.jpeg', 0, 223444),
+(566, 'Pastel Garden Vase', 'Flowers', 'Bright and cheerful, perfect for any occasion.', 340.00, 8, 'product-566.jpeg', 0, 223333),
+(568, 'Spring Delight Bouquet', 'Flowers', 'Bright and cheerful, perfect for any occasion', 330.00, 8, 'product-568.jpeg', 0, 223444),
+(577, 'Peach Blossom Vase', 'Flowers', 'Elegant peach blossom arrangement, timeless beauty', 670.00, 6, 'product-577.jpeg', 1, 223222),
+(579, 'Soft Floral Vase', 'Flowers', 'A delightful floral arrangement', 180.00, 8, 'product-579.jpeg', 0, 223000),
+(778, 'Bow Cake', 'Cakes', 'A delicious bow cake for any celebration', 150.00, 10, 'product-778.jpeg', 0, 223000),
+(787, 'Kids Cake', 'Cakes', 'Bright and cheerful, perfect for kids\' parties', 195.00, 5, 'product-787.jpeg', 0, 223555),
+(887, 'Chocolate Cake', 'Cakes', 'A delicious chocolate cake for any celebration', 220.00, 9, 'product-887.jpeg', 1, 223222),
+(999, 'Fruit Cake', 'Cakes', 'A delicious fruit cake for any celebration', 170.00, 7, 'product-999.jpeg', 0, 223444);
 
 --
 -- Indexes for dumped tables
