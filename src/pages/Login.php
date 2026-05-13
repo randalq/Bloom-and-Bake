@@ -56,43 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Bloom &amp; Bake - Login</title>
     <link rel="stylesheet" href="../assets/Style.css">
 
-    <script>
-        function loginUser(event) {
-            event.preventDefault();
-
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
-
-            var admins = [
-                { username: "Muneera", password: "12345" },
-                { username: "Shaden", password: "1111" },
-                { username: "Ranad", password: "1212" },
-                { username: "Layan", password: "121233" },
-                { username: "Reema", password: "5544212" },
-                { username: "Dema", password: "667732" },
-                { username: "Renad", password: "656542" },
-                { username: "Rand", password: "676788" }
-            ];
-
-            var isValid = false;
-
-            for (var i = 0; i < admins.length; i++) {
-                if (username === admins[i].username && password === admins[i].password) {
-                    isValid = true;
-                    break;
-                }
-            }
-
-            if (isValid) {
-                localStorage.setItem("isLoggedIn", "true");
-                localStorage.setItem("adminName", username);
-
-                window.location.href = "AdminDashboard.html";
-            } else {
-                alert("Invalid username or password");
-            }
-        }
-    </script>
+    <script>src="../assets/script.js"</script>
 </head>
 
 <body>
@@ -120,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <button type="submit" class="secondary-button">Login</button>
                 <p>
-                    Don’t have an account?
+                    Don't have an account?
                     <a href="Signup.php">Create Account</a>
                 </p>
             </form>

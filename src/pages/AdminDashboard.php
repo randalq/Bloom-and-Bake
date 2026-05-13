@@ -1,8 +1,20 @@
-<!--
+<?php
+/*
     Name: Dema Alghamdi
     Purpose: Displays the main admin dashboard with navigation 
     to Users, Orders, and Products pages.
--->
+*/
+
+session_start();
+
+// Protect page
+if (!isset($_SESSION['admin_username'])) {
+    header("Location: Login.php");
+    exit();
+}
+
+$adminName = $_SESSION['admin_username'];
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,35 +22,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
+
     <link rel="stylesheet" href="../assets/Style.css">
+
+    <script src="../assets/script.js" defer></script>
 </head>
+
 <body>
 
     <main class="dashboard-page">
+
         <header class="dashboard-header">
+
             <div class="dashboard-header-text">
-                <h1>Welcome, Admin</h1>
+
+                <h1>
+                    Welcome, <?php echo $adminName; ?>
+                </h1>
+
                 <p>Bloom &amp; Bake Admin Panel</p>
+
             </div>
 
             <div class="dashboard-header-action">
-                <a href="Login.html" class="logout-button">Logout</a>
+
+                <a href="Logout.php" class="logout-button">
+                    Logout
+                </a>
+
             </div>
+
         </header>
 
         <section class="dashboard-sections">
-            <a href="Users.html" class="dashboard-card">
+
+            <a href="Users.php" class="dashboard-card">
                 <h2>Users</h2>
             </a>
 
-            <a href="Orders.html" class="dashboard-card">
+            <a href="Orders.php" class="dashboard-card">
                 <h2>Orders</h2>
             </a>
 
-            <a href="Products.html" class="dashboard-card">
+            <a href="Products.php" class="dashboard-card">
                 <h2>Products</h2>
             </a>
+
         </section>
+
     </main>
+
 </body>
 </html>
