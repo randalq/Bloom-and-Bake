@@ -1,8 +1,51 @@
-<!--
+<?php
+/*
     Name: Dema Alghamdi
-    Purpose: Displays the login page for costumer and admin and 
-    redirects to admin dashboard if correct credentials are entered.
--->
+    Purpose: Displays one login page for both customers and admins and redirects each user to the correct page.
+*/
+
+session_start();
+
+include '../data/DbConnection.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    // Check admin login
+    $admin_sql = "SELECT * FROM admin 
+                  WHERE username='$username' 
+                  AND password='$password'";
+
+    $admin_result = $conn->query($admin_sql);
+
+    if ($admin_result->num_rows > 0) {
+        $_SESSION['admin_username'] = $username;
+        header("Location: AdminDashboard.php");
+        exit();
+    }
+
+    // Check customer login
+    $customer_sql = "SELECT * FROM customers 
+                     WHERE customer_email='$username' 
+                     AND customer_phone='$password'";
+
+    $customer_result = $conn->query($customer_sql);
+
+    if ($customer_result->num_rows > 0) {
+        $customer = $customer_result->fetch_assoc();
+
+        $_SESSION['customer_id'] = $customer['customer_id'];
+        $_SESSION['customer_name'] = $customer['customer_name'];
+
+        header("Location: HomePage.php");
+        exit();
+    }
+
+    $error = "Invalid username or password";
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -76,6 +119,10 @@
                 </div>
 
                 <button type="submit" class="secondary-button">Login</button>
+                <p>
+                    Don’t have an account?
+                    <a href="Signup.php">Create Account</a>
+                </p>
             </form>
         </section>
     </main>
