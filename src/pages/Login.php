@@ -1,7 +1,8 @@
 <?php
 /*
     Name: Dema Alghamdi
-    Purpose: Displays one login page for both customers and admins and redirects each user to the correct page.
+    Purpose: Displays one login page for both customers and 
+    admins and redirects each user to the correct page.
 */
 
 session_start();
