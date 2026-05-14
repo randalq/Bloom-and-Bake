@@ -41,7 +41,7 @@ $result = $conn->query($sql);
             </div>
 
             <div class="management-header-right">
-                <a href="#" class="primary-action">Add Product</a>
+                <a href="AddProduct.php" class="primary-action">Add Product</a>
             </div>
         </header>
 

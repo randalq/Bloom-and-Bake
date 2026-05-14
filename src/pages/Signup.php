@@ -74,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     type="text" 
                     id="customer_name" 
                     name="customer_name" 
-                    placeholder="Example: Your name"
+                    placeholder="Your name"
                     required
                 >
 
