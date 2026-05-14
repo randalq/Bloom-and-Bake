@@ -6,6 +6,8 @@ session_start();
 $cart = $_SESSION['cart'] ?? [];
 $totalItems = 0;
 $totalPrice = 0;
+$successMessage = $_SESSION['success_message'] ?? '';
+unset($_SESSION['success_message']);
 ?>
 
 <!DOCTYPE html>

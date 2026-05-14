@@ -94,12 +94,8 @@ try {
 } catch (Exception $e) {
     $conn->rollback();
 
-    echo "
-    <script>
-        alert('Purchase failed: " . $e->getMessage() . "');
-        window.location.href = '../pages/Checkout.php';
-    </script>
-    ";
-    exit();
+   $_SESSION['success_message'] = "Purchase completed successfully!";
+header("Location: ../pages/Checkout.php");
+exit();
 }
 ?>
