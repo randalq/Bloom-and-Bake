@@ -46,13 +46,6 @@
         - Static map for now (will be replaced later with real map using )
         -->
 
-        <!-- 
-Map :
-goal is to show the store location.
-- Displays real Google map
-- Allows users to view and navigate location
--->
-
 <section class="map-section">
     <h3>Our Location</h3>
 

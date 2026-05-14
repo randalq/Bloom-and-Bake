@@ -93,7 +93,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Red Rose Bouquet</h4>
                             <p class="product-price">150 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=521" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -111,7 +111,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Chocolate Cake</h4>
                             <p class="product-price">220 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=887" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
             </ul>
@@ -137,7 +137,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Blush Peony Bouquet</h4>
                             <p class="product-price">220 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=543" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -154,7 +154,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Red Rose Bouquet</h4>
                             <p class="product-price">150 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=521" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -171,7 +171,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Peach Blossom Vase</h4>
                             <p class="product-price">670 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=577" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -188,7 +188,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Chocolate Cake</h4>
                             <p class="product-price">220 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=887" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -205,7 +205,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Caramel Wedding Cake</h4>
                             <p class="product-price">650 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=226" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
 
@@ -222,7 +222,7 @@ include '../data/DbConnection.php';
                             <h4 class="product-name">Birthday Cake</h4>
                             <p class="product-price">150 SAR</p>
                         </div>
-                        <a href="ProductDetails.php?id=554" class="secondary-button">VIEW DETAILS</a>
+                        <button class="secondary-button">ADD TO CART</button>
                     </div>
                 </li>
             </ul>
