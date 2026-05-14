@@ -45,4 +45,24 @@ function updateProduct($conn, $id, $name, $category, $description, $price, $stoc
             WHERE product_id=$id";
     return $conn->query($sql);
 }
+
+// Function to create an order with notes
+function createOrder($conn, $customerId, $totalPrice, $notes = '', $adminId = null) {
+    $notes = $conn->real_escape_string($notes);
+    $adminId = $adminId ? (int)$adminId : 'NULL';
+    $sql = "INSERT INTO orders (customer_id, total_price, notes, admin_id, order_status, order_date) 
+            VALUES ($customerId, $totalPrice, '$notes', $adminId, 'Pending', NOW())";
+    if ($conn->query($sql)) {
+        return $conn->insert_id;
+    }
+    return false;
+}
+
+// Function to add order item
+function addOrderItem($conn, $orderId, $productId, $quantity, $unitPrice) {
+    $itemTotal = $quantity * $unitPrice;
+    $sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price, item_total) 
+            VALUES ($orderId, $productId, $quantity, $unitPrice, $itemTotal)";
+    return $conn->query($sql);
+}
 ?>

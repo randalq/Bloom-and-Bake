@@ -1,7 +1,8 @@
 <?php
 /*
     Name: Dema Alghamdi
-    Purpose: Displays one login page for both customers and admins and redirects each user to the correct page.
+    Purpose: Displays one login page for both customers and 
+    admins and redirects each user to the correct page.
 */
 
 session_start();
@@ -29,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Check customer login
     $customer_sql = "SELECT * FROM customers 
                      WHERE customer_email='$username' 
-                     AND customer_phone='$password'";
+                     AND Password='$password'";
 
     $customer_result = $conn->query($customer_sql);
 
@@ -55,44 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bloom &amp; Bake - Login</title>
     <link rel="stylesheet" href="../assets/Style.css">
-
-    <script>
-        function loginUser(event) {
-            event.preventDefault();
-
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
-
-            var admins = [
-                { username: "Muneera", password: "12345" },
-                { username: "Shaden", password: "1111" },
-                { username: "Ranad", password: "1212" },
-                { username: "Layan", password: "121233" },
-                { username: "Reema", password: "5544212" },
-                { username: "Dema", password: "667732" },
-                { username: "Renad", password: "656542" },
-                { username: "Rand", password: "676788" }
-            ];
-
-            var isValid = false;
-
-            for (var i = 0; i < admins.length; i++) {
-                if (username === admins[i].username && password === admins[i].password) {
-                    isValid = true;
-                    break;
-                }
-            }
-
-            if (isValid) {
-                localStorage.setItem("isLoggedIn", "true");
-                localStorage.setItem("adminName", username);
-
-                window.location.href = "AdminDashboard.html";
-            } else {
-                alert("Invalid username or password");
-            }
-        }
-    </script>
 </head>
 
 <body>
@@ -107,20 +70,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <h2>Login</h2>
             </div>
 
-            <form class="login-form" onsubmit="loginUser(event)">
+            <form class="login-form" method="POST">
                 <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter username">
+                    <label for="username">Username / Email</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Enter username or email"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter password">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter password"
+                        required
+                    >
                 </div>
 
                 <button type="submit" class="secondary-button">Login</button>
+
+                <?php if (isset($error)) { ?>
+                    <p><?php echo $error; ?></p>
+                <?php } ?>
+
                 <p>
-                    Don’t have an account?
+                    Don't have an account?
                     <a href="Signup.php">Create Account</a>
                 </p>
             </form>
