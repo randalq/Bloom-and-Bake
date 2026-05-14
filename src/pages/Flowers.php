@@ -131,7 +131,7 @@ function imageUrl($image, $category) {
                                     <img src="<?= $image ?>" alt="<?= $name ?>">
                                 </a>
                                 <button type="button" class="product-help-icon" aria-label="Product help">ℹ</button>
-                                <div class="product-help-popup">Click View Details to see more info and add to cart.</div>
+                                <div class="product-help-popup"><?= $description ?></div>
                             </figure>
                             <div class="product-details">
                                 <div class="name-price">
@@ -159,10 +159,15 @@ function imageUrl($image, $category) {
         // When user hovers over the info button, show the product description popup
         // Each popup is positioned relative to its product card and contains the product description
         document.querySelectorAll('.product-help-icon').forEach(button => {
-            button.addEventListener('click', () => {
+            button.addEventListener('mouseenter', () => {
                 const popup = button.nextElementSibling;
                 if (!popup) return;
-                popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+                popup.style.display = 'block';
+            });
+            button.addEventListener('mouseleave', () => {
+                const popup = button.nextElementSibling;
+                if (!popup) return;
+                popup.style.display = 'none';
             });
         });
     </script>
