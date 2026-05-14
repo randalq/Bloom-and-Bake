@@ -1,8 +1,7 @@
 <?php
 /**
- * Wishlist.php
- * CIS423 Web-based Systems - Bloom & Bake Project
- * Author: Renad Alqahtani
+ * 
+ * Author: Renad Ali Alqahtani - 2230004629
  *
  * Purpose: Display all products the user has added to their wishlist.
  * Fetches product details from the database using IDs stored in session.
@@ -11,7 +10,7 @@
 session_start();
 require_once '../data/DbConnection.php';
 
-// ========== UTILITY FUNCTIONS ==========
+//  UTILITY FUNCTIONS 
 // Functions for data sanitization, image URL generation, and database queries
 function clean($value) {
     return htmlspecialchars(trim(str_replace(["\r", "\n"], '', $value)), ENT_QUOTES, 'UTF-8');
@@ -34,7 +33,7 @@ function loadProduct($conn, $id) {
     return $result ? $result->fetch_assoc() : null;
 }
 
-// ========== HANDLE REMOVE ACTION ==========
+//  HANDLE REMOVE ACTION 
 // Process form submission to remove items from wishlist
 $messages = [];
 $wishlistIds = $_SESSION['wishlist'] ?? [];
@@ -50,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove_id'])) {
     exit();
 }
 
-// ========== LOAD WISHLIST PRODUCTS ==========
+//  LOAD WISHLIST PRODUCTS 
 // Fetch product details for all items in the user's wishlist
 $products = [];
 foreach ($wishlistIds as $id) {

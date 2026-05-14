@@ -1,8 +1,7 @@
 ﻿<?php
 /**
- * ProductDetails.php
- * CIS423 Web-based Systems - Bloom & Bake Project
- * Author: Renad
+ 
+ * Author: Renad Ali Alqahtani - 2230004629
  * 
  * Purpose: Display detailed information for a single product selected by the user.
  * Handles product information display, quantity selection, note addition, and cart management.
@@ -12,7 +11,7 @@
 session_start();
 require_once '../data/DbConnection.php';
 
-// ========== UTILITY FUNCTIONS ==========
+//  UTILITY FUNCTIONS 
 /**
  * clean($value)
  * Sanitizes user-facing data by escaping HTML characters and removing extra whitespace
@@ -49,7 +48,7 @@ function loadProduct($conn, $id) {
     return $result ? $result->fetch_assoc() : null;
 }
 
-// ========== INITIALIZE PAGE VARIABLES ==========
+//  INITIALIZE PAGE VARIABLES 
 // Get product ID from URL query parameter, validate as integer
 $productId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $postProductId = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
@@ -63,12 +62,12 @@ if ($productId) {
     $orderNote = $_SESSION['order_note'][$productId] ?? '';
 }
 
-// ========== HANDLE FORM SUBMISSIONS ==========
+//  HANDLE FORM SUBMISSIONS 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
     // Fetch the product from database
     $product = loadProduct($conn, $postProductId);
     
-    // ========== SAVE ORDER NOTE ==========
+    //  SAVE ORDER NOTE 
     // Ensure notes are stored per product ID and not as a single shared string
     if (!isset($_SESSION['order_note']) || !is_array($_SESSION['order_note'])) {
         $_SESSION['order_note'] = [];
@@ -85,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
     if (!$product) {
         $messages[] = ['type' => 'error', 'text' => 'Product not found.'];
     } else {
-        // ========== ADD TO CART HANDLER ==========
+        //  ADD TO CART HANDLER 
         // Validates quantity against available stock and adds product to session cart
         if (isset($_POST['add_to_cart'])) {
             $stock = (int) $product['stock'];
@@ -148,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                     ];
                 }
                 
-                // Don't unset the order_note since it's now per-product
+                // Dont unset the order_note since it's now per-product
                 $messages[] = ['type' => 'success', 'text' => 'Added to cart successfully.'];
                 $_SESSION['cart_success'] = true;
             }
