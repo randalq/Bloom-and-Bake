@@ -46,13 +46,28 @@
         - Static map for now (will be replaced later with real map using )
         -->
 
-        <section class="map-section">
-            <h3>Our Location</h3>
+        <!-- 
+Map :
+goal is to show the store location.
+- Displays real Google map
+- Allows users to view and navigate location
+-->
 
-            <!-- Static map image -->
-            <img src="../assets/images/map-placeholder.jpg" alt="Store Location Map" class="map-image">
-            <p>📍 Alkhobar, Saudi Arabia</p>
-        </section>
+<section class="map-section">
+    <h3>Our Location</h3>
+
+    <!-- Google Map -->
+    <iframe 
+        src="https://www.google.com/maps?q=Alkhobar,+Saudi+Arabia&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+    <p>📍 Alkhobar, Saudi Arabia</p>
+</section>
     </main>
 
     <?php include '../components/Footer.php'; ?>

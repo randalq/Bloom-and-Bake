@@ -1,10 +1,13 @@
 <!-- Member: Shaden Alqahtani -->
 <!-- This page introduces the website and shows featured products. -->
 
+<?php 
+session_start();
+include '../data/DbConnection.php'; 
+?>
 <!DOCTYPE html>
 <html lang="en">
  
-<?php include '../data/DbConnection.php'; ?>
 
 <head>
     <meta charset="UTF-8">

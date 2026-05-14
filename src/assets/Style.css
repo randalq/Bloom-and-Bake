@@ -1,4 +1,5 @@
 /* Members: Layan Almesfer , Reema Alghamdi , Renad Alqahtani */
+
 :root {
     --bg-color: #f1efed;
     --primary-color: #b88f7d;
@@ -94,7 +95,6 @@ header nav a.active {
     object-fit: contain;
     display: block;
     opacity: 0.8;
-
     transition: opacity 0.3s ease;
 }
 
@@ -119,7 +119,6 @@ header nav a.active {
 .login-link:hover {
     color: #c9ab79;
 }
-
 
 .user-icon {
     display: flex;
@@ -771,6 +770,7 @@ footer {
     color: #8a7a72;
 }
 
+
 /*Login Page*/
 
 .login-page {
@@ -935,7 +935,6 @@ footer {
     font-weight: normal;
     color: #4a3a30;
 }
-
 
 .management-page {
     max-width: 1100px;
@@ -1156,13 +1155,9 @@ footer {
     align-self: center;
 }
 
-.map-image {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 1px solid #e7dfd5;
-    display: block;
+.map-section iframe {
+    border-radius: 10px;
+    margin-top: 10px;
 }
 
 .map-section>p {
@@ -1171,6 +1166,7 @@ footer {
     margin: 0;
     align-self: center;
 }
+
 
 /* Checkout Page */
 
@@ -1385,7 +1381,6 @@ footer {
     letter-spacing: 0.5px;
 }
 
-
 .update-btn {
     color: #7b685d;
 }
@@ -1405,7 +1400,6 @@ footer {
     border-color: #a98787;
     color: #a98787;
 }
-
 
 .buy-btn {
     width: 100%;
@@ -1452,7 +1446,6 @@ footer {
     background: linear-gradient( to right, rgba(247, 243, 236, 0.97) 0%, rgba(247, 243, 236, 0.92) 18%, rgba(247, 243, 236, 0.78) 32%, rgba(247, 243, 236, 0.52) 45%, rgba(247, 243, 236, 0.22) 58%, rgba(247, 243, 236, 0.06) 68%, rgba(247, 243, 236, 0) 76%);
     z-index: 1;
 }
-
 
 .hero-content {
     position: relative;
@@ -1533,6 +1526,7 @@ footer {
     background-color: #e1d5c7;
 }
 
+
 /* About & Contact Pages */
 
 .about-page,
@@ -1566,7 +1560,6 @@ footer {
     max-width: 600px;
     margin: 0 auto 2rem auto;
 }
-
 
 .contact-item {
     display: flex;
@@ -1626,8 +1619,6 @@ footer {
     color: var(--heading-color);
     padding: 0 2rem;
 }
-
-
 
 .section-heading::before,
 .section-heading::after {

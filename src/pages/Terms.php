@@ -1,13 +1,10 @@
 <?php
 //Member: Shaden Alqahtani
-// 
+// Terms Page:
+// goal is to explain the rules and conditions for using the website.
 ?>
-<?php include '../components/Header.php'; ?>
 
-<!-- 
-Terms Page:
-goal is to explain the rules and conditions for using the website.
--->
+<?php include '../components/Header.php'; ?>
 
 <main class="terms-page">
 
