@@ -39,6 +39,6 @@ if (!$found) {
 // Clear the order note after adding to cart so it doesn't auto-fill the next item
 unset($_SESSION['order_note']);
 
-header("Location: ../pages/Checkout.html");
+header("Location: ../pages/Checkout.php");
 exit();
 ?>

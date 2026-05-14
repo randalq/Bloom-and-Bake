@@ -1,5 +1,13 @@
 <!-- Member: Reenad Alotaibi
 goal of this page is to make sure checkout goes smoothly and show every detail of the products inside the cart.  -->
+<?php
+session_start();
+
+$cart = $_SESSION['cart'] ?? [];
+$totalItems = 0;
+$totalPrice = 0;
+?>
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -36,55 +44,73 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
                             <th>Remove</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td class="product-info">
-                                <div class="checkout-img-box">
-                                    <img src="../assets/images/flower-1.jpeg" alt="Blush Peony Bouquet">
-                                </div>
-                                <span>Blush Peony Bouquet</span>
-                            </td>
-                            <td>220 SAR</td>
-                            <td>
-                                <input type="number" value="1" min="1" class="qty-input">
-                                <button class="update-btn">Update</button>
-                            </td>
-                            <td>220 SAR</td>
-                            <td>
-                                <button class="delete-btn">Delete</button>
-                            </td>
-                        </tr>
+                     <tbody>
+<?php if (empty($cart)): ?>
 
-                        <tr>
-                            <td class="product-info">
-                                <div class="checkout-img-box">
-                                    <img src="../assets/images/cake-1.jpeg" alt="Birthday Cake">
-                                </div>
-                                <span>Birthday Cake</span>
-                            </td>
-                            <td>150 SAR</td>
-                            <td>
-                                <input type="number" value="2" min="1" class="qty-input">
-                                <button class="update-btn">Update</button>
-                            </td>
-                            <td>300 SAR</td>
-                            <td>
-                                <button class="delete-btn">Delete</button>
-                            </td>
-                        </tr>
-                    </tbody>
+    <tr>
+        <td colspan="5">Your cart is empty.</td>
+    </tr>
+
+<?php else: ?>
+
+    <?php foreach ($cart as $index => $item): ?>
+        <?php
+            $price = (float)$item['price'];
+            $quantity = (int)$item['quantity'];
+            $itemTotal = $price * $quantity;
+
+            $totalItems += $quantity;
+            $totalPrice += $itemTotal;
+        ?>
+
+        <tr>
+            <td class="product-info">
+                <div class="checkout-img-box">
+                    <img src="../assets/images/<?php echo $item['image']; ?>" alt="<?php echo $item['name']; ?>">
+                </div>
+                <span><?php echo $item['name']; ?></span>
+            </td>
+
+            <td><?php echo $price; ?> SAR</td>
+
+            <td>
+                <form method="POST" action="../actions/UpdateCart.php">
+                    <input type="hidden" name="index" value="<?php echo $index; ?>">
+                    <input type="number" name="quantity" value="<?php echo $quantity; ?>" min="1" class="qty-input">
+                    <button type="submit" class="update-btn">Update</button>
+                </form>
+            </td>
+
+            <td><?php echo $itemTotal; ?> SAR</td>
+
+            <td>
+                <form method="POST" action="../actions/RemoveItem.php">
+                    <input type="hidden" name="index" value="<?php echo $index; ?>">
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+    <?php endforeach; ?>
+
+<?php endif; ?>
+</tbody>
+                    
                 </table>
             </div>
 
             <aside class="summary-card">
                 <h2>Order Summary</h2>
-                <p>Total Items: <span>3</span></p>
-                <p>Total Price: <span>520 SAR</span></p>
-
+                <p>Total Items: <span><?php echo $totalItems; ?></span></p>
+                <p>Total Price: <span><?php echo $totalPrice; ?> SAR</span></p>
+                <form method="POST" action="../actions/ClearCart.php">
+                    <button type="submit" class="clear-btn">Clear Cart</button>
+                </form>
                 <div class="summary-buttons">
                     <div class="shopping-actions">
                         <a href="Cakes.html" class="continue-link">Continue Shopping</a>
                         <button class="clear-btn">Delete All</button>
+
                     </div>
                     <button class="buy-btn">Buy Now</button>
                 </div>
