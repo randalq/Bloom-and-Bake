@@ -110,9 +110,10 @@ $totalPrice = 0;
                         <form method="POST" action="../actions/ClearCart.php">
                             <button type="submit" class="clear-btn">Delete All</button>
                         </form>
-
+                        <form method="POST" action="../actions/Buy.php">
+                            <button type="submit" class="buy-btn">Buy Now</button>
+                        </form>
                     </div>
-                    <button class="buy-btn">Buy Now</button>
                 </div>
             </aside>
         </section>
