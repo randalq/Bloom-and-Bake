@@ -3,7 +3,7 @@ $servername = "localhost";
 $username = "root";
 $password = ""; // Default XAMPP password is empty
 $dbname = "bloom_bake";
-$port = 3307;
+
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname, $port);
