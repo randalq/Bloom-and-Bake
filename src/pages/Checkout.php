@@ -103,13 +103,13 @@ $totalPrice = 0;
                 <h2>Order Summary</h2>
                 <p>Total Items: <span><?php echo $totalItems; ?></span></p>
                 <p>Total Price: <span><?php echo $totalPrice; ?> SAR</span></p>
-                <form method="POST" action="../actions/ClearCart.php">
-                    <button type="submit" class="clear-btn">Clear Cart</button>
-                </form>
+                
                 <div class="summary-buttons">
                     <div class="shopping-actions">
                         <a href="Cakes.html" class="continue-link">Continue Shopping</a>
-                        <button class="clear-btn">Delete All</button>
+                        <form method="POST" action="../actions/ClearCart.php">
+                            <button type="submit" class="clear-btn">Delete All</button>
+                        </form>
 
                     </div>
                     <button class="buy-btn">Buy Now</button>
