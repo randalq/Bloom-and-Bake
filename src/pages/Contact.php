@@ -73,5 +73,4 @@ goal is to show the store location.
     <?php include '../components/Footer.php'; ?>
 
 </body>
-
 </html>
