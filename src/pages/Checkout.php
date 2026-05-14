@@ -106,7 +106,7 @@ $totalPrice = 0;
                 
                 <div class="summary-buttons">
                     <div class="shopping-actions">
-                        <a href="Cakes.html" class="continue-link">Continue Shopping</a>
+                        <a href="HomePage.php" class="continue-link">Continue Shopping</a>
                         <form method="POST" action="../actions/ClearCart.php">
                             <button type="submit" class="clear-btn">Delete All</button>
                         </form>
