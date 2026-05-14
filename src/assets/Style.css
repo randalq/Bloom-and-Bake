@@ -1610,3 +1610,18 @@ footer {
     left: 100%;
     margin-left: 20px;
 }
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-processing {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-shipped {
+    background-color: #dcfce7;
+    color: #15803d;
+}

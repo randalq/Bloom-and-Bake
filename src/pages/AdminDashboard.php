@@ -46,7 +46,7 @@ $adminName = $_SESSION['admin_username'];
 
             <div class="dashboard-header-action">
 
-                <a href="Logout.php" class="logout-button">
+                <a href="Login.php" class="logout-button">
                     Logout
                 </a>
 

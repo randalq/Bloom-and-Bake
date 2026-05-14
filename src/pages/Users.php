@@ -9,6 +9,29 @@ session_start();
 
 include '../data/DbConnection.php';
 
+/* Delete user */
+
+if (isset($_GET['delete'])) {
+
+    $customer_id = $_GET['delete'];
+
+    $delete_sql = "DELETE FROM customers 
+                   WHERE customer_id = $customer_id";
+
+    if ($conn->query($delete_sql) === TRUE) {
+
+        $_SESSION['user_message'] = "User deleted successfully";
+
+    } else {
+
+        $_SESSION['user_message'] = "Failed to delete user";
+
+    }
+
+    header("Location: Users.php");
+    exit();
+}
+
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();
@@ -35,6 +58,7 @@ $result = $conn->query($sql);
     <main class="management-page">
 
         <header class="management-header">
+
             <a href="AdminDashboard.php" class="back-link">
                 Back to Dashboard
             </a>
@@ -42,17 +66,20 @@ $result = $conn->query($sql);
             <h1>Users Management</h1>
 
             <p>View and manage customer information</p>
+
         </header>
 
         <section class="management-toolbar">
 
             <div class="search-box">
+
                 <input 
                     type="text" 
                     id="searchInput"
                     placeholder="Search by name or email..."
                     onkeyup="searchUsers()"
                 >
+
             </div>
 
         </section>
@@ -62,41 +89,77 @@ $result = $conn->query($sql);
             <table class="data-table" id="usersTable">
 
                 <thead>
+
                     <tr>
+
                         <th>Customer ID</th>
+
                         <th>Customer Name</th>
+
                         <th>Customer Phone</th>
+
                         <th>Customer Email</th>
+
                         <th>Customer Address</th>
+
+                        <th>Actions</th>
+
                     </tr>
+
                 </thead>
 
                 <tbody>
 
-                    <?php
-                    if ($result->num_rows > 0) {
+                <?php
+                if ($result->num_rows > 0) {
 
-                        while ($row = $result->fetch_assoc()) {
-                            echo "
-                            <tr>
-                                <td>{$row['customer_id']}</td>
-                                <td>{$row['customer_name']}</td>
-                                <td>{$row['customer_phone']}</td>
-                                <td>{$row['customer_email']}</td>
-                                <td>{$row['customer_address']}</td>
-                            </tr>
-                            ";
-                        }
-
-                    } else {
+                    while ($row = $result->fetch_assoc()) {
 
                         echo "
                         <tr>
-                            <td colspan='5'>No users found</td>
+
+                            <td>{$row['customer_id']}</td>
+
+                            <td>{$row['customer_name']}</td>
+
+                            <td>{$row['customer_phone']}</td>
+
+                            <td>{$row['customer_email']}</td>
+
+                            <td>{$row['customer_address']}</td>
+
+                            <td>
+
+                                <a 
+                                    href='Update.php?type=user&id={$row['customer_id']}'
+                                    class='primary-action'
+                                >
+                                    Update
+                                </a>
+
+                                <a 
+                                    href='Users.php?delete={$row['customer_id']}'
+                                    class='logout-button'
+                                    onclick=\"return confirm('Are you sure you want to delete this user?')\"
+                                >
+                                    Delete
+                                </a>
+
+                            </td>
+
                         </tr>
                         ";
                     }
-                    ?>
+
+                } else {
+
+                    echo "
+                    <tr>
+                        <td colspan='6'>No users found</td>
+                    </tr>
+                    ";
+                }
+                ?>
 
                 </tbody>
 
@@ -105,7 +168,9 @@ $result = $conn->query($sql);
         </section>
 
         <footer class="table-footer">
+
             <p>Showing users</p>
+
         </footer>
 
     </main>
