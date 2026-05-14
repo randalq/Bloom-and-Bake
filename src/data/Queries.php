@@ -1,6 +1,3 @@
-
-<!-- -- Members: Muneera Alkhaldi , Rand Alqarni
--- Purpose: Initialize the database structure and support dynamic inventory management. -->
 <?php
 include 'DbConnection.php';
 

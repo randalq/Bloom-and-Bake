@@ -35,6 +35,19 @@ function imageUrl($image, $category) {
     return $category === 'Flowers' ? '../assets/images/flower-1.jpeg' : '../assets/images/cake-1.jpeg';
 }
 
+function getStockStatusLabel($stock) {
+    if ($stock <= 0) {
+        return ['label' => 'Out of Stock', 'class' => 'status-out-of-stock'];
+    }
+    if ($stock <= 3) {
+        return ['label' => 'Limited Stock', 'class' => 'status-limited-stock'];
+    }
+    if ($stock <= 8) {
+        return ['label' => 'Moving Fast', 'class' => 'status-moving-fast'];
+    }
+    return ['label' => 'Available Now', 'class' => 'status-available'];
+}
+
 /**
  * loadProduct($conn, $id)
  * Fetches a single product from the database by ID using prepared statement
@@ -56,6 +69,8 @@ $product = null;
 $messages = [];
 $quantity = 1;
 $orderNote = '';
+$customerId = isset($_SESSION['customer_id']) ? (int) $_SESSION['customer_id'] : null;
+$isWishlisted = false;
 
 // Get note for current product if it exists
 if ($productId) {
@@ -94,14 +109,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
             if ($quantity < 1) {
                 $messages[] = ['type' => 'error', 'text' => 'Please choose at least one item to add to cart.'];
             } elseif ($quantity > $stock) {
-                $messages[] = ['type' => 'error', 'text' => 'Requested quantity exceeds available stock.'];
+                $messages[] = ['type' => 'error', 'text' => 'Requested quantity not available.'];
             } else {
                 // Create order in database with the note
                 require_once '../data/Queries.php';
-                $customerId = 1; // Use dummy customer ID for anonymous users
+                $orderCustomerId = $customerId ?: 1;
                 
                 // Check if customer exists, if not create a guest customer
-                $checkCustomer = $conn->query("SELECT customer_id FROM customers WHERE customer_id = $customerId");
+                $checkCustomer = $conn->query("SELECT customer_id FROM customers WHERE customer_id = $orderCustomerId");
                 if ($checkCustomer->num_rows == 0) {
                     // Create guest customer
                     $conn->query("INSERT INTO customers (customer_id, customer_name, customer_phone, customer_email, customer_address) 
@@ -148,19 +163,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                 }
                 
                 // Dont unset the order_note since it's now per-product
-                $messages[] = ['type' => 'success', 'text' => 'Added to cart successfully.'];
                 $_SESSION['cart_success'] = true;
+                header('Location: ProductDetails.php?id=' . $postProductId);
+                exit;
             }
-        }
-        if (isset($_POST['add_to_wishlist'])) {
-            if (!isset($_SESSION['wishlist'])) {
-                $_SESSION['wishlist'] = [];
-            }
-            if (!in_array($product['product_id'], $_SESSION['wishlist'], true)) {
-                $_SESSION['wishlist'][] = $product['product_id'];
-            }
-            header('Location: Wishlist.php');
-            exit();
         }
         if (isset($_POST['save_note'])) {
             $messages[] = ['type' => 'success', 'text' => 'Your note has been saved for checkout.'];
@@ -171,6 +177,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
 
 if (!$product && $productId) {
     $product = loadProduct($conn, $productId);
+}
+
+if ($product && $customerId) {
+    $wishStmt = $conn->prepare('SELECT 1 FROM wishlists WHERE customer_id = ? AND product_id = ? LIMIT 1');
+    $wishStmt->bind_param('ii', $customerId, $product['product_id']);
+    $wishStmt->execute();
+    $wishResult = $wishStmt->get_result();
+    $isWishlisted = $wishResult && $wishResult->num_rows > 0;
 }
 
 if (!$product) {
@@ -190,6 +204,10 @@ $recommendations = [];
 if ($product) {
     $recommendations = getRecommendations($conn, (int)$product['product_id'], $product['category']);
 }
+
+$showCartSuccess = isset($_SESSION['cart_success']) && $_SESSION['cart_success'];
+$showNoteSuccess = isset($_SESSION['note_success']) && $_SESSION['note_success'];
+unset($_SESSION['cart_success'], $_SESSION['note_success']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -199,6 +217,8 @@ if ($product) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $pageTitle ?></title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
     <style>
         .image-card { position: relative; }
         .product-help-icon {
@@ -282,25 +302,19 @@ if ($product) {
         .help-modal li {
             margin-bottom: 0.75rem;
         }
-        .help-modal-close {
+        .modal-close-btn {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 2.25rem;
-            height: 2.25rem;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: none;
             border: none;
-            border-radius: 50%;
-            background: #f4f4f4;
-            color: #333333;
-            font-size: 1.25rem;
-            font-weight: 700;
+            font-size: 1.4rem;
+            color: #44423f;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            line-height: 1;
         }
-        .help-modal-close:hover {
-            background: #e9e9e9;
+        .modal-close-btn:hover {
+            color: #000000;
         }
 
         /* Success Modal Styles */
@@ -337,26 +351,6 @@ if ($product) {
             margin: 0;
             color: #4d4d4d;
             font-size: 1rem;
-        }
-        .success-modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 2.25rem;
-            height: 2.25rem;
-            border: none;
-            border-radius: 50%;
-            background: #f4f4f4;
-            color: #333333;
-            font-size: 1.25rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .success-modal-close:hover {
-            background: #e9e9e9;
         }
 
         .note-label {
@@ -481,10 +475,10 @@ if ($product) {
                 $stock = (int) $product['stock'];
                 $image = imageUrl($product['image'], $product['category']);
                 $specLabel = $product['category'] === 'Flowers' ? 'Stem Count' : 'Serving Size';
-                $specValue = $product['category'] === 'Flowers' ? '12 premium long-stem picks' : 'Serves 8–10 people';
+                $specValue = $product['category'] === 'Flowers' ? '12 premium long-stem picks' : 'Serves 8-10 people';
                 $careHeading = $product['category'] === 'Flowers' ? 'Flowers Care' : 'Cake Care';
                 $careItems = $product['category'] === 'Flowers' ? [
-                    'Trim 2–3 cm from stems at a diagonal before placing in water.',
+                    'Trim 2-3 cm from stems at a diagonal before placing in water.',
                     'Place in a clean vase with fresh, cool water.',
                     'Change water every two days and re-trim stems.',
                     'Keep away from direct sunlight and heat sources.',
@@ -530,16 +524,16 @@ if ($product) {
 
                         <div class="quantity-stock-row">
                             <div class="qty-control">
-                                <button type="button" class="qty-btn" id="decrease-qty">−</button>
-                                <span class="qty-display" id="qty-display"><?= $quantity ?></span>
+                                <button type="button" class="qty-btn" id="decrease-qty">&#8722;</button>                                <span class="qty-display" id="qty-display"><?= $quantity ?></span>
                                 <button type="button" class="qty-btn" id="increase-qty">+</button>
                             </div>
-                            <p class="product-stock"><?= $stock > 0 ? 'In stock: ' . $stock : 'Out of stock' ?></p>
+                            <?php $stockStatus = getStockStatusLabel((int)$product['stock']); ?>
+                            <p class="product-status-label <?= $stockStatus['class'] ?>"><?= $stockStatus['label'] ?></p>
                         </div>
 
                         <div class="product-actions">
                             <button type="submit" name="add_to_cart" class="secondary-button add-to-cart" <?= $stock <= 0 ? 'disabled' : '' ?>>ADD TO CART</button>
-                            <button type="submit" name="add_to_wishlist" class="secondary-button">ADD TO WISHLIST</button>
+                            <button type="button" id="wishlistToggleButton" class="secondary-button <?= $isWishlisted ? 'wishlist-active' : '' ?>" onclick="toggleWishlist(<?= (int)$product['product_id'] ?>, this)"><?= $isWishlisted ? 'REMOVE FROM WISHLIST' : 'ADD TO WISHLIST' ?></button>
                             <button type="button" id="help-toggle" class="secondary-button">Help ?</button>
                         </div>
                         <input type="hidden" id="quantity-input" name="quantity" value="<?= $quantity ?>">
@@ -571,7 +565,7 @@ if ($product) {
 
                     <div id="help-modal-overlay" class="help-modal-overlay" style="display: none;">
                         <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
-                            <button type="button" class="help-modal-close" aria-label="Close help">×</button>
+                            <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
                             <h4 id="help-modal-title">How to use this page</h4>
                             <ul>
                                 <li>Use the quantity buttons to choose how many items you want.</li>
@@ -585,7 +579,7 @@ if ($product) {
                     <!-- Success Modal for Cart and Notes -->
                     <div id="success-modal-overlay" class="success-modal-overlay" style="display: none;">
                         <div class="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
-                            <button type="button" class="success-modal-close" aria-label="Close">×</button>
+                            <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
                             <h4 id="success-modal-title">Success!</h4>
                             <p id="success-modal-message"></p>
                         </div>
@@ -600,7 +594,7 @@ if ($product) {
                     <table class="specs-table">
                         <tr>
                             <td class="spec-label">Shelf Life</td>
-                            <td><?= $product['category'] === 'Flowers' ? '7–10 days with proper care' : '2–3 days refrigerated' ?></td>
+                            <td><?= $product['category'] === 'Flowers' ? '7-10 days with proper care' : '2-3 days refrigerated' ?></td>
                         </tr>
                         <tr>
                             <td class="spec-label">Origin</td>
@@ -682,7 +676,7 @@ if ($product) {
         const qtyInput = document.getElementById('quantity-input');
         const helpToggle = document.getElementById('help-toggle');
         const helpModalOverlay = document.getElementById('help-modal-overlay');
-        const helpModalClose = document.querySelector('.help-modal-close');
+        const helpModalClose = document.querySelector('#help-modal-overlay .modal-close-btn');
         const productForm = document.querySelector('.product-form');
         const maxStock = <?= isset($product) ? (int)$product['stock'] : 0 ?>;
 
@@ -706,8 +700,7 @@ if ($product) {
             const quantity = parseInt(qtyInput.value, 10) || 0;
             if (quantity < 1 || quantity > maxStock) {
                 event.preventDefault();
-                alert(`Quantity must be at least 1 and no more than ${maxStock}.`);
-            }
+                showInfoModal('Quantity must be between 1 and the available stock.');            }
         });
 
         // Show the help modal when the Help ? button is clicked
@@ -746,20 +739,18 @@ if ($product) {
 
         // Success modal handling
         const successModalOverlay = document.getElementById('success-modal-overlay');
-        const successModalClose = document.querySelector('.success-modal-close');
+        const successModalClose = document.querySelector('#success-modal-overlay .modal-close-btn');
         const successModalMessage = document.getElementById('success-modal-message');
 
         // Show success modal if session indicates success
-        <?php if (isset($_SESSION['cart_success']) && $_SESSION['cart_success']): ?>
+        <?php if ($showCartSuccess): ?>
             successModalMessage.textContent = 'Added to cart successfully';
             successModalOverlay.style.display = 'flex';
-            <?php unset($_SESSION['cart_success']); ?>
         <?php endif; ?>
 
-        <?php if (isset($_SESSION['note_success']) && $_SESSION['note_success']): ?>
+        <?php if ($showNoteSuccess): ?>
             successModalMessage.textContent = 'Your note has been saved for checkout';
             successModalOverlay.style.display = 'flex';
-            <?php unset($_SESSION['note_success']); ?>
         <?php endif; ?>
 
         // Close success modal when close button is clicked
@@ -778,3 +769,5 @@ if ($product) {
 </body>
 
 </html>
+
+

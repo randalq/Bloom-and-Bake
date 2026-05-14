@@ -12,7 +12,8 @@
     <title>Home - Bloom & Bake</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/Style.css">
-
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -177,3 +178,4 @@
 </body>
 
 </html>
+

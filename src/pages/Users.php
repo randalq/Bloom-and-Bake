@@ -51,6 +51,7 @@ $result = $conn->query($sql);
     <link rel="stylesheet" href="../assets/Style.css">
 
     <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -177,3 +178,4 @@ $result = $conn->query($sql);
 
 </body>
 </html>
+

@@ -69,6 +69,7 @@ $result = $conn->query($sql);
 
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -260,3 +261,4 @@ if (isset($_SESSION['order_message'])) {
 
 </body>
 </html>
+

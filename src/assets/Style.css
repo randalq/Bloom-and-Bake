@@ -321,6 +321,39 @@ header {
     margin-bottom: 10px;
 }
 
+..product-status-label {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(188, 143, 123, 0.12);
+    color: #7b685d;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.product-status-label.status-out-of-stock {
+    background: rgba(224, 77, 77, 0.12);
+    color: #a23d3d;
+}
+
+.product-status-label.status-limited-stock {
+    background: rgba(248, 191, 73, 0.12);
+    color: #b47d12;
+}
+
+.product-status-label.status-moving-fast {
+    background: rgba(109, 164, 255, 0.12);
+    color: #365f96;
+}
+
+.product-status-label.status-available {
+    background: rgba(120, 176, 92, 0.14);
+    color: #4d703f;
+}
+
 .product-name {
     font-size: 15px;
     font-weight: normal;
@@ -372,6 +405,12 @@ header {
     color: #ffffff;
     border-color: #bc8f7b;
     box-shadow: 0 4px 14px rgba(188, 143, 123, 0.35);
+}
+
+.secondary-button.wishlist-active {
+    background-color: #bc8f7b;
+    color: #ffffff;
+    border-color: #bc8f7b;
 }
 
 

@@ -1,17 +1,12 @@
 <?php
 /**
- * 
- * Author: Renad Ali Alqahtani - 2230004629
- *
- * Purpose: Display all products the user has added to their wishlist.
- * Fetches product details from the database using IDs stored in session.
+ * Purpose: Display all products saved to the logged-in customer's wishlist.
+ * Wishlist items are loaded from the database and removed via AJAX.
  */
 
 session_start();
 require_once '../data/DbConnection.php';
 
-//  UTILITY FUNCTIONS 
-// Functions for data sanitization, image URL generation, and database queries
 function clean($value) {
     return htmlspecialchars(trim(str_replace(["\r", "\n"], '', $value)), ENT_QUOTES, 'UTF-8');
 }
@@ -25,41 +20,28 @@ function imageUrl($image, $category) {
     return $category === 'Flowers' ? '../assets/images/flower-1.jpeg' : '../assets/images/cake-1.jpeg';
 }
 
-function loadProduct($conn, $id) {
-    $stmt = $conn->prepare('SELECT * FROM products WHERE product_id = ? LIMIT 1');
-    $stmt->bind_param('i', $id);
+$pageTitle = 'Wishlist - Bloom & Bake';
+$customerId = isset($_SESSION['customer_id']) ? (int) $_SESSION['customer_id'] : null;
+$products = [];
+$loginMessage = null;
+
+if ($customerId) {
+    $stmt = $conn->prepare(
+        'SELECT p.*
+         FROM wishlists w
+         INNER JOIN products p ON p.product_id = w.product_id
+         WHERE w.customer_id = ?
+         ORDER BY w.created_at DESC'
+    );
+    $stmt->bind_param('i', $customerId);
     $stmt->execute();
     $result = $stmt->get_result();
-    return $result ? $result->fetch_assoc() : null;
-}
-
-//  HANDLE REMOVE ACTION 
-// Process form submission to remove items from wishlist
-$messages = [];
-$wishlistIds = $_SESSION['wishlist'] ?? [];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove_id'])) {
-    $removeId = filter_input(INPUT_POST, 'remove_id', FILTER_VALIDATE_INT);
-    if ($removeId !== null && $removeId !== false && isset($_SESSION['wishlist'])) {
-        $_SESSION['wishlist'] = array_values(array_filter($_SESSION['wishlist'], function ($itemId) use ($removeId) {
-            return $itemId !== $removeId;
-        }));
+    while ($row = $result->fetch_assoc()) {
+        $products[] = $row;
     }
-    header('Location: Wishlist.php');
-    exit();
+} else {
+    $loginMessage = 'Your wishlist is saved for logged-in customers. Please log in to access it.';
 }
-
-//  LOAD WISHLIST PRODUCTS 
-// Fetch product details for all items in the user's wishlist
-$products = [];
-foreach ($wishlistIds as $id) {
-    $product = loadProduct($conn, (int)$id);
-    if ($product) {
-        $products[] = $product;
-    }
-}
-
-$pageTitle = 'Wishlist - Bloom & Bake';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -69,8 +51,9 @@ $pageTitle = 'Wishlist - Bloom & Bake';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $pageTitle ?></title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+<script src="../assets/accessibility.js" defer></script>
     <style>
-        /* Custom styles for wishlist page elements */
         .image-card { position: relative; }
         .product-help-icon {
             position: absolute;
@@ -118,9 +101,6 @@ $pageTitle = 'Wishlist - Bloom & Bake';
             border-style: solid;
             border-color: transparent transparent #ffffff transparent;
         }
-        .remove-form {
-            margin-top: 1rem;
-        }
         .remove-button {
             width: 100%;
             background: #ffffff;
@@ -143,7 +123,6 @@ $pageTitle = 'Wishlist - Bloom & Bake';
 </head>
 
 <body>
-    <!-- ========== HEADER SECTION ========== -->
     <header>
         <h1>Bloom &amp; Bake</h1>
 
@@ -160,12 +139,11 @@ $pageTitle = 'Wishlist - Bloom & Bake';
             </div>
             <div class="user-icon">
                 <img src="../assets/icons/user.png" alt="User Icon">
-                <a href="Login.html" class="login-link">Login</a>
+                <a href="Login.php" class="login-link">Login</a>
             </div>
         </div>
     </header>
 
-    <!-- ========== MAIN CONTENT ========== -->
     <main>
         <section class="category-section" id="wishlist">
             <header class="category-section-header">
@@ -173,8 +151,12 @@ $pageTitle = 'Wishlist - Bloom & Bake';
                 <p class="section-description">Review the products you've saved for later.</p>
             </header>
 
-            <?php if (!empty($products)): ?>
-                <!-- ========== WISHLIST PRODUCTS GRID ========== -->
+            <?php if (!$customerId): ?>
+                <div class="empty-message">
+                    <p><?= clean($loginMessage) ?></p>
+                    <p><a href="Login.php" class="secondary-button">Log in to view your wishlist</a></p>
+                </div>
+            <?php elseif (!empty($products)): ?>
                 <ul class="category-grid">
                     <?php foreach ($products as $product): ?>
                         <?php
@@ -182,16 +164,9 @@ $pageTitle = 'Wishlist - Bloom & Bake';
                             $name = clean($product['product_name']);
                             $price = number_format((float) $product['price'], 2);
                             $description = clean($product['description']);
-                            $stock = (int) $product['stock'];
-                            $bestSeller = (int) $product['best_seller'];
                             $image = imageUrl($product['image'], $product['category']);
                         ?>
                         <li class="product-card">
-                            <?php if ($bestSeller === 1): ?>
-                                <span class="best-seller">BEST SELLER</span>
-                            <?php elseif ($stock <= 0): ?>
-                                <span class="out-of-stock">SOLD OUT</span>
-                            <?php endif; ?>
                             <figure class="image-card">
                                 <a href="ProductDetails.php?id=<?= $productId ?>">
                                     <img src="<?= $image ?>" alt="<?= $name ?>">
@@ -204,17 +179,13 @@ $pageTitle = 'Wishlist - Bloom & Bake';
                                     <h4 class="product-name"><?= $name ?></h4>
                                     <p class="product-price"><?= $price ?> SAR</p>
                                 </div>
-                                <p class="product-stock"><?= $stock > 0 ? 'In stock: ' . $stock : 'Out of stock' ?></p>
-                                <form method="post" class="remove-form">
-                                    <input type="hidden" name="remove_id" value="<?= $productId ?>">
-                                    <button type="submit" class="remove-button">Remove</button>
-                                </form>
+                                <p class="description"><?= $description ?></p>
+                                <button type="button" class="remove-button" onclick="toggleWishlist(<?= $productId ?>, this)">Remove</button>
                             </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
             <?php else: ?>
-                <!-- ========== EMPTY WISHLIST MESSAGE ========== -->
                 <div class="empty-message">
                     <p>Your wishlist is empty. Browse our products and add favorites.</p>
                 </div>
@@ -222,7 +193,6 @@ $pageTitle = 'Wishlist - Bloom & Bake';
         </section>
     </main>
 
-    <!-- ========== FOOTER SECTION ========== -->
     <footer>
         <div class="footer-container">
             <section class="footer-col">
@@ -256,18 +226,7 @@ $pageTitle = 'Wishlist - Bloom & Bake';
             <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
         </div>
     </footer>
-
-    <!-- ========== JAVASCRIPT FOR INTERACTIVITY ========== -->
-    <script>
-        // Handle info button popup toggling
-        document.querySelectorAll('.product-help-icon').forEach(button => {
-            button.addEventListener('click', () => {
-                const popup = button.nextElementSibling;
-                if (!popup) return;
-                popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
-            });
-        });
-    </script>
 </body>
 
 </html>
+

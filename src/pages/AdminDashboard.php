@@ -26,6 +26,7 @@ $adminName = $_SESSION['admin_username'];
     <link rel="stylesheet" href="../assets/Style.css">
 
     <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -74,3 +75,4 @@ $adminName = $_SESSION['admin_username'];
 
 </body>
 </html>
+

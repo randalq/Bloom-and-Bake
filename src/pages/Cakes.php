@@ -1,10 +1,7 @@
-
-
-<?php
+﻿<?php
 /**
- * Cakes.php
- * CIS423 Web-based Systems - Bloom & Bake Project
- * Author: Renad
+ 
+ * Author: Renad Ali Alqahtani - 2230004629
  * 
  * Purpose: Display all cake products from the database with images, names, prices, and stock information.
  * Allows users to view product details, add items to cart, and manage their shopping experience.
@@ -12,7 +9,7 @@
 
 include '../data/DbConnection.php';
 
-// ========== DATABASE QUERY ==========
+// DATABASE QUERY 
 // Fetch all products with category 'Cakes' from the database using prepared statement
 
 $category = 'Cakes';
@@ -21,7 +18,7 @@ $stmt->bind_param('s', $category);
 $stmt->execute();
 $products = $stmt->get_result();
 
-// ========== UTILITY FUNCTIONS ==========
+//  UTILITY FUNCTIONS 
 /**
  * clean($value)
  * Sanitizes user-facing data by escaping HTML characters and removing extra whitespace
@@ -53,6 +50,8 @@ function imageUrl($image, $category) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cakes</title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
     <style>
         .image-card { position: relative; }
         .product-help-icon {
@@ -140,8 +139,6 @@ function imageUrl($image, $category) {
                         <li class="product-card">
                             <?php if ($bestSeller == 1): ?>
                                 <span class="best-seller">BEST SELLER</span>
-                            <?php elseif ($stock <= 0): ?>
-                                <span class="out-of-stock">SOLD OUT</span>
                             <?php endif; ?>
                             <figure class="image-card">
                                 <a href="ProductDetails.php?id=<?= $productId ?>">
@@ -156,7 +153,6 @@ function imageUrl($image, $category) {
                                     <p class="product-price"><?= $price ?> SAR</p>
                                 </div>
                                 <p class="description"><?= $description ?></p>
-                                <p class="product-stock"><?= $stock > 0 ? 'In stock: ' . $stock : 'Out of stock' ?></p>
                                 <a href="ProductDetails.php?id=<?= $productId ?>" class="secondary-button">VIEW DETAILS</a>
                             </div>
                         </li>
@@ -173,8 +169,8 @@ function imageUrl($image, $category) {
     <?php include '../components/Footer.php'; ?>
 
     <script>
-        // ========== INFO BUTTON POPUP HANDLER ==========
-        // When user hovers over the info (i) button, show the product description popup
+        //  INFO BUTTON POPUP HANDLER 
+        // When user hovers over the info button, show the product description popup
         // Each popup is positioned relative to its product card and contains the product description
         document.querySelectorAll('.product-help-icon').forEach(button => {
             button.addEventListener('mouseenter', () => {
@@ -194,3 +190,5 @@ function imageUrl($image, $category) {
 </body>
 
 </html>
+
+

@@ -56,6 +56,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bloom &amp; Bake - Login</title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -109,3 +111,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </body>
 
 </html>
+

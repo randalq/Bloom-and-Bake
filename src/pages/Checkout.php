@@ -9,6 +9,8 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout</title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -95,3 +97,4 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
 </body>
 
 </html>
+

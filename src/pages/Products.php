@@ -51,6 +51,7 @@ $result = $conn->query($sql);
     <link rel="stylesheet" href="../assets/Style.css">
 
     <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <?php
@@ -214,3 +215,4 @@ if (isset($_SESSION['product_message'])) {
 
 </body>
 </html>
+

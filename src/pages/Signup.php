@@ -47,6 +47,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Signup</title>
 
     <link rel="stylesheet" href="../assets/Style.css">
+    <script src="../assets/script.js" defer></script>
+    <script src="../assets/accessibility.js" defer></script>
 </head>
 
 <body>
@@ -56,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <section class="login-card">
 
         <div class="login-logo">
-            <img src="../Images/Blom&Bake.jpg" alt="Bloom & Bake Logo">
+            <img src="../assets/images/Blom&Bake.jpg" alt="Bloom & Bake Logo">
         </div>
 
         <div class="login-header">
@@ -155,3 +157,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </body>
 </html>
+
