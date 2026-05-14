@@ -1,6 +1,6 @@
 <?php
 session_start();
 unset($_SESSION['cart']);
-header("Location: Checkout.php");
+header("Location: ../pages/Checkout.php");
 exit();
 ?>
