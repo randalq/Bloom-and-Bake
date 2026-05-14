@@ -11,6 +11,7 @@
             <nav>
                 <a href="Flowers.php">Flowers</a>
                 <a href="Cakes.php">Cakes</a>
+                <a href="Wishlist.php">Wishlist</a>
             </nav>
         </section>
 

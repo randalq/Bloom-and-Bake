@@ -458,7 +458,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
     <section class="section">
 
@@ -667,7 +667,36 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 
     </section>
 
-    <?php include '../includes/Footer.php'; ?>
+    <footer>
+        <div class="footer-container">
+            <section class="footer-col">
+                <h3>Shop</h3>
+                <nav>
+                    <a href="Flowers.php">Flowers</a>
+                    <a href="Cakes.php">Cakes</a>
+                </nav>
+            </section>
+            <section class="footer-col">
+                <h3>Company</h3>
+                <nav>
+                    <a href="About.html">About</a>
+                    <a href="Contact.html">Contact</a>
+                    <a href="Contact.html">Help &amp; FAQs</a>
+                    <a href="#">Terms of Service</a>
+                </nav>
+            </section>
+            <section class="footer-col">
+                <h3>Join Our Family</h3>
+                <form action="#" class="subscribe-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
+        </div>
+    </footer>
 
     <script>
         const decreaseButton = document.getElementById('decrease-qty');

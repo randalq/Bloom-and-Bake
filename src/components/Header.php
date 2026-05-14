@@ -14,9 +14,11 @@ goal is to provide branding and navigation.
     <h1>Bloom & Bake</h1>
 
     <nav>
-        <a href="HomePage.php" class="active">Home</a>
-        <a href="Flowers.php">Flowers</a>
-        <a href="Cakes.php">Cakes</a>
+        <?php $current = basename($_SERVER['PHP_SELF']); ?>
+        <a href="HomePage.php" <?= $current === 'HomePage.php' ? 'class="active"' : '' ?>>Home</a>
+        <a href="Flowers.php" <?= $current === 'Flowers.php' ? 'class="active"' : '' ?>>Flowers</a>
+        <a href="Cakes.php" <?= $current === 'Cakes.php' ? 'class="active"' : '' ?>>Cakes</a>
+        <a href="Wishlist.php" <?= $current === 'Wishlist.php' ? 'class="active"' : '' ?>>Wishlist</a>
     </nav>
 
     <div class="header-actions">
@@ -36,9 +38,7 @@ goal is to provide branding and navigation.
     - Shows "Login" if user is not logged in
     - Changes to "Logout" after successful login
     -->
-<div class="login-link">
-    <a href="Login.php" id="authLink">Login</a>
-</div>
+
 </header>
 
 <!-- 

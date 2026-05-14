@@ -123,26 +123,7 @@ if ($customerId) {
 </head>
 
 <body>
-    <header>
-        <h1>Bloom &amp; Bake</h1>
-
-        <nav>
-            <a href="HomePage.html">Home</a>
-            <a href="Flowers.php">Flowers</a>
-            <a href="Cakes.php">Cakes</a>
-        </nav>
-
-        <div class="header-actions">
-            <div class="cart-icon">
-                <img src="../assets/icons/shopping-cart.png" alt="Shopping Cart Icon">
-                <a href="Checkout.html">Checkout</a>
-            </div>
-            <div class="user-icon">
-                <img src="../assets/icons/user.png" alt="User Icon">
-                <a href="Login.php" class="login-link">Login</a>
-            </div>
-        </div>
-    </header>
+    <?php include '../components/Header.php'; ?>
 
     <main>
         <section class="category-section" id="wishlist">
@@ -200,6 +181,7 @@ if ($customerId) {
                 <nav>
                     <a href="Flowers.php">Flowers</a>
                     <a href="Cakes.php">Cakes</a>
+            <a href="Wishlist.php">Wishlist</a>
                 </nav>
             </section>
 
