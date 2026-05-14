@@ -1,44 +1,15 @@
-<<<<<<< HEAD
-﻿<?php
-include '../data/DbConnection.php';
-=======
-﻿
 <?php
-/**
- * Flowers.php
- * CIS423 Web-based Systems - Bloom & Bake Project
- * Author: Renad
- * 
- * Purpose: Display all flower products from the database with images, names, prices, and stock information.
- * Allows users to view product details, add items to cart, and manage their shopping experience.
- */
-
-require_once '../data/DbConnection.php';
-
-// ========== DATABASE QUERY ==========
-// Fetch all products with category 'Flowers' from the database using prepared statement
->>>>>>> c8d898916369a3794896a172be3c52dd34f8867c
+include '../data/DbConnection.php';
 $category = 'Flowers';
 $stmt = $conn->prepare('SELECT * FROM products WHERE TRIM(category) = ?');
 $stmt->bind_param('s', $category);
 $stmt->execute();
 $products = $stmt->get_result();
 
-// ========== UTILITY FUNCTIONS ==========
-/**
- * clean($value)
- * Sanitizes user-facing data by escaping HTML characters and removing extra whitespace
- * Prevents XSS attacks and ensures proper HTML rendering
- */
 function clean($value) {
     return htmlspecialchars(trim(str_replace(["\r", "\n"], '', $value)), ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * imageUrl($image, $category)
- * Constructs the proper image URL for product display
- * If the image file exists, returns the actual path; otherwise returns a default image based on category
- */
 function imageUrl($image, $category) {
     $image = trim(str_replace(["\r", "\n"], '', $image));
     $file = __DIR__ . '/../assets/images/' . $image;
@@ -109,7 +80,7 @@ function imageUrl($image, $category) {
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
 
     <main>
@@ -120,18 +91,9 @@ function imageUrl($image, $category) {
             </header>
 
             <?php if ($products && $products->num_rows > 0): ?>
-                <!-- ========== PRODUCT GRID DISPLAY ==========
-                     Iterate through all fetched flower products and display each with:
-                     - Best seller/sold out badge if applicable
-                     - Product image (clickable to ProductDetails)
-                     - Info button with description popup
-                     - Product name, price, stock status
-                     - Link to view full product details
-                -->
                 <ul class="category-grid">
                     <?php while ($product = $products->fetch_assoc()): ?>
                         <?php
-                            // Extract and clean product data from database
                             $productId = (int) $product['product_id'];
                             $name = clean($product['product_name']);
                             $price = number_format((float) $product['price'], 2);
@@ -150,8 +112,8 @@ function imageUrl($image, $category) {
                                 <a href="ProductDetails.php?id=<?= $productId ?>">
                                     <img src="<?= $image ?>" alt="<?= $name ?>">
                                 </a>
-                                <button type="button" class="product-help-icon" aria-label="Product help">i</button>
-                                <div class="product-help-popup"><?= $description ?></div>
+                                <button type="button" class="product-help-icon" aria-label="Product help">ℹ</button>
+                                <div class="product-help-popup">Click View Details to see more info and add to cart.</div>
                             </figure>
                             <div class="product-details">
                                 <div class="name-price">
@@ -173,24 +135,14 @@ function imageUrl($image, $category) {
         </section>
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 
     <script>
-        // ========== INFO BUTTON POPUP HANDLER ==========
-        // When user hovers over the info (i) button, show the product description popup
-        // Each popup is positioned relative to its product card and contains the product description
         document.querySelectorAll('.product-help-icon').forEach(button => {
-            button.addEventListener('mouseenter', () => {
+            button.addEventListener('click', () => {
                 const popup = button.nextElementSibling;
                 if (!popup) return;
-                // Show popup on hover
-                popup.style.display = 'block';
-            });
-            button.addEventListener('mouseleave', () => {
-                const popup = button.nextElementSibling;
-                if (!popup) return;
-                // Hide popup when mouse leaves
-                popup.style.display = 'none';
+                popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
             });
         });
     </script>

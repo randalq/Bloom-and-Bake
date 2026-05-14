@@ -13,7 +13,7 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
 
 <body>
 
-    <?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
     <main class="checkout-page">
         <section class="checkout-header">
@@ -90,7 +90,7 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
         </section>
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 
 </body>
 

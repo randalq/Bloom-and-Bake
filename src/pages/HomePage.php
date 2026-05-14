@@ -17,7 +17,7 @@
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
     <main>
         <section class="hero-section">
@@ -173,7 +173,7 @@
 
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 </body>
 
 </html>

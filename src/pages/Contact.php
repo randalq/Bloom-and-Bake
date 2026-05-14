@@ -14,7 +14,7 @@
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
     <main class="contact-page">
         <h2> Contact Us </h2>
@@ -55,7 +55,7 @@
         </section>
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 
 </body>
 

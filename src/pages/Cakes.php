@@ -1,8 +1,5 @@
-<<<<<<< HEAD
-﻿<?php
-include '../data/DbConnection.php';
-=======
-﻿
+
+
 <?php
 /**
  * Cakes.php
@@ -13,11 +10,11 @@ include '../data/DbConnection.php';
  * Allows users to view product details, add items to cart, and manage their shopping experience.
  */
 
-require_once '../data/DbConnection.php';
+include '../data/DbConnection.php';
 
 // ========== DATABASE QUERY ==========
 // Fetch all products with category 'Cakes' from the database using prepared statement
->>>>>>> c8d898916369a3794896a172be3c52dd34f8867c
+
 $category = 'Cakes';
 $stmt = $conn->prepare('SELECT * FROM products WHERE TRIM(category) = ?');
 $stmt->bind_param('s', $category);
@@ -109,7 +106,7 @@ function imageUrl($image, $category) {
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
 
     <main>
@@ -173,7 +170,7 @@ function imageUrl($image, $category) {
         </section>
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 
     <script>
         // ========== INFO BUTTON POPUP HANDLER ==========

@@ -14,7 +14,7 @@
 
 <body>
 
-<?php include '../includes/Header.php'; ?>
+<?php include '../components/Header.php'; ?>
 
     <main class="about-page">
         <h2>About Bloom & Bake</h2>
@@ -23,7 +23,7 @@
         </p>
     </main>
 
-    <?php include '../includes/Footer.php'; ?>
+    <?php include '../components/Footer.php'; ?>
 
 </body>
 

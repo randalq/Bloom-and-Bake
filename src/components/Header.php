@@ -39,7 +39,7 @@ goal is to provide branding and navigation.
 <div class="login-link">
     <a href="Login.php" id="authLink">Login</a>
 </div>
-
+</header>
 
 <!-- 
 Authentication Script:
