@@ -29,35 +29,65 @@ unset($_SESSION['success_message']);
 
 .success-modal {
     position: relative;
-    width: min(400px, 100%);
+    width: min(520px, 90%);
     background: #ffffff;
-    border-radius: 22px;
-    padding: 2rem 1.75rem 1.5rem;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
     color: #2c2c2c;
     text-align: center;
+    border: 1px solid #e7dfd5;
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background-color: #8B9E80;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    font-weight: bold;
 }
 
 .success-modal h4 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    font-size: 1.25rem;
-    color: #8B9E80;
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    color: #4a3a30;
 }
 
 .success-modal p {
-    margin: 0;
-    color: #4d4d4d;
-    font-size: 1rem;
+    margin: 0 0 1.8rem;
+    color: #7b685d;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.success-home-btn {
+    display: inline-block;
+    padding: 13px 32px;
+    background-color: #8B9E80;
+    color: #ffffff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.success-home-btn:hover {
+    background-color: #788a70;
 }
 
 .modal-close-btn {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    top: 1rem;
+    right: 1rem;
     background: none;
     border: none;
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     color: #44423f;
     cursor: pointer;
 }
@@ -170,8 +200,17 @@ unset($_SESSION['success_message']);
 <div id="success-modal-overlay" class="success-modal-overlay">
     <div class="success-modal" role="dialog" aria-modal="true">
         <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
-        <h4>Success!</h4>
-        <p><?php echo $successMessage; ?></p>
+
+        <div class="success-icon">✓</div>
+
+        <h4>Order Placed Successfully!</h4>
+
+        <p>
+            Thank you for shopping with Bloom & Bake.  
+            Your order has been confirmed!
+        </p>
+
+        <a href="HomePage.php" class="success-home-btn">Back to Home</a>
     </div>
 </div>
     <?php include '../components/Footer.php'; ?>
