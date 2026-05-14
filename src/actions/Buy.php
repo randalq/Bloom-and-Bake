@@ -83,13 +83,9 @@ try {
     // 4. Clear cart
     unset($_SESSION['cart']);
 
-    echo "
-    <script>
-        alert('Purchase completed successfully!');
-        window.location.href = '../pages/HomePage.php';
-    </script>
-    ";
-    exit();
+   $_SESSION['success_message'] = "Purchase completed successfully!";
+header("Location: ../pages/Checkout.php");
+exit();
 
 } catch (Exception $e) {
     $conn->rollback();
