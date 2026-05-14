@@ -1,0 +1,62 @@
+<!-- Member: Shaden Alqahtani -->
+<!-- CONTACT PAGE: -->
+<!-- Allows users to contact via email or WhatsApp directly. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="../assets/Style.css">
+</head>
+
+<body>
+
+<?php include '../includes/Header.php'; ?>
+
+    <main class="contact-page">
+        <h2> Contact Us </h2>
+        <p> Feel free to reach out to us anytime :) </p>
+
+        <!-- EMAIL -->
+        <div class="contact-item">
+
+            <a href="mailto:Bloom&Bake@gmail.com">Bloom&Bake@gmail.com</a>
+        </div>
+
+        <!-- WHATSAPP -->
+        <div class="contact-item">
+
+            <a href="https://wa.me/966548929263" target="_blank">
+            Chat with us on WhatsApp
+        </a>
+        </div>
+
+        <!-- SOCIAL-->
+        <div class="contact-item">
+
+            <a href="https://instagram.com/" target="_blank">Instagram</a>
+        </div>
+
+        <!-- 
+        Map :
+        goal is to show the store location.
+        - Static map for now (will be replaced later with real map using )
+        -->
+
+        <section class="map-section">
+            <h3>Our Location</h3>
+
+            <!-- Static map image -->
+            <img src="../assets/images/map-placeholder.jpg" alt="Store Location Map" class="map-image">
+            <p>📍 Alkhobar, Saudi Arabia</p>
+        </section>
+    </main>
+
+    <?php include '../includes/Footer.php'; ?>
+
+</body>
+
+</html>

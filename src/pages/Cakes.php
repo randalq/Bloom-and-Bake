@@ -1,5 +1,5 @@
 ﻿<?php
-require_once '../data/DbConnection.php';
+include '../data/DbConnection.php';
 $category = 'Cakes';
 $stmt = $conn->prepare('SELECT * FROM products WHERE TRIM(category) = ?');
 $stmt->bind_param('s', $category);
@@ -80,26 +80,7 @@ function imageUrl($image, $category) {
 
 <body>
 
-    <header>
-        <h1>Bloom &amp; Bake</h1>
-
-        <nav>
-            <a href="HomePage.html">Home</a>
-            <a href="Flowers.php">Flowers</a>
-            <a href="Cakes.php" class="active">Cakes</a>
-        </nav>
-
-        <div class="header-actions">
-            <div class="cart-icon">
-                <img src="../assets/icons/shopping-cart.png" alt="Shopping Cart Icon">
-                <a href="Checkout.html">Checkout</a>
-            </div>
-            <div class="user-icon">
-                <img src="../assets/icons/user.png" alt="User Icon">
-                <a href="Login.html" class="login-link">Login</a>
-            </div>
-        </div>
-    </header>
+<?php include '../includes/Header.php'; ?>
 
 
     <main>
@@ -154,39 +135,7 @@ function imageUrl($image, $category) {
         </section>
     </main>
 
-    <footer>
-        <div class="footer-container">
-            <section class="footer-col">
-                <h3>Shop</h3>
-                <nav>
-                    <a href="Flowers.php">Flowers</a>
-                    <a href="Cakes.php">Cakes</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Company</h3>
-                <nav>
-                    <a href="About.html">About</a>
-                    <a href="Contact.html">Contact</a>
-                    <a href="Contact.html">Help &amp; FAQs</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Join Our Family</h3>
-                <form action="#" class="subscribe-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-            </section>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
-        </div>
-    </footer>
+    <?php include '../includes/Footer.php'; ?>
 
     <script>
         document.querySelectorAll('.product-help-icon').forEach(button => {

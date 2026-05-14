@@ -254,18 +254,7 @@ if ($product) {
 
 <body>
 
-    <header>
-        <h1>Bloom &amp; Bake</h1>
-        <nav>
-            <a href="HomePage.html">Home</a>
-            <a href="Flowers.php">Flowers</a>
-            <a href="Cakes.php">Cakes</a>
-        </nav>
-        <div class="cart-icon">
-            <img src="../assets/icons/shopping-cart.png" alt="Cart Icon" class="trust-icon">
-            <a href="Checkout.html">Checkout</a>
-        </div>
-    </header>
+<?php include '../includes/Header.php'; ?>
 
     <section class="section">
 
@@ -472,39 +461,7 @@ if ($product) {
 
     </section>
 
-    <footer>
-        <div class="footer-container">
-            <section class="footer-col">
-                <h3>Shop</h3>
-                <nav>
-                    <a href="Flowers.php">Flowers</a>
-                    <a href="Cakes.php">Cakes</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Company</h3>
-                <nav>
-                    <a href="About.html">About</a>
-                    <a href="Contact.html">Contact</a>
-                    <a href="Contact.html">Help &amp; FAQs</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Join Our Family</h3>
-                <form action="#" class="subscribe-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-            </section>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
-        </div>
-    </footer>
+    <?php include '../includes/Footer.php'; ?>
 
     <script>
         const decreaseButton = document.getElementById('decrease-qty');

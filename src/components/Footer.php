@@ -1,14 +1,16 @@
 <!-- Member: Shaden Alqahtani -->
-<!-- The goal is to provide additional information and navigation links 
-appears at the bottom of every page -->
+<?php
+//The goal is to provide additional information and navigation links appears at the bottom of every page
+?>
+
 <footer>
     <div class="footer-container">
-        <!-- display links to main products catagory -->
+       <!--display links to main products catagory--> 
         <section class="footer-col">
             <h3>Shop</h3>
             <nav>
-                <a href="Flowers.html">Flowers</a>
-                <a href="Cakes.html">Cakes</a>
+                <a href="Flowers.php">Flowers</a>
+                <a href="Cakes.php">Cakes</a>
             </nav>
         </section>
 
@@ -16,10 +18,10 @@ appears at the bottom of every page -->
             <!-- provides support , information amd policies to the clients -->
             <h3>Company</h3>
             <nav>
-                <a href="About.html">About</a>
-                <a href="Contact.html">Contact</a>
-                <a href="Contact.html">Help &amp; FAQs</a>
-                <a href="#">Terms of Service</a>
+                <a href="About.php">About</a>
+                <a href="Contact.php">Contact</a>
+                <a href="Contact.php">Help & FAQs</a>
+                <a href="Terms.php">Terms of Service</a>
             </nav>
         </section>
 
@@ -33,6 +35,6 @@ appears at the bottom of every page -->
     </div>
 
     <div class="footer-bottom">
-        <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
+        <p>&copy; 2026 Bloom & Bake Gift Shop | Follow us on social media!</p>
     </div>
 </footer>

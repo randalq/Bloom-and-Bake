@@ -3,6 +3,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+ 
+<?php include '../data/DbConnection.php'; ?>
 
 <head>
     <meta charset="UTF-8">
@@ -15,26 +17,7 @@
 
 <body>
 
-    <header>
-        <h1>Bloom &amp; Bake</h1>
-
-        <nav>
-            <a href="HomePage.html" class="active">Home</a>
-            <a href="Flowers.html">Flowers</a>
-            <a href="Cakes.html">Cakes</a>
-        </nav>
-
-        <div class="header-actions">
-            <div class="cart-icon">
-                <img src="../assets/icons/shopping-cart.png" alt="Shopping Cart Icon">
-                <a href="Checkout.html">Checkout</a>
-            </div>
-            <div class="user-icon">
-                <img src="../assets/icons/user.png" alt="User Icon">
-                <a href="Login.html" class="login-link">Login</a>
-            </div>
-        </div>
-    </header>
+<?php include '../includes/Header.php'; ?>
 
     <main>
         <section class="hero-section">
@@ -43,8 +26,8 @@
                 <h2 class="hero-heading">Welcome to<br>Bloom &amp; Bake</h2>
                 <p class="hero-description">Experience the perfect blend of beautiful blooms and delicious bakes. Elevate your celebrations with gifts that tell a story.</p>
                 <div class="hero-buttons">
-                    <a href="Flowers.html" class="primary-btn">Shop Flowers</a>
-                    <a href="Cakes.html" class="secondary-btn-outline">Shop Cakes</a>
+                    <a href="Flowers.php" class="primary-btn">Shop Flowers</a>
+                    <a href="Cakes.php" class="secondary-btn-outline">Shop Cakes</a>
                 </div>
             </div>
         </section>
@@ -58,8 +41,8 @@
                 <li class="product-card">
                     <span class="best-seller">FEATURED</span>
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/flower-3.jpeg" alt="Red Rose Bouquet">
+                    <a href="ProductDetails.php?id=521">
+                            <img src="../assets/images/product-521.jpeg" alt="Red Rose Bouquet">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -74,8 +57,8 @@
                 <li class="product-card">
                     <span class="best-seller">FEATURED</span>
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/cake-4.jpeg" alt="Chocolate Cake">
+                    <a href="ProductDetails.php?id=887">
+                            <img src="../assets/images/product-887.jpeg" alt="Chocolate Cake">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -98,23 +81,8 @@
             <ul class="category-grid">
                 <li class="product-card">
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/flower-3.jpeg" alt="Red Rose Bouquet">
-                        </a>
-                    </figure>
-                    <div class="product-details">
-                        <div class="name-price">
-                            <h4 class="product-name">Red Rose Bouquet</h4>
-                            <p class="product-price">150 SAR</p>
-                        </div>
-                        <button class="secondary-button">ADD TO CART</button>
-                    </div>
-                </li>
-
-                <li class="product-card">
-                    <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/flower-1.jpeg" alt="Blush Peony Bouquet">
+                    <a href="ProductDetails.php?id=543">
+                            <img src="../assets/images/product-543.jpeg" alt="Blush Peony Bouquet">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -128,8 +96,23 @@
 
                 <li class="product-card">
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/flower-4.jpeg" alt="Peach Blossom Vase">
+                    <a href="ProductDetails.php?id=521">
+                            <img src="../assets/images/product-521.jpeg" alt="Red Rose Bouquet">
+                        </a>
+                    </figure>
+                    <div class="product-details">
+                        <div class="name-price">
+                            <h4 class="product-name">Red Rose Bouquet</h4>
+                            <p class="product-price">150 SAR</p>
+                        </div>
+                        <button class="secondary-button">ADD TO CART</button>
+                    </div>
+                </li>
+
+                <li class="product-card">
+                    <figure>
+                    <a href="ProductDetails.php?id=577">
+                            <img src="../assets/images/product-577.jpeg" alt="Peach Blossom Vase">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -143,8 +126,8 @@
 
                 <li class="product-card">
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/cake-4.jpeg" alt="Chocolate Cake">
+                    <a href="ProductDetails.php?id=887">
+                            <img src="../assets/images/product-887.jpeg" alt="Chocolate Cake">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -158,8 +141,8 @@
 
                 <li class="product-card">
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/cake-2.jpeg" alt="Caramel Wedding Cake">
+                    <a href="ProductDetails.php?id=226">
+                            <img src="../assets/images/product-226.jpeg" alt="Caramel Wedding Cake">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -173,8 +156,8 @@
 
                 <li class="product-card">
                     <figure>
-                        <a href="ProductDetails.html">
-                            <img src="../assets/images/cake-1.jpeg" alt="Birthday Cake">
+                    <a href="ProductDetails.php?id=554">
+                            <img src="../assets/images/product-554.jpeg" alt="Birthday Cake">
                         </a>
                     </figure>
                     <div class="product-details">
@@ -190,40 +173,7 @@
 
     </main>
 
-    <footer>
-        <div class="footer-container">
-            <section class="footer-col">
-                <h3>Shop</h3>
-                <nav>
-                    <a href="Flowers.html">Flowers</a>
-                    <a href="Cakes.html">Cakes</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Company</h3>
-                <nav>
-                    <a href="About.html">About</a>
-                    <a href="Contact.html">Contact</a>
-                    <a href="Contact.html">Help &amp; FAQs</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </section>
-
-            <section class="footer-col">
-                <h3>Join Our Family</h3>
-                <form action="#" class="subscribe-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-            </section>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
-        </div>
-    </footer>
-
+    <?php include '../includes/Footer.php'; ?>
 </body>
 
 </html>
