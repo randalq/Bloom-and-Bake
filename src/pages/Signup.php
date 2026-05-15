@@ -2,39 +2,104 @@
 /*
     Name: Dema Alghamdi
     Purpose: Allows customers to create a new account and stores their
-    information in the database.
+    information in the database with validation messages.
 */
 
 include '../data/DbConnection.php';
 
+$customer_name = "";
+$password = "";
+$customer_phone = "";
+$customer_email = "";
+$customer_address = "";
+
+$name_error = "";
+$password_error = "";
+$phone_error = "";
+$email_error = "";
+$address_error = "";
+$general_error = "";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $customer_name = $_POST['customer_name'];
-    $password = $_POST['password'];
-    $customer_phone = $_POST['customer_phone'];
-    $customer_email = $_POST['customer_email'];
-    $customer_address = $_POST['customer_address'];
+    $customer_name = trim($_POST['customer_name']);
+    $password = trim($_POST['password']);
+    $customer_phone = trim($_POST['customer_phone']);
+    $customer_email = trim($_POST['customer_email']);
+    $customer_address = trim($_POST['customer_address']);
 
-    $sql = "INSERT INTO customers 
-    (customer_name, Password, customer_phone, customer_email, customer_address)
+    if (empty($customer_name)) {
+        $name_error = "Please enter your full name.";
+    } elseif (!preg_match("/^[A-Za-z\s]+$/", $customer_name)) {
+        $name_error = "Full name must contain alphabet letters only.";
+    }
 
-    VALUES 
+    if (empty($password)) {
+        $password_error = "Please enter a password.";
+    } elseif (strlen($password) < 6) {
+        $password_error = "Password must be at least 6 characters.";
+    }
 
-    ('$customer_name', '$password', '$customer_phone', '$customer_email', '$customer_address')";
+    if (empty($customer_phone)) {
+        $phone_error = "Please enter your phone number.";
+    } elseif (!preg_match("/^[0-9]+$/", $customer_phone)) {
+        $phone_error = "Phone number must contain numbers only.";
+    }
 
-    if ($conn->query($sql) === TRUE) {
+    if (empty($customer_email)) {
+        $email_error = "Please enter your email.";
+    } elseif (!filter_var($customer_email, FILTER_VALIDATE_EMAIL)) {
+        $email_error = "Please enter a valid email address.";
+    }
 
-        echo "
-        <script>
-            alert('Account created successfully');
-            window.location.href='Login.php';
-        </script>
-        ";
+    if (empty($customer_address)) {
+        $address_error = "Please enter your national address.";
+    } elseif (!preg_match("/^[A-Za-z]{4}[0-9]{4}$/", $customer_address)) {
+        $address_error = "National address must be 4 letters followed by 4 numbers. Example: AAAA1111";
+    }
 
-    } else {
+    if (
+        empty($name_error) &&
+        empty($password_error) &&
+        empty($phone_error) &&
+        empty($email_error) &&
+        empty($address_error)
+    ) {
 
-        echo "Error: " . $conn->error;
+        $check_sql = "SELECT * FROM customers
+                      WHERE customer_name = '$customer_name'
+                      OR customer_email = '$customer_email'";
 
+        $check_result = $conn->query($check_sql);
+
+        if ($check_result->num_rows > 0) {
+
+            $general_error = "Username or email already exists.";
+
+        } else {
+
+            $sql = "INSERT INTO customers 
+            (customer_name, Password, customer_phone, customer_email, customer_address)
+
+            VALUES 
+
+            ('$customer_name', '$password', '$customer_phone', '$customer_email', '$customer_address')";
+
+            if ($conn->query($sql) === TRUE) {
+
+                echo "
+                <script>
+                    alert('Account created successfully');
+                    window.location.href='Login.php';
+                </script>
+                ";
+
+            } else {
+
+                $general_error = "Error: " . $conn->error;
+
+            }
+        }
     }
 }
 ?>
@@ -66,7 +131,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <h2>Create Account</h2>
         </div>
 
-        <form class="login-form" method="POST">
+        <?php if (!empty($general_error)) { ?>
+            <p class="error-message"><?php echo $general_error; ?></p>
+        <?php } ?>
+
+        <form class="login-form" method="POST" novalidate>
 
             <div class="form-group">
 
@@ -77,8 +146,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="customer_name" 
                     name="customer_name" 
                     placeholder="Your name"
-                    required
+                    value="<?php echo $customer_name; ?>"
                 >
+
+                <p class="error-message"><?php echo $name_error; ?></p>
 
             </div>
 
@@ -91,9 +162,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="password" 
                     name="password" 
                     placeholder="At least 6 characters"
-                    minlength="6"
-                    required
+                    value="<?php echo $password; ?>"
                 >
+
+                <p class="error-message"><?php echo $password_error; ?></p>
 
             </div>
 
@@ -106,9 +178,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="customer_phone" 
                     name="customer_phone" 
                     placeholder="05XXXXXXXX"
-                    pattern="05[0-9]{8}"
-                    required
+                    value="<?php echo $customer_phone; ?>"
                 >
+
+                <p class="error-message"><?php echo $phone_error; ?></p>
 
             </div>
 
@@ -117,26 +190,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="customer_email">Email</label>
 
                 <input 
-                    type="email" 
+                    type="emial" 
                     id="customer_email" 
                     name="customer_email" 
                     placeholder="example@email.com"
-                    required
+                    value="<?php echo $customer_email; ?>"
                 >
+
+                <p class="error-message"><?php echo $email_error; ?></p>
 
             </div>
 
             <div class="form-group">
 
-                <label for="customer_address">Address</label>
+                <label for="customer_address">National Address</label>
 
                 <input 
                     type="text" 
                     id="customer_address" 
                     name="customer_address" 
-                    placeholder="City, District, Street"
-                    required
+                    placeholder="AAAA1111"
+                    value="<?php echo $customer_address; ?>"
                 >
+
+                <p class="error-message"><?php echo $address_error; ?></p>
 
             </div>
 
@@ -157,4 +234,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </body>
 </html>
-

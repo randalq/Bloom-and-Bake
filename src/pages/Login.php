@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Check customer login
     $customer_sql = "SELECT * FROM customers 
-                     WHERE customer_email='$username' 
+                     WHERE (customer_email='$username' OR customer_name='$username')
                      AND Password='$password'";
 
     $customer_result = $conn->query($customer_sql);
