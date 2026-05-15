@@ -320,7 +320,7 @@ header {
     margin-bottom: 10px;
 }
 
-..product-status-label {
+.product-status-label {
     display: inline-block;
     margin: 0 auto;
     padding: 0.45rem 0.85rem;
@@ -1641,17 +1641,32 @@ footer {
     margin-left: 20px;
 }
 
-.status-pending {
-    background-color: #fff3cd;
-    color: #856404;
+.popup-window {
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.4);
+
+    z-index: 999;
 }
 
-.status-processing {
-    background-color: #dbeafe;
-    color: #1d4ed8;
-}
+.popup-content {
 
-.status-shipped {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: white;
+
+    width: 400px;
+
+    margin: 120px auto;
+
+    padding: 25px;
+
+    border-radius: 12px;
 }

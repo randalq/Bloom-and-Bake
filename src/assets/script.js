@@ -187,3 +187,11 @@ function filterOrders(status) {
         rows[i].style.display = status === "all" || orderStatus === status ? "" : "none";
     }
 }
+
+function openOrderDetails(id) {
+    document.getElementById(id).style.display = "block";
+}
+
+function closeOrderDetails(id) {
+    document.getElementById(id).style.display = "none";
+}
