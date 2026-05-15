@@ -1,13 +1,10 @@
 <?php
 /*
     Name: Dema Alghamdi
-    Purpose: Displays the orders management page, retrieves orders data,
-    shows order status, displays order details popup,
-    and deletes orders from the database.
+    Purpose: Order management with functional popups and structured table rows.
 */
 
 session_start();
-
 include '../data/DbConnection.php';
 
 if (!isset($_SESSION['admin_username'])) {
@@ -15,28 +12,22 @@ if (!isset($_SESSION['admin_username'])) {
     exit();
 }
 
-/* Delete order */
-
+/* Delete Logic */
 if (isset($_GET['delete'])) {
-
-    $order_id = $_GET['delete'];
-
-    $delete_items_sql = "DELETE FROM order_items WHERE order_id = $order_id";
-    $conn->query($delete_items_sql);
-
-    $delete_sql = "DELETE FROM orders WHERE order_id = $order_id";
-
-    if ($conn->query($delete_sql) === TRUE) {
+    $order_id = intval($_GET['delete']);
+    
+    /* Delete child records first */
+    $conn->query("DELETE FROM order_items WHERE order_id = $order_id");
+    
+    /* Delete parent record */
+    if ($conn->query("DELETE FROM orders WHERE order_id = $order_id")) {
         $_SESSION['order_message'] = "Order deleted successfully";
     } else {
-        $_SESSION['order_message'] = "Failed to delete order";
+        $_SESSION['order_message'] = "Error deleting order";
     }
-
     header("Location: Orders.php");
     exit();
 }
-
-/* Retrieve orders */
 
 $sql = "SELECT * FROM orders";
 $result = $conn->query($sql);
@@ -46,281 +37,91 @@ $result = $conn->query($sql);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orders Management</title>
-
     <link rel="stylesheet" href="../assets/Style.css">
-
     <script src="../assets/script.js" defer></script>
-
-    <script src="../assets/accessibility.js" defer></script>
 </head>
-
 <body>
 
 <?php
 if (isset($_SESSION['order_message'])) {
-
-    echo "
-    <script>
-        alert('{$_SESSION['order_message']}');
-    </script>
-    ";
-
+    echo "<script>alert('" . htmlspecialchars($_SESSION['order_message']) . "');</script>";
     unset($_SESSION['order_message']);
 }
 ?>
 
 <main class="management-page">
-
     <header class="management-header">
-
-        <a href="AdminDashboard.php" class="back-link">
-            Back to Dashboard
-        </a>
-
+        <a href="AdminDashboard.php" class="back-link">Back to Dashboard</a>
         <h1>Orders Management</h1>
-
-        <p>View and manage customer orders</p>
-
     </header>
 
-    <section class="management-toolbar">
-
-        <div class="search-box">
-
-            <input 
-                type="text" 
-                id="orderSearchInput"
-                placeholder="Search by order ID or customer..."
-                onkeyup="searchOrders()"
-            >
-
-        </div>
-
-        <div class="filter-buttons">
-
-            <button type="button" onclick="filterOrders('all')">
-                All
-            </button>
-
-            <button type="button" onclick="filterOrders('Pending')">
-                Pending
-            </button>
-
-            <button type="button" onclick="filterOrders('Processing')">
-                Processing
-            </button>
-
-            <button type="button" onclick="filterOrders('Shipped')">
-                Shipped
-            </button>
-
-        </div>
-
-    </section>
-
     <section class="table-section">
-
         <table class="data-table" id="ordersTable">
-
             <thead>
-
                 <tr>
-
                     <th>Order ID</th>
-
-                    <th>Customer ID</th>
-
-                    <th>Admin ID</th>
-
+                    <th>Customer</th>
                     <th>Total Price</th>
-
-                    <th>Order Date</th>
-
-                    <th>Order Status</th>
-
-                    <th>Order Details</th>
-
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Details</th>
                     <th>Actions</th>
-
                 </tr>
-
             </thead>
-
             <tbody>
-
             <?php
-            if ($result->num_rows > 0) {
-
+            if ($result && $result->num_rows > 0) {
                 while ($row = $result->fetch_assoc()) {
-
-                    $statusClass = "";
-
-                    if ($row['order_status'] == "Pending") {
-                        $statusClass = "status-pending";
-                    }
-
-                    elseif ($row['order_status'] == "Processing") {
-                        $statusClass = "status-processing";
-                    }
-
-                    elseif ($row['order_status'] == "Shipped") {
-                        $statusClass = "status-shipped";
-                    }
-
-                    echo "
-
-                    <tr>
-
-                        <td>{$row['order_id']}</td>
-
-                        <td>{$row['customer_id']}</td>
-
-                        <td>{$row['admin_id']}</td>
-
-                        <td>{$row['total_price']}</td>
-
-                        <td>{$row['order_date']}</td>
-
-                        <td>
-                            <span class='status-badge $statusClass'>
-                                {$row['order_status']}
-                            </span>
-                        </td>
-
-                        <td>
-
-                            <button 
-                                type='button'
-                                class='primary-action'
-                                onclick=\"openOrderDetails('orderDetails{$row['order_id']}')\"
-                            >
-                                View Order Details
-                            </button>
-
-                        </td>
-
-                        <td>
-
-                            <a 
-                                href='Update.php?type=order&id={$row['order_id']}'
-                                class='primary-action'
-                            >
-                                Update
-                            </a>
-
-                            <a 
-                                href='Orders.php?delete={$row['order_id']}'
-                                class='logout-button'
-                                onclick=\"return confirm('Are you sure you want to delete this order?')\"
-                            >
-                                Delete
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td colspan='8'>
-
-                            <div 
-                                id='orderDetails{$row['order_id']}'
-                                class='popup-window'
-                            >
-
-                                <div class='popup-content'>
-
-                                    <h2>Order Details</h2>
-                    ";
-
                     $order_id = $row['order_id'];
+                    $statusClass = "status-" . strtolower($row['order_status']);
+                    
+                    echo "<tr>
+                        <td>{$order_id}</td>
+                        <td>{$row['customer_id']}</td>
+                        <td>{$row['total_price']}</td>
+                        <td>{$row['order_date']}</td>
+                        <td><span class='status-badge $statusClass'>{$row['order_status']}</span></td>
+                        <td>
+                            <button class='primary-action' onclick=\"openOrderDetails('orderDetails{$order_id}')\">
+                                View Details
+                            </button>
+                            
+                            <div id='orderDetails{$order_id}' class='popup-window' style='display:none;'>
+                                <div class='popup-content'>
+                                    <h2>Order #{$order_id} Items</h2>
+                                    <hr>";
 
-                    $details_sql = "SELECT products.product_name, order_items.quantity
-                                    FROM order_items
-                                    JOIN products 
-                                    ON order_items.product_id = products.product_id
-                                    WHERE order_items.order_id = $order_id";
+                                    $items_sql = "SELECT p.product_name, oi.quantity 
+                                                 FROM order_items oi 
+                                                 JOIN products p ON oi.product_id = p.product_id 
+                                                 WHERE oi.order_id = $order_id";
+                                    $items_res = $conn->query($items_sql);
 
-                    $details_result = $conn->query($details_sql);
+                                    if ($items_res && $items_res->num_rows > 0) {
+                                        while ($item = $items_res->fetch_assoc()) {
+                                            echo "<p><strong>" . htmlspecialchars($item['product_name']) . "</strong> x {$item['quantity']}</p>";
+                                        }
+                                    } else {
+                                        echo "<p>No items found.</p>";
+                                    }
 
-                    if ($details_result->num_rows > 0) {
-
-                        while ($item = $details_result->fetch_assoc()) {
-
-                            echo "
-                            <p>
-
-                                <strong>Product:</strong> {$item['product_name']}
-                                <br>
-
-                                <strong>Quantity:</strong> {$item['quantity']}
-
-                            </p>
-
-                            <hr>
-                            ";
-                        }
-
-                    } else {
-
-                        echo "
-                        <p>No order items found.</p>
-                        ";
-                    }
-
-                    echo "
-
-                                    <p>
-
-                                        <strong>Order Note:</strong>
-                                        {$row['notes']}
-
-                                    </p>
-
-                                    <button 
-                                        type='button'
-                                        onclick=\"closeOrderDetails('orderDetails{$row['order_id']}')\"
-                                        class='logout-button'
-                                    >
-                                        Close
-                                    </button>
-
+                                    echo "<p><strong>Notes:</strong> " . htmlspecialchars($row['notes']) . "</p>
+                                    <button class='logout-button' onclick=\"closeOrderDetails('orderDetails{$order_id}')\">Close</button>
                                 </div>
-
                             </div>
-
                         </td>
-
-                    </tr>
-                    ";
+                        <td>
+                            <a href='Update.php?type=order&id={$order_id}' class='update-btn'>Update</a>
+                            <a href='Orders.php?delete={$order_id}' class='delete-btn' onclick=\"return confirm('Delete?')\">Delete</a>
+                        </td>
+                    </tr>";
                 }
-
-            } else {
-
-                echo "
-                <tr>
-                    <td colspan='8'>No orders found</td>
-                </tr>
-                ";
             }
             ?>
-
             </tbody>
-
         </table>
-
     </section>
-
-    <footer class="table-footer">
-
-        <p>Showing orders</p>
-
-    </footer>
-
 </main>
-
 </body>
 </html>

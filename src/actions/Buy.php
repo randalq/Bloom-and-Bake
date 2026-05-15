@@ -2,6 +2,10 @@
 session_start();
 include '../data/DbConnection.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['confirm_purchase'])) {
+    header("Location: ../pages/Checkout.php");
+    exit();
+}
 if (!isset($_SESSION['cart']) || empty($_SESSION['cart'])) {
     echo "
     <script>
@@ -29,12 +33,19 @@ $conn->begin_transaction();
 
 try {
     // 1. Create order
+    $order_note = "";
+    foreach ($_SESSION['cart'] as $item) {
+    if (!empty($item['note'])) {
+        $order_note = $item['note'];
+        break; 
+    }
+}
     $order_sql = "INSERT INTO orders 
-        (customer_id, total_price, order_status, order_date) 
-        VALUES (?, ?, 'Pending', NOW())";
+        (customer_id, total_price, order_status, order_date, notes) 
+        VALUES (?, ?, 'Pending', NOW(), ?)";
 
     $order_stmt = $conn->prepare($order_sql);
-    $order_stmt->bind_param("id", $customer_id, $totalPrice);
+    $order_stmt->bind_param("ids", $customer_id, $totalPrice, $order_note);
     $order_stmt->execute();
 
     $order_id = $conn->insert_id;
@@ -89,9 +100,9 @@ exit();
 
 } catch (Exception $e) {
     $conn->rollback();
-
-   $_SESSION['success_message'] = "Purchase completed successfully!";
-header("Location: ../pages/Checkout.php");
-exit();
+    $_SESSION['error_message'] = "Error: " . $e->getMessage(); // أظهري رسالة خطأ حقيقية
+    header("Location: ../pages/Checkout.php");
+    exit();
 }
+exit();
 ?>

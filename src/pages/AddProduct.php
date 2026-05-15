@@ -114,8 +114,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="product_name" 
                     name="product_name" 
                     placeholder="Example: Red Rose Bouquet"
-                    pattern="[A-Za-z\s]+"
-                    title="Product name must contain letters only"
                     required
                 >
 

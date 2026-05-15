@@ -1074,39 +1074,74 @@ footer {
     border: 1px solid #e7dfd5;
 }
 
+
+/* --- Global Table Styling --- */
+.table-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin: 20px auto;
+    width: 95%; /* Make it wide again */
+    overflow-x: auto;
+}
+
+/* --- Correcting Table Header & Alignment --- */
+/* --- Flexible & Organized Table Styling --- */
 .data-table {
-    width: 100%;
+    width: 100% !important;
     border-collapse: collapse;
-    font-size: 14px;
+    table-layout: auto; /* Changed to auto to allow columns to expand */
+    margin: 0;
 }
 
 .data-table thead {
     background-color: #8B9E80;
 }
 
-.data-table th {
-    padding: 14px 18px;
-    text-align: left;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    font-family: Georgia, "Times New Roman", serif;
+.data-table tr {
+    display: table-row; /* Ensures the row acts as one single unit */
 }
-
 .data-table td {
-    padding: 14px 18px;
-    border-bottom: 1px solid #f0ebe1;
-    color: #4a3a30;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0ebe1 !important; /* Forces the line across the whole row */
     vertical-align: middle;
 }
 
-.data-table tbody tr:last-child td {
-    border-bottom: none;
+/* Ensure the actions cell doesn't have its own separate border */
+.data-table td:last-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+    border-bottom: 1px solid #f0ebe1 !important; /* Ensures the line continues here */
+    background: transparent; /* Prevents any background overlap */
 }
 
-.data-table tbody tr:hover {
-    background-color: #faf7f2;
+/* Clear any inherited borders from the wrapper or buttons */
+.action-wrapper {
+    border: none !important;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 8px;
+}
+
+/* 4. Ensure buttons have identical height and line-height */
+.update-btn, .delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px; /* Fixed height for all buttons */
+    padding: 0 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid #e7dfd5;
+    background-color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1; /* Prevents text from pushing button height */
+    margin: 0;
 }
 
 .table-footer {
@@ -1647,23 +1682,27 @@ footer {
     margin-left: 20px;
 }
 
+/* The background overlay */
 .popup-window {
-    display: none;
-    position: fixed;
-    top: 0;
+    display: none; 
+    position: fixed;     
+    z-index: 9999;     
     left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
-    z-index: 999;
+    top: 0;
+    width: 100%;        
+    height: 100%;       
+    background-color: rgba(0,0,0,0.5); 
 }
 
+/* The actual box */
 .popup-content {
-    background-color: white;
-    width: 400px;
-    margin: 120px auto;
-    padding: 25px;
-    border-radius: 12px;
+    background-color: #ffffff;
+    margin: 10% auto;  
+    padding: 30px;
+    border-radius: 16px;
+    width: 400px;       
+    box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+    text-align: center;
 }
 
 
@@ -1672,25 +1711,25 @@ footer {
 .terms-page {
     max-width: 800px;
     margin: 4rem auto 6rem auto;
-    [cite: 186] padding: 4rem 3rem;
-    [cite: 186] background-color: var(--white, #ffffff);
-    [cite: 2, 186] border-radius: 24px;
-    [cite: 187] box-shadow: 0 8px 24px rgba(123, 104, 93, 0.08);
-    [cite: 187] display: flex;
+    padding: 4rem 3rem;
+    background-color: var(--white, #ffffff);
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(123, 104, 93, 0.08);
+    display: flex;
     flex-direction: column;
-    [cite: 187] gap: 2.5rem;
+    gap: 2.5rem;
 }
 
 .terms-header {
     text-align: center;
-    [cite: 187] border-bottom: 1px solid var(--border-color, #e7ddd6);
-    [cite: 2, 22] padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color, #e7ddd6);
+    padding-bottom: 2rem;
 }
 
 .terms-header h2 {
     font-size: 36px;
     color: var(--heading-color, #665247);
-    [cite: 1, 188] font-weight: normal;
+    font-weight: normal;
     margin-bottom: 1rem;
     letter-spacing: 0.5px;
 }
@@ -1698,7 +1737,7 @@ footer {
 .terms-header p {
     font-size: 16px;
     color: var(--accent-color, #d8b27d);
-    [cite: 1, 144] font-style: italic;
+    font-style: italic;
 }
 
 .terms-section {
@@ -1711,26 +1750,24 @@ footer {
 .terms-section h3 {
     font-size: 20px;
     color: var(--heading-color, #665247);
-    [cite: 1, 74] font-weight: 600;
-    [cite: 82] letter-spacing: 0.3px;
-    [cite: 125]
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease; /* إضافة الانتقال هنا لضمان السلاسة */
 }
 
 .terms-section p {
     font-size: 15px;
-    [cite: 21] color: var(--text-color, #5f4c40);
-    [cite: 1, 21] line-height: 1.8;
+    color: var(--text-color, #5f4c40);
+    line-height: 1.8;
     margin: 0;
 }
 
-
-/* Hover effect to match the interactivity of the site */
-
+/* Hover effect */
 .terms-section:hover h3 {
     color: var(--brand-green, #8B9E80);
-    [cite: 1, 194] transition: color 0.3s ease;
-    [cite: 191]
+
 }
+
 /* sovles the overlapping of delete and update buttons */
 .data-table td:last-child {
     display: flex;

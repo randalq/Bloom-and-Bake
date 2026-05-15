@@ -1,5 +1,5 @@
 <!-- Member: Reenad Alotaibi
-goal of this page is to make sure checkout goes smoothly and show every detail of the products inside the cart.  -->
+goal of this page is to make sure checkout goes smoothly and show every detail of the products inside the cart. -->
 <?php
 session_start();
 
@@ -179,22 +179,25 @@ unset($_SESSION['success_message']);
             </div>
 
             <aside class="summary-card">
-                <h2>Order Summary</h2>
-                <p>Total Items: <span><?php echo $totalItems; ?></span></p>
-                <p>Total Price: <span><?php echo $totalPrice; ?> SAR</span></p>
-                
-                <div class="summary-buttons">
-                    <div class="shopping-actions">
-                        <a href="HomePage.php" class="continue-link">Continue Shopping</a>
-                        <form method="POST" action="../actions/ClearCart.php">
-                            <button type="submit" class="clear-btn">Delete All</button>
-                        </form>
-                        <form method="POST" action="../actions/Buy.php">
-                            <button type="submit" class="buy-btn">Buy Now</button>
-                        </form>
-                    </div>
-                </div>
-            </aside>
+    <h2>Order Summary</h2>
+    <p>Total Items: <span><?php echo $totalItems; ?></span></p>
+    <p>Total Price: <span><?php echo $totalPrice; ?> SAR</span></p>
+    
+    <div class="summary-buttons">
+        <div class="shopping-actions">
+            <a href="HomePage.php" class="continue-link">Continue Shopping</a>
+            
+            <form method="POST" action="../actions/ClearCart.php">
+                <button type="submit" class="clear-btn">Delete All</button>
+            </form>
+
+            <form method="POST" action="../actions/Buy.php">
+                <button type="submit" name="confirm_purchase" class="buy-btn">Buy Now</button>
+            </form>
+            
+        </div>
+    </div>
+</aside>
         </section>
     </main>
 <div id="success-modal-overlay" class="success-modal-overlay">

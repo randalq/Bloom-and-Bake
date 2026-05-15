@@ -99,8 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
     if (!$product) {
         $messages[] = ['type' => 'error', 'text' => 'Product not found.'];
     } else {
-        //  ADD TO CART HANDLER 
-        // Validates quantity against available stock and adds product to session cart
+        
         if (isset($_POST['add_to_cart'])) {
             $stock = (int) $product['stock'];
             $orderNote = $_SESSION['order_note'][$postProductId] ?? '';
@@ -111,33 +110,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
             } elseif ($quantity > $stock) {
                 $messages[] = ['type' => 'error', 'text' => 'Requested quantity not available.'];
             } else {
-                // Create order in database with the note
-                require_once '../data/Queries.php';
-                $orderCustomerId = $customerId ?: 1;
-                
-                // Check if customer exists, if not create a guest customer
-                $checkCustomer = $conn->query("SELECT customer_id FROM customers WHERE customer_id = $orderCustomerId");
-                if ($checkCustomer->num_rows == 0) {
-                    // Create guest customer
-                    $conn->query("INSERT INTO customers (customer_id, customer_name, customer_phone, customer_email, customer_address) 
-                                 VALUES ($customerId, 'Guest User', '0000000000', 'guest@example.com', 'N/A')");
-                }
-                
+
                 $unitPrice = (float) $product['price'];
-                $itemTotal = $quantity * $unitPrice;
-                
-                $orderId = createOrder($conn, $customerId, $itemTotal, $orderNote);
-                if ($orderId) {
-                    // Add order item
-                    addOrderItem($conn, $orderId, $product['product_id'], $quantity, $unitPrice);
-                }
-                
+
                 // Initialize cart array if it doesn't exist
                 if (!isset($_SESSION['cart'])) {
                     $_SESSION['cart'] = [];
                 }
                 
-                // Check if product already exists in cart and update quantity, or add as new item
+                // Check if product already exists in cart and update quantity
                 $found = false;
                 foreach ($_SESSION['cart'] as &$item) {
                     if (isset($item['product_id']) && $item['product_id'] == $product['product_id']) {
@@ -155,23 +136,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                     $_SESSION['cart'][] = [
                         'product_id' => (int)$product['product_id'],
                         'name' => $product['product_name'],
-                        'price' => number_format($unitPrice, 2),
+                        'price' => $unitPrice,
                         'image' => $product['image'],
                         'quantity' => $quantity,
                         'note' => $orderNote
                     ];
                 }
                 
-                // Dont unset the order_note since it's now per-product
+
                 $_SESSION['cart_success'] = true;
                 header('Location: ProductDetails.php?id=' . $postProductId);
                 exit;
             }
         }
-        if (isset($_POST['save_note'])) {
-            $messages[] = ['type' => 'success', 'text' => 'Your note has been saved for checkout.'];
-            $_SESSION['note_success'] = true;
-        }
+
     }
 }
 
