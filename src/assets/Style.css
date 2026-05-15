@@ -1731,3 +1731,87 @@ footer {
     [cite: 1, 194] transition: color 0.3s ease;
     [cite: 191]
 }
+/* sovles the overlapping of delete and update buttons */
+.data-table td:last-child {
+    display: flex;
+    /* small gap */
+    gap: 8px;           
+    justify-content: center; 
+    align-items: center;
+    border-bottom: 1px solid #f0ebe1; 
+}
+
+
+.primary-action, .logout-button {
+    white-space: nowrap; 
+    flex-shrink: 0;
+}
+/* Add Product Page Improvements */
+
+.management-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 5%;
+}
+
+.management-header {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(123, 104, 93, 0.08);
+}
+
+.table-section {
+    padding: 2rem;
+    border-radius: 20px;
+    background-color: #ffffff;
+}
+
+.login-form {
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 1.3rem;
+}
+
+.form-group {
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5f4c40;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #e7dfd5;
+    border-radius: 12px;
+    background-color: #faf7f2;
+    color: #4a3a30;
+    font-size: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #c9ab79;
+    box-shadow: 0 0 0 3px rgba(201, 171, 121, 0.18);
+}
+
+.login-form .secondary-button {
+    width: 220px;
+    margin: 1rem auto 0;
+    background-color: #8B9E80;
+    color: #ffffff;
+    border-color: #8B9E80;
+}
+
+.login-form .secondary-button:hover {
+    background-color: #788a70;
+    border-color: #788a70;
+}
