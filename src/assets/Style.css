@@ -320,7 +320,7 @@ header {
     margin-bottom: 10px;
 }
 
-..product-status-label {
+.product-status-label {
     display: inline-block;
     margin: 0 auto;
     padding: 0.45rem 0.85rem;
@@ -1641,77 +1641,87 @@ footer {
     margin-left: 20px;
 }
 
-.status-pending {
-    background-color: #fff3cd;
-    color: #856404;
+.popup-window {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
 }
 
-.status-processing {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+.popup-content {
+    background-color: white;
+    width: 400px;
+    margin: 120px auto;
+    padding: 25px;
+    border-radius: 12px;
 }
 
-.status-shipped {
-    background-color: #dcfce7;
-    color: #15803d;
-}
+
 /* --- Terms & Conditions Page --- */
 
 .terms-page {
     max-width: 800px;
-    margin: 4rem auto 6rem auto; [cite: 186]
-    padding: 4rem 3rem; [cite: 186]
-    background-color: var(--white, #ffffff); [cite: 2, 186]
-    border-radius: 24px; [cite: 187]
-    box-shadow: 0 8px 24px rgba(123, 104, 93, 0.08); [cite: 187]
-    display: flex;
-    flex-direction: column; [cite: 187]
-    gap: 2.5rem; 
+    margin: 4rem auto 6rem auto;
+    [cite: 186] padding: 4rem 3rem;
+    [cite: 186] background-color: var(--white, #ffffff);
+    [cite: 2, 186] border-radius: 24px;
+    [cite: 187] box-shadow: 0 8px 24px rgba(123, 104, 93, 0.08);
+    [cite: 187] display: flex;
+    flex-direction: column;
+    [cite: 187] gap: 2.5rem;
 }
 
 .terms-header {
-    text-align: center; [cite: 187]
-    border-bottom: 1px solid var(--border-color, #e7ddd6); [cite: 2, 22]
-    padding-bottom: 2rem;
+    text-align: center;
+    [cite: 187] border-bottom: 1px solid var(--border-color, #e7ddd6);
+    [cite: 2, 22] padding-bottom: 2rem;
 }
 
 .terms-header h2 {
-    font-size: 36px; 
-    color: var(--heading-color, #665247); [cite: 1, 188]
-    font-weight: normal; 
+    font-size: 36px;
+    color: var(--heading-color, #665247);
+    [cite: 1, 188] font-weight: normal;
     margin-bottom: 1rem;
-    letter-spacing: 0.5px; 
+    letter-spacing: 0.5px;
 }
 
 .terms-header p {
-    font-size: 16px; 
-    color: var(--accent-color, #d8b27d); [cite: 1, 144]
-    font-style: italic;
+    font-size: 16px;
+    color: var(--accent-color, #d8b27d);
+    [cite: 1, 144] font-style: italic;
 }
 
 .terms-section {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     gap: 0.75rem;
     text-align: left;
 }
 
 .terms-section h3 {
     font-size: 20px;
-    color: var(--heading-color, #665247); [cite: 1, 74]
-    font-weight: 600; [cite: 82]
-    letter-spacing: 0.3px; [cite: 125]
+    color: var(--heading-color, #665247);
+    [cite: 1, 74] font-weight: 600;
+    [cite: 82] letter-spacing: 0.3px;
+    [cite: 125]
 }
 
 .terms-section p {
-    font-size: 15px; [cite: 21]
-    color: var(--text-color, #5f4c40); [cite: 1, 21]
-    line-height: 1.8; 
+    font-size: 15px;
+    [cite: 21] color: var(--text-color, #5f4c40);
+    [cite: 1, 21] line-height: 1.8;
     margin: 0;
 }
 
+
 /* Hover effect to match the interactivity of the site */
+
 .terms-section:hover h3 {
-    color: var(--brand-green, #8B9E80); [cite: 1, 194]
-    transition: color 0.3s ease; [cite: 191]
-} 
+    color: var(--brand-green, #8B9E80);
+    [cite: 1, 194] transition: color 0.3s ease;
+    [cite: 191]
+}

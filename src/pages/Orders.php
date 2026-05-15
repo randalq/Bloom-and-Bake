@@ -2,7 +2,8 @@
 /*
     Name: Dema Alghamdi
     Purpose: Displays the orders management page, retrieves orders data,
-    updates order status, and deletes orders from the database.
+    shows order status, displays order details popup,
+    and deletes orders from the database.
 */
 
 session_start();
@@ -14,35 +15,16 @@ if (!isset($_SESSION['admin_username'])) {
     exit();
 }
 
-/* Update order status */
-
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_order'])) {
-
-    $order_id = $_POST['order_id'];
-    $order_status = $_POST['order_status'];
-
-    $update_sql = "UPDATE orders 
-                   SET order_status = '$order_status'
-                   WHERE order_id = $order_id";
-
-    if ($conn->query($update_sql) === TRUE) {
-        $_SESSION['order_message'] = "Order status updated successfully";
-    } else {
-        $_SESSION['order_message'] = "Failed to update order status";
-    }
-
-    header("Location: Orders.php");
-    exit();
-}
-
 /* Delete order */
 
 if (isset($_GET['delete'])) {
 
     $order_id = $_GET['delete'];
 
-    $delete_sql = "DELETE FROM orders 
-                   WHERE order_id = $order_id";
+    $delete_items_sql = "DELETE FROM order_items WHERE order_id = $order_id";
+    $conn->query($delete_items_sql);
+
+    $delete_sql = "DELETE FROM orders WHERE order_id = $order_id";
 
     if ($conn->query($delete_sql) === TRUE) {
         $_SESSION['order_message'] = "Order deleted successfully";
@@ -68,7 +50,9 @@ $result = $conn->query($sql);
     <title>Orders Management</title>
 
     <link rel="stylesheet" href="../assets/Style.css">
+
     <script src="../assets/script.js" defer></script>
+
     <script src="../assets/accessibility.js" defer></script>
 </head>
 
@@ -76,6 +60,7 @@ $result = $conn->query($sql);
 
 <?php
 if (isset($_SESSION['order_message'])) {
+
     echo "
     <script>
         alert('{$_SESSION['order_message']}');
@@ -142,14 +127,23 @@ if (isset($_SESSION['order_message'])) {
             <thead>
 
                 <tr>
+
                     <th>Order ID</th>
+
                     <th>Customer ID</th>
+
                     <th>Admin ID</th>
+
                     <th>Total Price</th>
+
                     <th>Order Date</th>
+
                     <th>Order Status</th>
-                    <th>Notes</th>
+
+                    <th>Order Details</th>
+
                     <th>Actions</th>
+
                 </tr>
 
             </thead>
@@ -165,14 +159,20 @@ if (isset($_SESSION['order_message'])) {
 
                     if ($row['order_status'] == "Pending") {
                         $statusClass = "status-pending";
-                    } elseif ($row['order_status'] == "Processing") {
+                    }
+
+                    elseif ($row['order_status'] == "Processing") {
                         $statusClass = "status-processing";
-                    } elseif ($row['order_status'] == "Shipped") {
+                    }
+
+                    elseif ($row['order_status'] == "Shipped") {
                         $statusClass = "status-shipped";
                     }
 
                     echo "
+
                     <tr>
+
                         <td>{$row['order_id']}</td>
 
                         <td>{$row['customer_id']}</td>
@@ -184,43 +184,31 @@ if (isset($_SESSION['order_message'])) {
                         <td>{$row['order_date']}</td>
 
                         <td>
-                            <form method='POST'>
-                                <input 
-                                    type='hidden' 
-                                    name='order_id' 
-                                    value='{$row['order_id']}'
-                                >
-
-                                <select 
-                                    name='order_status' 
-                                    class='$statusClass'
-                                    required
-                                >
-                                    <option value='Pending' " . ($row['order_status'] == 'Pending' ? 'selected' : '') . ">
-                                        Pending
-                                    </option>
-
-                                    <option value='Processing' " . ($row['order_status'] == 'Processing' ? 'selected' : '') . ">
-                                        Processing
-                                    </option>
-
-                                    <option value='Shipped' " . ($row['order_status'] == 'Shipped' ? 'selected' : '') . ">
-                                        Shipped
-                                    </option>
-                                </select>
+                            <span class='status-badge $statusClass'>
+                                {$row['order_status']}
+                            </span>
                         </td>
 
-                        <td>{$row['notes']}</td>
+                        <td>
+
+                            <button 
+                                type='button'
+                                class='primary-action'
+                                onclick=\"openOrderDetails('orderDetails{$row['order_id']}')\"
+                            >
+                                View Order Details
+                            </button>
+
+                        </td>
 
                         <td>
-                                <button 
-                                    type='submit' 
-                                    name='update_order'
-                                    class='primary-action'
-                                >
-                                    Update
-                                </button>
-                            </form>
+
+                            <a 
+                                href='Update.php?type=order&id={$row['order_id']}'
+                                class='primary-action'
+                            >
+                                Update
+                            </a>
 
                             <a 
                                 href='Orders.php?delete={$row['order_id']}'
@@ -229,6 +217,81 @@ if (isset($_SESSION['order_message'])) {
                             >
                                 Delete
                             </a>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td colspan='8'>
+
+                            <div 
+                                id='orderDetails{$row['order_id']}'
+                                class='popup-window'
+                            >
+
+                                <div class='popup-content'>
+
+                                    <h2>Order Details</h2>
+                    ";
+
+                    $order_id = $row['order_id'];
+
+                    $details_sql = "SELECT products.product_name, order_items.quantity
+                                    FROM order_items
+                                    JOIN products 
+                                    ON order_items.product_id = products.product_id
+                                    WHERE order_items.order_id = $order_id";
+
+                    $details_result = $conn->query($details_sql);
+
+                    if ($details_result->num_rows > 0) {
+
+                        while ($item = $details_result->fetch_assoc()) {
+
+                            echo "
+                            <p>
+
+                                <strong>Product:</strong> {$item['product_name']}
+                                <br>
+
+                                <strong>Quantity:</strong> {$item['quantity']}
+
+                            </p>
+
+                            <hr>
+                            ";
+                        }
+
+                    } else {
+
+                        echo "
+                        <p>No order items found.</p>
+                        ";
+                    }
+
+                    echo "
+
+                                    <p>
+
+                                        <strong>Order Note:</strong>
+                                        {$row['notes']}
+
+                                    </p>
+
+                                    <button 
+                                        type='button'
+                                        onclick=\"closeOrderDetails('orderDetails{$row['order_id']}')\"
+                                        class='logout-button'
+                                    >
+                                        Close
+                                    </button>
+
+                                </div>
+
+                            </div>
+
                         </td>
 
                     </tr>
@@ -261,4 +324,3 @@ if (isset($_SESSION['order_message'])) {
 
 </body>
 </html>
-

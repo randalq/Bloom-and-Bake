@@ -20,7 +20,7 @@ goal is to provide branding and navigation.
     <div class="header-actions">
 
         <div class="cart-icon">
-            <img src="../assets/images/cart.png" alt="">
+            <img src="../assets/icons/shopping-cart.png" alt="">
             <a href="../pages/Checkout.php">Checkout</a>
         </div>
 

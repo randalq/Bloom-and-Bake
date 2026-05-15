@@ -8,6 +8,6 @@ if (isset($_SESSION['cart'][$index]) && $quantity > 0) {
     $_SESSION['cart'][$index]['quantity'] = $quantity;
 }
 
-header("Location: Checkout.php");
+header("Location: ../pages/Checkout.php");
 exit();
 ?>
