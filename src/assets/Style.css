@@ -415,6 +415,10 @@ header {
 
 /*Product Details Page*/
 
+.product-details a {
+    text-decoration: none;
+}
+
 .product-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
