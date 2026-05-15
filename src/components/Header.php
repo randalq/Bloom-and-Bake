@@ -7,7 +7,7 @@ goal is to provide branding and navigation.
 - Cart icon with checkout link
 - User login / logout link
 -->
-
+<link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
 <header>
     <h1>Bloom & Bake</h1>
 
