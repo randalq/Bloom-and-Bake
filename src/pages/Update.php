@@ -140,29 +140,44 @@ elseif ($type == "order") {
 
         <form method="POST" class="login-form">
 
+            <label for="product_name">Product name</label>
             <input type="text" name="product_name"
-            value="<?php echo $data['product_name']; ?>" required>
+            value="<?php echo $data['product_name']; ?>" 
+            pattern="[A-Za-z\s]+"
+            title="Product name must contain letters only"
+            required>
 
+            <label for="category">Category</label>
             <input type="text" name="category"
             value="<?php echo $data['category']; ?>" required>
 
+            <label for="description">Description</label>
             <input type="text" name="description"
             value="<?php echo $data['description']; ?>">
 
+            <label for="price">Price</label>
             <input type="number" step="0.01" name="price"
             value="<?php echo $data['price']; ?>" required>
 
+            <label for="stock">Stock</label>
             <input type="number" name="stock"
             value="<?php echo $data['stock']; ?>" required>
 
+            <label for="image">Image path</label>
             <input type="text" name="image"
             value="<?php echo $data['image']; ?>" required>
 
+            <label for="best_seller">Best seller</label>
             <input type="number" name="best_seller"
             value="<?php echo $data['best_seller']; ?>" required>
 
-            <input type="number" name="admin_id"
-            value="<?php echo $data['admin_id']; ?>" required>
+            <label for="admin_id">Admin ID</label>
+            <input 
+                type="text" 
+                name="admin_id"
+                value="<?php echo $data['admin_id']; ?>"
+                readonly
+            >
 
             <button type="submit">Update Product</button>
 
@@ -176,18 +191,26 @@ elseif ($type == "order") {
 
         <form method="POST" class="login-form">
 
+            <label for="customer_name">Customer name</label>    
             <input type="text" name="customer_name"
-            value="<?php echo $data['customer_name']; ?>" required>
+            value="<?php echo $data['customer_name']; ?>" 
+            pattern="[A-Za-z\s]+"
+            title="Full name must contain letters only"
+            required>
 
+            <label for="password">Password</label>
             <input type="text" name="password"
             value="<?php echo $data['Password']; ?>" required>
 
+            <label for="customer_phone">Customer phone</label>
             <input type="text" name="customer_phone"
             value="<?php echo $data['customer_phone']; ?>" required>
 
+            <label for="customer_email">Customer email</label>
             <input type="email" name="customer_email"
             value="<?php echo $data['customer_email']; ?>" required>
 
+            <label for="customer_address">Customer address</label>
             <input type="text" name="customer_address"
             value="<?php echo $data['customer_address']; ?>" required>
 
@@ -205,6 +228,7 @@ elseif ($type == "order") {
 
             <p>Order ID: <?php echo $data['order_id']; ?></p>
 
+            <label for="order_status">Order status</label>
             <select name="order_status" required>
 
                 <option value="Pending"
