@@ -415,7 +415,8 @@ header {
 
 /*Product Details Page*/
 
-.product-details a {
+.secondary-button {
+    display: inline-block;
     text-decoration: none;
     color: inherit;
 }
