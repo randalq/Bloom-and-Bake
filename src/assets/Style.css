@@ -2137,3 +2137,68 @@ input[type="number"] {
     object-fit: cover;
     border-radius: 8px;
 }
+/* styles for Profile Page */
+
+.profile-wrapper {
+    max-width: 1100px !important;
+    margin: 40px auto !important;
+    padding: 20px !important;
+    display: grid !important;
+    grid-template-columns: 320px 1fr !important;
+    gap: 30px !important;
+}
+
+.profile-sidebar {
+    background: #ffffff !important;
+    padding: 30px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05) !important;
+    height: fit-content !important;
+    text-align: center !important;
+}
+
+.user-avatar {
+    width: 120px !important;
+    height: auto !important;
+    margin: 0 auto 20px auto !important;
+    display: block !important;
+}
+
+.info-group { text-align: left !important; margin-bottom: 18px !important; border-bottom: 1px solid #f0f0f0 !important; padding-bottom: 10px !important; }
+.info-group label { display: block !important; font-size: 11px !important; color: #999 !important; text-transform: uppercase !important; }
+.info-group span { font-size: 14px !important; color: #333 !important; font-weight: 600 !important; }
+
+.orders-content {
+    background: #ffffff !important;
+    padding: 30px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05) !important;
+}
+
+.section-desc { color: #999 !important; font-size: 13px !important; margin-bottom: 20px !important; }
+
+.orders-table { width: 100% !important; border-collapse: collapse !important; }
+.orders-table th { text-align: left !important; padding: 15px !important; color: #888 !important; font-size: 13px !important; border-bottom: 2px solid #eee !important; }
+.orders-table td { padding: 15px !important; border-bottom: 1px solid #f9f9f9 !important; }
+
+.status-tag { padding: 5px 12px !important; border-radius: 50px !important; font-size: 11px !important; font-weight: bold !important; text-transform: capitalize !important; }
+.status-pending { background: #FFF8E1 !important; color: #FBC02D !important; }
+.status-completed { background: #E8F5E9 !important; color: #2E7D32 !important; }
+.status-cancelled { background: #ffebee !important; color: #c62828 !important; }
+
+.home-btn {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px !important;
+    background: #8B9E80 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border-radius: 50px !important;
+    margin-top: 20px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+}
+
+@media (max-width: 768px) { 
+    .profile-wrapper { grid-template-columns: 1fr !important; } 
+}

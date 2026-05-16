@@ -85,20 +85,12 @@ $orders_result = $orders_stmt->get_result();
                             <td><?= date('M d, Y', strtotime($row['order_date'])) ?></td>
                             <td><?= number_format($row['total_price'], 2) ?> SAR</td>
                             <td>
-                                <?php
-
-                                $statusClass = 'status-pending';
-
-                                if ($row['order_status'] == 'Processing') {
-                                    $statusClass = 'status-processing';
-                                }
-
-                                elseif ($row['order_status'] == 'Shipped') {
-                                    $statusClass = 'status-shipped';
-                                }
-
+                                <?php 
+                                    $statusClass = 'status-pending';
+                                    if ($row['order_status'] == 'Completed') $statusClass = 'status-completed';
+                                    if ($row['order_status'] == 'Cancelled') $statusClass = 'status-cancelled';
                                 ?>
-                                <span class="status-badge <?= $statusClass ?>">
+                                <span class="status-tag <?= $statusClass ?>">
                                     <?= htmlspecialchars($row['order_status']) ?>
                                 </span>
                             </td>
