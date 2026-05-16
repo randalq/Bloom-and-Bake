@@ -29,24 +29,24 @@ if ($type == "product") {
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $product_name = $_POST['product_name'];
-        $category = $_POST['category'];
-        $description = $_POST['description'];
-        $price = $_POST['price'];
-        $stock = $_POST['stock'];
-        $image = $_POST['image'];
-        $best_seller = $_POST['best_seller'];
-        $admin_id = $_POST['admin_id'];
+        $category     = $_POST['category'];
+        $description  = $_POST['description'];
+        $price        = $_POST['price'];
+        $stock        = $_POST['stock'];
+        $image        = $_POST['image'];
+        $best_seller  = $_POST['best_seller'];
+        $admin_id     = $_POST['admin_id'];
 
         $update_sql = "UPDATE products SET
-        product_name='$product_name',
-        category='$category',
-        description='$description',
-        price='$price',
-        stock='$stock',
-        image='$image',
-        best_seller='$best_seller',
-        admin_id='$admin_id'
-        WHERE product_id=$id";
+            product_name='$product_name',
+            category='$category',
+            description='$description',
+            price='$price',
+            stock='$stock',
+            image='$image',
+            best_seller='$best_seller',
+            admin_id='$admin_id'
+            WHERE product_id=$id";
 
         if ($conn->query($update_sql) === TRUE) {
             header("Location: Products.php");
@@ -67,19 +67,19 @@ elseif ($type == "user") {
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-        $customer_name = $_POST['customer_name'];
-        $password = $_POST['password'];
-        $customer_phone = $_POST['customer_phone'];
-        $customer_email = $_POST['customer_email'];
+        $customer_name    = $_POST['customer_name'];
+        $password         = $_POST['password'];
+        $customer_phone   = $_POST['customer_phone'];
+        $customer_email   = $_POST['customer_email'];
         $customer_address = $_POST['customer_address'];
 
         $update_sql = "UPDATE customers SET
-        customer_name='$customer_name',
-        Password='$password',
-        customer_phone='$customer_phone',
-        customer_email='$customer_email',
-        customer_address='$customer_address'
-        WHERE customer_id=$id";
+            customer_name='$customer_name',
+            Password='$password',
+            customer_phone='$customer_phone',
+            customer_email='$customer_email',
+            customer_address='$customer_address'
+            WHERE customer_id=$id";
 
         if ($conn->query($update_sql) === TRUE) {
             header("Location: Users.php");
@@ -103,8 +103,8 @@ elseif ($type == "order") {
         $order_status = $_POST['order_status'];
 
         $update_sql = "UPDATE orders SET
-        order_status='$order_status'
-        WHERE order_id=$id";
+            order_status='$order_status'
+            WHERE order_id=$id";
 
         if ($conn->query($update_sql) === TRUE) {
             header("Location: Orders.php");
@@ -120,7 +120,6 @@ elseif ($type == "order") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update</title>
-
     <link rel="stylesheet" href="../assets/Style.css">
 </head>
 
@@ -129,133 +128,214 @@ elseif ($type == "order") {
 <main class="management-page">
 
     <header class="management-header">
-        <h1>Update Page</h1>
-        <a href="AdminDashboard.php" class="back-link">
-            Back to Dashboard
-        </a>
+        <?php if ($type == "product"): ?>
+            <a href="Products.php" class="back-link">Back to Products</a>
+            <h1>Update Product</h1>
+            <p>Edit the product information below</p>
+        <?php elseif ($type == "user"): ?>
+            <a href="Users.php" class="back-link">Back to Users</a>
+            <h1>Update User</h1>
+            <p>Edit the customer information below</p>
+        <?php elseif ($type == "order"): ?>
+            <a href="Orders.php" class="back-link">Back to Orders</a>
+            <h1>Update Order</h1>
+            <p>Edit the order status below</p>
+        <?php endif; ?>
     </header>
 
     <section class="table-section">
 
         <!-- PRODUCT FORM -->
-
-        <?php if ($type == "product") { ?>
+        <?php if ($type == "product"): ?>
 
         <form method="POST" class="login-form">
 
-            <label for="product_name">Product name</label>
-            <input type="text" name="product_name"
-            value="<?php echo $data['product_name']; ?>" 
-            pattern="[A-Za-z\s]+"
-            title="Product name must contain letters only"
-            required>
+            <div class="form-group">
+                <label for="product_name">Product Name</label>
+                <input
+                    type="text"
+                    id="product_name"
+                    name="product_name"
+                    value="<?php echo htmlspecialchars($data['product_name']); ?>"
+                    pattern="[A-Za-z\s]+"
+                    title="Product name must contain letters only"
+                    required
+                >
+            </div>
 
-            <label for="category">Category</label>
-            <input type="text" name="category"
-            value="<?php echo $data['category']; ?>" required>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="Cakes"   <?php if ($data['category'] == "Cakes")   echo "selected"; ?>>Cakes</option>
+                    <option value="Flowers" <?php if ($data['category'] == "Flowers") echo "selected"; ?>>Flowers</option>
+                </select>
+            </div>
 
-            <label for="description">Description</label>
-            <input type="text" name="description"
-            value="<?php echo $data['description']; ?>">
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    value="<?php echo htmlspecialchars($data['description']); ?>"
+                >
+            </div>
 
-            <label for="price">Price</label>
-            <input type="number" step="0.01" name="price"
-            value="<?php echo $data['price']; ?>" required>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    step="0.01"
+                    min="1"
+                    value="<?php echo $data['price']; ?>"
+                    required
+                >
+            </div>
 
-            <label for="stock">Stock</label>
-            <input type="number" name="stock"
-            value="<?php echo $data['stock']; ?>" required>
+            <div class="form-group">
+                <label for="stock">Stock</label>
+                <input
+                    type="number"
+                    id="stock"
+                    name="stock"
+                    min="0"
+                    value="<?php echo $data['stock']; ?>"
+                    required
+                >
+            </div>
 
-            <label for="image">Image path</label>
-            <input type="text" name="image"
-            value="<?php echo $data['image']; ?>" required>
+            <div class="form-group">
+                <label for="image">Image File Name</label>
+                <input
+                    type="text"
+                    id="image"
+                    name="image"
+                    value="<?php echo htmlspecialchars($data['image']); ?>"
+                    required
+                >
+            </div>
 
-            <label for="best_seller">Best seller</label>
-            <input type="number" name="best_seller"
-            value="<?php echo $data['best_seller']; ?>" required>
+            <div class="form-group">
+                <label for="best_seller">Best Seller</label>
+                <select id="best_seller" name="best_seller" required>
+                    <option value="0" <?php if ($data['best_seller'] == 0) echo "selected"; ?>>No</option>
+                    <option value="1" <?php if ($data['best_seller'] == 1) echo "selected"; ?>>Yes</option>
+                </select>
+            </div>
 
-            <label for="admin_id">Admin ID</label>
-            <input 
-                type="text" 
-                name="admin_id"
-                value="<?php echo $data['admin_id']; ?>"
-                readonly
-            >
+            <div class="form-group">
+                <label for="admin_id">Admin ID</label>
+                <input
+                    type="text"
+                    id="admin_id"
+                    name="admin_id"
+                    value="<?php echo $data['admin_id']; ?>"
+                    readonly
+                >
+            </div>
 
             <button type="submit">Update Product</button>
 
         </form>
 
-        <?php } ?>
+        <?php endif; ?>
+
 
         <!-- USER FORM -->
-
-        <?php if ($type == "user") { ?>
+        <?php if ($type == "user"): ?>
 
         <form method="POST" class="login-form">
 
-            <label for="customer_name">Customer name</label>    
-            <input type="text" name="customer_name"
-            value="<?php echo $data['customer_name']; ?>" 
-            pattern="[A-Za-z\s]+"
-            title="Full name must contain letters only"
-            required>
+            <div class="form-group">
+                <label for="customer_name">Customer Name</label>
+                <input
+                    type="text"
+                    id="customer_name"
+                    name="customer_name"
+                    value="<?php echo htmlspecialchars($data['customer_name']); ?>"
+                    pattern="[A-Za-z\s]+"
+                    title="Full name must contain letters only"
+                    required
+                >
+            </div>
 
-            <label for="password">Password</label>
-            <input type="text" name="password"
-            value="<?php echo $data['Password']; ?>" required>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="text"
+                    id="password"
+                    name="password"
+                    value="<?php echo htmlspecialchars($data['Password']); ?>"
+                    required
+                >
+            </div>
 
-            <label for="customer_phone">Customer phone</label>
-            <input type="text" name="customer_phone"
-            value="<?php echo $data['customer_phone']; ?>" required>
+            <div class="form-group">
+                <label for="customer_phone">Phone Number</label>
+                <input
+                    type="text"
+                    id="customer_phone"
+                    name="customer_phone"
+                    value="<?php echo htmlspecialchars($data['customer_phone']); ?>"
+                    required
+                >
+            </div>
 
-            <label for="customer_email">Customer email</label>
-            <input type="email" name="customer_email"
-            value="<?php echo $data['customer_email']; ?>" required>
+            <div class="form-group">
+                <label for="customer_email">Email</label>
+                <input
+                    type="email"
+                    id="customer_email"
+                    name="customer_email"
+                    value="<?php echo htmlspecialchars($data['customer_email']); ?>"
+                    required
+                >
+            </div>
 
-            <label for="customer_address">Customer address</label>
-            <input type="text" name="customer_address"
-            value="<?php echo $data['customer_address']; ?>" required>
+            <div class="form-group">
+                <label for="customer_address">National Address</label>
+                <input
+                    type="text"
+                    id="customer_address"
+                    name="customer_address"
+                    value="<?php echo htmlspecialchars($data['customer_address']); ?>"
+                    required
+                >
+            </div>
 
             <button type="submit">Update User</button>
 
         </form>
 
-        <?php } ?>
+        <?php endif; ?>
+
 
         <!-- ORDER FORM -->
-
-        <?php if ($type == "order") { ?>
+        <?php if ($type == "order"): ?>
 
         <form method="POST" class="login-form">
 
-            <p>Order ID: <?php echo $data['order_id']; ?></p>
+            <div class="form-group">
+                <label>Order ID</label>
+                <input type="text" value="<?php echo $data['order_id']; ?>" readonly>
+            </div>
 
-            <label for="order_status">Order status</label>
-            <select name="order_status" required>
-
-                <option value="Pending"
-                <?php if ($data['order_status'] == "Pending") echo "selected"; ?>>
-                    Pending
-                </option>
-
-                <option value="Processing"
-                <?php if ($data['order_status'] == "Processing") echo "selected"; ?>>
-                    Processing
-                </option>
-
-                <option value="Shipped"
-                <?php if ($data['order_status'] == "Shipped") echo "selected"; ?>>
-                    Shipped
-                </option>
-
-            </select>
+            <div class="form-group">
+                <label for="order_status">Order Status</label>
+                <select id="order_status" name="order_status" required>
+                    <option value="Pending"    <?php if ($data['order_status'] == "Pending")    echo "selected"; ?>>Pending</option>
+                    <option value="Processing" <?php if ($data['order_status'] == "Processing") echo "selected"; ?>>Processing</option>
+                    <option value="Shipped"    <?php if ($data['order_status'] == "Shipped")    echo "selected"; ?>>Shipped</option>
+                </select>
+            </div>
 
             <button type="submit">Update Order</button>
 
         </form>
 
-        <?php } ?>
+        <?php endif; ?>
 
     </section>
 
