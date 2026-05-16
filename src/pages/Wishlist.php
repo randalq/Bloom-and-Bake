@@ -123,7 +123,7 @@ if ($customerId) {
 </head>
 
 <body>
-    <?php include '../components/Header.php'; ?>
+    <?php include '../components/Navbar.php'; ?>
 
     <main>
         <section class="category-section" id="wishlist">

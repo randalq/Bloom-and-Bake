@@ -10,7 +10,6 @@ goal is to provide branding and navigation.
 <?php 
 session_start();
 $currentPage = basename($_SERVER['PHP_SELF']);
-$basePath = strpos($_SERVER['PHP_SELF'], '/pages/') !== false ? '' : 'src/pages/';
 ?>
 
 <link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
