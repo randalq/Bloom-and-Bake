@@ -25,6 +25,7 @@ if (isset($_GET['delete'])) {
     } else {
         $_SESSION['order_message'] = "Error deleting order";
     }
+
     header("Location: Orders.php");
     exit();
 }
@@ -41,6 +42,7 @@ $result = $conn->query($sql);
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
 </head>
+
 <body>
 
 <?php
@@ -51,13 +53,27 @@ if (isset($_SESSION['order_message'])) {
 ?>
 
 <main class="management-page">
+
     <header class="management-header">
         <a href="AdminDashboard.php" class="back-link">Back to Dashboard</a>
         <h1>Orders Management</h1>
     </header>
 
+    <section class="management-toolbar">
+        
+        <div class="filter-buttons">
+            <button type="button" onclick="filterOrders('all')">All</button>
+            <button type="button" onclick="filterOrders('Pending')">Pending</button>
+            <button type="button" onclick="filterOrders('Processing')">Processing</button>
+            <button type="button" onclick="filterOrders('Shipped')">Shipped</button>
+        </div>
+
+    </section>
+
     <section class="table-section">
+
         <table class="data-table" id="ordersTable">
+
             <thead>
                 <tr>
                     <th>Order ID</th>
@@ -69,59 +85,137 @@ if (isset($_SESSION['order_message'])) {
                     <th>Actions</th>
                 </tr>
             </thead>
+
             <tbody>
+
             <?php
             if ($result && $result->num_rows > 0) {
+
                 while ($row = $result->fetch_assoc()) {
+
                     $order_id = $row['order_id'];
                     $statusClass = "status-" . strtolower($row['order_status']);
                     
-                    echo "<tr>
+                    echo "
+                    <tr>
                         <td>{$order_id}</td>
+
                         <td>{$row['customer_id']}</td>
+
                         <td>{$row['total_price']}</td>
+
                         <td>{$row['order_date']}</td>
-                        <td><span class='status-badge $statusClass'>{$row['order_status']}</span></td>
+
                         <td>
-                            <button class='primary-action' onclick=\"openOrderDetails('orderDetails{$order_id}')\">
+                            <span class='status-badge $statusClass'>
+                                {$row['order_status']}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button 
+                                class='primary-action' 
+                                onclick=\"openOrderDetails('orderDetails{$order_id}')\"
+                            >
                                 View Details
                             </button>
                             
-                            <div id='orderDetails{$order_id}' class='popup-window' style='display:none;'>
+                            <div 
+                                id='orderDetails{$order_id}' 
+                                class='popup-window' 
+                                style='display:none;'
+                            >
                                 <div class='popup-content'>
+
                                     <h2>Order #{$order_id} Items</h2>
-                                    <hr>";
 
-                                    $items_sql = "SELECT p.product_name, oi.quantity 
-                                                 FROM order_items oi 
-                                                 JOIN products p ON oi.product_id = p.product_id 
-                                                 WHERE oi.order_id = $order_id";
-                                    $items_res = $conn->query($items_sql);
+                                    <hr>
+                    ";
 
-                                    if ($items_res && $items_res->num_rows > 0) {
-                                        while ($item = $items_res->fetch_assoc()) {
-                                            echo "<p><strong>" . htmlspecialchars($item['product_name']) . "</strong> x {$item['quantity']}</p>";
-                                        }
-                                    } else {
-                                        echo "<p>No items found.</p>";
-                                    }
+                    $items_sql = "SELECT p.product_name, oi.quantity, oi.item_note
+                                  FROM order_items oi 
+                                  JOIN products p 
+                                  ON oi.product_id = p.product_id 
+                                  WHERE oi.order_id = $order_id";
 
-                                    echo "<p><strong>Notes:</strong> " . htmlspecialchars($row['notes']) . "</p>
-                                    <button class='logout-button' onclick=\"closeOrderDetails('orderDetails{$order_id}')\">Close</button>
+                    $items_res = $conn->query($items_sql);
+
+                    if ($items_res && $items_res->num_rows > 0) {
+
+                        while ($item = $items_res->fetch_assoc()) {
+
+                            $item_note = !empty($item['item_note']) ? $item['item_note'] : "No item note";
+
+                            echo "
+                            <p>
+                                <strong>" . htmlspecialchars($item['product_name']) . "</strong> 
+                                x {$item['quantity']}
+                                <br>
+                                <strong>Item Note:</strong> " . htmlspecialchars($item_note) . "
+                            </p>
+
+                            <hr>
+                            ";
+                        }
+
+                    } else {
+
+                        echo "
+                        <p>No items found.</p>
+                        ";
+                    }
+
+
+                    echo "
+                                    <button 
+                                        class='logout-button' 
+                                        onclick=\"closeOrderDetails('orderDetails{$order_id}')\"
+                                    >
+                                        Close
+                                    </button>
+
                                 </div>
                             </div>
                         </td>
+
                         <td>
-                            <a href='Update.php?type=order&id={$order_id}' class='update-btn'>Update</a>
-                            <a href='Orders.php?delete={$order_id}' class='delete-btn' onclick=\"return confirm('Delete?')\">Delete</a>
+                            <a 
+                                href='Update.php?type=order&id={$order_id}' 
+                                class='update-btn'
+                            >
+                                Update
+                            </a>
+
+                            <a 
+                                href='Orders.php?delete={$order_id}' 
+                                class='delete-btn' 
+                                onclick=\"return confirm('Delete?')\"
+                            >
+                                Delete
+                            </a>
                         </td>
-                    </tr>";
+
+                    </tr>
+                    ";
                 }
+
+            } else {
+
+                echo "
+                <tr>
+                    <td colspan='7'>No orders found</td>
+                </tr>
+                ";
             }
             ?>
+
             </tbody>
+
         </table>
+
     </section>
+
 </main>
+
 </body>
 </html>

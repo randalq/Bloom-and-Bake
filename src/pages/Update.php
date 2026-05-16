@@ -130,6 +130,9 @@ elseif ($type == "order") {
 
     <header class="management-header">
         <h1>Update Page</h1>
+        <a href="AdminDashboard.php" class="back-link">
+            Back to Dashboard
+        </a>
     </header>
 
     <section class="table-section">

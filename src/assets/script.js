@@ -161,30 +161,24 @@ function filterProducts(category) {
     }
 }
 
-function searchOrders() {
-    let input = document.getElementById("orderSearchInput");
-    if (!input) return;
-    let query = input.value.toLowerCase();
-    let table = document.getElementById("ordersTable");
-    if (!table) return;
-    let rows = table.getElementsByTagName("tr");
-
-    for (let i = 1; i < rows.length; i++) {
-        let rowText = rows[i].textContent.toLowerCase();
-        rows[i].style.display = rowText.includes(query) ? "" : "none";
-    }
-}
-
 function filterOrders(status) {
     let table = document.getElementById("ordersTable");
-    if (!table) return;
-    let rows = table.getElementsByTagName("tr");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
 
-    for (let i = 1; i < rows.length; i++) {
-        let statusCell = rows[i].getElementsByTagName("td")[5];
-        if (!statusCell) continue;
+    for (let i = 0; i < rows.length; i++) {
+        let statusCell = rows[i].getElementsByTagName("td")[4];
+
+        if (!statusCell) {
+            continue;
+        }
+
         let orderStatus = statusCell.textContent.trim();
-        rows[i].style.display = status === "all" || orderStatus === status ? "" : "none";
+
+        if (status === "all" || orderStatus === status) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
     }
 }
 

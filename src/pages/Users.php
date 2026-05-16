@@ -13,10 +13,28 @@ include '../data/DbConnection.php';
 
 if (isset($_GET['delete'])) {
 
-    $customer_id = $_GET['delete'];
+    $customer_id = intval($_GET['delete']);
 
-    $delete_sql = "DELETE FROM customers 
-                   WHERE customer_id = $customer_id";
+    /* Get all orders for this customer */
+    $orders_sql = "SELECT order_id FROM orders WHERE customer_id = $customer_id";
+    $orders_result = $conn->query($orders_sql);
+
+    if ($orders_result && $orders_result->num_rows > 0) {
+
+        while ($order = $orders_result->fetch_assoc()) {
+
+            $order_id = $order['order_id'];
+
+            /* Delete order items first */
+            $conn->query("DELETE FROM order_items WHERE order_id = $order_id");
+        }
+
+        /* Delete customer orders */
+        $conn->query("DELETE FROM orders WHERE customer_id = $customer_id");
+    }
+
+    /* Delete customer */
+    $delete_sql = "DELETE FROM customers WHERE customer_id = $customer_id";
 
     if ($conn->query($delete_sql) === TRUE) {
 
@@ -24,7 +42,7 @@ if (isset($_GET['delete'])) {
 
     } else {
 
-        $_SESSION['user_message'] = "Failed to delete user";
+        $_SESSION['user_message'] = "Failed to delete user: " . $conn->error;
 
     }
 

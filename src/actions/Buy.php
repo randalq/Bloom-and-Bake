@@ -70,14 +70,18 @@ try {
         }
 
         // Insert into order_items
+        $item_note = isset($item['note']) ? $item['note'] : "";
+
+        $item_note = isset($item['note']) ? $item['note'] : "";
+
         $item_sql = "INSERT INTO order_items 
-            (order_id, product_id, quantity, unit_price, item_total) 
-            VALUES (?, ?, ?, ?, ?)";
+            (order_id, product_id, quantity, unit_price, item_total, item_note) 
+            VALUES (?, ?, ?, ?, ?, ?)";
 
-        $item_stmt = $conn->prepare($item_sql);
-        $item_stmt->bind_param("iiidd", $order_id, $product_id, $quantity, $unit_price, $item_total);
-        $item_stmt->execute();
-
+$item_stmt = $conn->prepare($item_sql);
+$item_stmt->bind_param("iiidds", $order_id, $product_id, $quantity, $unit_price, $item_total, $item_note);
+$item_stmt->execute();
+        
         // Update stock
         $update_sql = "UPDATE products 
             SET stock = stock - ? 

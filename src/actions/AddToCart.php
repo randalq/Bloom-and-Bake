@@ -12,7 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $image = $_POST['image'];
     $quantity = (int)$_POST['quantity'];
     $productId = isset($_POST['product_id']) ? (int)$_POST['product_id'] : null;
-    $orderNote = isset($_SESSION['order_note']) ? trim($_SESSION['order_note']) : '';
+    $orderNote = "";
+
+    if ($productId && isset($_SESSION['order_note'][$productId])) {
+        $orderNote = trim($_SESSION['order_note'][$productId]);
+    }
 
     if (!isset($_SESSION['cart'])) {
         $_SESSION['cart'] = [];
@@ -20,9 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $found = false;
     foreach ($_SESSION['cart'] as &$item) {
+
         if ($item['name'] === $name) {
+
             $item['quantity'] += $quantity;
+
+            $item['note'] = $orderNote;
+
             $found = true;
+
             break;
         }
     }
@@ -42,7 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Clear the order note after adding to cart so it doesn't auto-fill the next item
 
-unset($_SESSION['order_note']);
+if ($productId && isset($_SESSION['order_note'][$productId])) {
+    unset($_SESSION['order_note'][$productId]);
+}
 
 header("Location: ../pages/Checkout.php");
 
