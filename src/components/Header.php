@@ -9,32 +9,34 @@ goal is to provide branding and navigation.
 -->
 <?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
 
-<link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
+
 
 <header>
     <h1>Bloom &amp; Bake</h1>
 
     <nav>
-        <a href="../pages/HomePage.php" class="<?php echo $currentPage == 'HomePage.php' ? 'active' : ''; ?>">Home</a>
-        <a href="../pages/Flowers.php"  class="<?php echo $currentPage == 'Flowers.php'  ? 'active' : ''; ?>">Flowers</a>
-        <a href="../pages/Cakes.php"    class="<?php echo $currentPage == 'Cakes.php'    ? 'active' : ''; ?>">Cakes</a>
+        <a href="HomePage.php" class="<?php echo $currentPage == 'HomePage.php' ? 'active' : ''; ?>">Home</a>
+        <a href="Flowers.php"  class="<?php echo $currentPage == 'Flowers.php'  ? 'active' : ''; ?>">Flowers</a>
+        <a href="Cakes.php"    class="<?php echo $currentPage == 'Cakes.php'    ? 'active' : ''; ?>">Cakes</a>
         <a href="../pages/Wishlist.php"    class="<?php echo $currentPage == 'Wishlist.php'    ? 'active' : ''; ?>">Wishlist</a>
     </nav>
 
     <div class="header-actions">
 
         <div class="cart-icon">
-            <img src="../assets/icons/shopping-cart.png" alt="">
-            <a href="../pages/Checkout.php">Checkout</a>
+            <img src="../assets/icons/shopping-cart.png" alt="Cart">
+            <a href="Checkout.php">Checkout</a>
         </div>
 
         <div class="user-icon">
             <img src="../assets/icons/user.png" alt="User Icon">
             <?php if (isset($_SESSION['customer_name'])): ?>
-                <span class="login-link">Hi, <?php echo $_SESSION['customer_name']; ?></span>
+                <a href="Profile.php" class="login-link" style="text-decoration: none; font-weight: bold;">
+                    Hi, <?php echo htmlspecialchars($_SESSION['customer_name']); ?>
+                </a>
                 <a href="../actions/Logout.php" class="customer-logout-btn">Logout</a>
             <?php else: ?>
-                <a href="../pages/Login.php" class="login-link">Login</a>
+                <a href="Login.php" class="login-link">Login</a>
             <?php endif; ?>
         </div>
 
