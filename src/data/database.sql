@@ -99,7 +99,7 @@ CREATE TABLE `orders` (
   `admin_id` int(11) DEFAULT NULL,
   `total_price` decimal(10,2) NOT NULL,
   `order_date` datetime DEFAULT current_timestamp(),
-  `order_status` varchar(50) DEFAULT 'Pending',
+  `order_status` varchar(50) DEFAULT 'Pending'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
