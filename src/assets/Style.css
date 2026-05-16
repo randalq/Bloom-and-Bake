@@ -1,5 +1,6 @@
 /* Members: Layan Almesfer , Reema Alghamdi , Renad Alqahtani */
 
+
 /* =============================================================
    TABLE OF CONTENTS
    1. Variables & Reset
@@ -31,15 +32,15 @@
 /* ── 1. Variables & Reset ─────────────────────────────────── */
 
 :root {
-    --bg-color:          #f1efed;
-    --primary-color:     #b88f7d;
-    --text-color:        #5f4c40;
-    --heading-color:     #665247;
-    --accent-color:      #d8b27d;
-    --brand-green:       #8B9E80;
+    --bg-color: #f1efed;
+    --primary-color: #b88f7d;
+    --text-color: #5f4c40;
+    --heading-color: #665247;
+    --accent-color: #d8b27d;
+    --brand-green: #8B9E80;
     --brand-green-hover: #788a70;
-    --white:             #ffffff;
-    --border-color:      #e7ddd6;
+    --white: #ffffff;
+    --border-color: #e7ddd6;
 }
 
 * {
@@ -279,7 +280,7 @@ footer {
     gap: 2.5rem;
 }
 
-.section > section {
+.section>section {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -338,7 +339,9 @@ footer {
     margin-left: 20px;
 }
 
+
 /* Featured section heading override */
+
 .category-section:first-of-type .category-section-header {
     justify-content: center;
     margin: 3rem 0 2.5rem;
@@ -630,7 +633,9 @@ footer {
     color: #4a3a30;
 }
 
+
 /* Primary submit button inside forms */
+
 .login-form button[type="submit"],
 .login-form .secondary-button {
     width: 220px;
@@ -969,9 +974,17 @@ figcaption {
     transform: scale(1.12);
 }
 
-.color-gold  { background-color: #c9ab79; }
-.color-dark  { background-color: #4a3a30; }
-.color-slate { background-color: #a89a8e; }
+.color-gold {
+    background-color: #c9ab79;
+}
+
+.color-dark {
+    background-color: #4a3a30;
+}
+
+.color-slate {
+    background-color: #a89a8e;
+}
 
 .qty-control {
     display: flex;
@@ -1136,16 +1149,7 @@ figcaption {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to right,
-        rgba(247, 243, 236, 0.97) 0%,
-        rgba(247, 243, 236, 0.92) 18%,
-        rgba(247, 243, 236, 0.78) 32%,
-        rgba(247, 243, 236, 0.52) 45%,
-        rgba(247, 243, 236, 0.22) 58%,
-        rgba(247, 243, 236, 0.06) 68%,
-        rgba(247, 243, 236, 0)    76%
-    );
+    background: linear-gradient( to right, rgba(247, 243, 236, 0.97) 0%, rgba(247, 243, 236, 0.92) 18%, rgba(247, 243, 236, 0.78) 32%, rgba(247, 243, 236, 0.52) 45%, rgba(247, 243, 236, 0.22) 58%, rgba(247, 243, 236, 0.06) 68%, rgba(247, 243, 236, 0) 76%);
     z-index: 1;
 }
 
@@ -1585,7 +1589,7 @@ figcaption {
     margin-top: 10px;
 }
 
-.map-section > p {
+.map-section>p {
     font-size: 16px;
     color: #7b685d;
     margin: 0;
@@ -1729,7 +1733,7 @@ figcaption {
 }
 
 .about-page p,
-.contact-page > p {
+.contact-page>p {
     font-size: 16px;
     color: #7b685d;
     line-height: 1.8;
@@ -2005,8 +2009,8 @@ figcaption {
 
 .error-message {
     font-size: 12px;
-     color: #cc0000 !important;
-background-color: transparent;
+    color: #cc0000 !important;
+    background-color: transparent;
     border-radius: 6px;
     padding: 5px 10px;
     margin-top: 2px;
@@ -2037,14 +2041,17 @@ background-color: transparent;
     background: #c4897a;
     color: #ffffff;
 }
+
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+
 input[type="number"] {
     -moz-appearance: textfield;
 }
+
 .login-form a {
     color: #c9ab79;
     font-weight: 600;
@@ -2057,13 +2064,14 @@ input[type="number"] {
     text-decoration: underline;
 }
 
-.login-form > p {
+.login-form>p {
     text-align: center;
     font-size: 14px;
     color: #7b685d;
     border-bottom: none;
     padding: 0;
 }
+
 .customer-logout-btn {
     padding: 8px 18px;
     border: 1px solid #e7dfd5;
@@ -2083,7 +2091,7 @@ input[type="number"] {
     border-color: #a98787;
 }
 
-/* --- Profile Page Styles (Rand Alqarni) --- */
+/* --- Profile Page Styles --- */
 
 .profile-wrapper {
     max-width: 1100px;
