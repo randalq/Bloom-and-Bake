@@ -1,6 +1,3 @@
--- Members: Muneera Alkhaldi , Rand Alqarni
--- Purpose: Initialize the database structure and support dynamic inventory management.
-
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
@@ -103,7 +100,6 @@ CREATE TABLE `orders` (
   `total_price` decimal(10,2) NOT NULL,
   `order_date` datetime DEFAULT current_timestamp(),
   `order_status` varchar(50) DEFAULT 'Pending',
-  `notes` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
