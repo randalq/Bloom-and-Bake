@@ -217,7 +217,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             </div>
 
-            <button type="submit">
+            <button type="submit" class="secondary-button">
                 Sign Up
             </button>
 
