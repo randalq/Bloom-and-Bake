@@ -553,6 +553,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                             <button type="submit" name="add_to_cart" class="secondary-button add-to-cart" <?= $stock <= 0 ? 'disabled' : '' ?>>ADD TO CART</button>
                             <button type="button" id="wishlistToggleButton" class="secondary-button <?= $isWishlisted ? 'wishlist-active' : '' ?>" onclick="toggleWishlist(<?= (int)$product['product_id'] ?>, this)"><?= $isWishlisted ? 'REMOVE FROM WISHLIST' : 'ADD TO WISHLIST' ?></button>
                             <button type="button" id="help-toggle" class="secondary-button">Help ?</button>
+                            <a href="HomePage.php" class="secondary-button">Back to Homeg</a>
                         </div>
                         <input type="hidden" id="quantity-input" name="quantity" value="<?= $quantity ?>">
                     </form>
@@ -728,9 +729,23 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
         const maxStock = <?= isset($product) ? (int)$product['stock'] : 0 ?>;
 
         function updateQuantity(value) {
+
             let quantity = parseInt(qtyInput.value, 10) || 1;
-            quantity = Math.max(1, quantity + value);
+
+            quantity = quantity + value;
+
+            if (quantity < 1) {
+                quantity = 1;
+            }
+
+            if (quantity > maxStock) {
+                quantity = maxStock;
+
+                showInfoModal('You cannot add more than the available stock.');
+            }
+
             qtyInput.value = quantity;
+
             qtyDisplay.textContent = quantity;
         }
 
