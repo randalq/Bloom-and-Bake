@@ -193,6 +193,7 @@ function openOrderDetails(id) {
 function closeOrderDetails(id) {
     document.getElementById(id).style.display = "none";
 }
+
 document.querySelectorAll('.product-help-icon').forEach(button => {
     button.addEventListener('mouseenter', () => {
         button.nextElementSibling.style.display = 'block';

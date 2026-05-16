@@ -43,8 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (empty($customer_phone)) {
         $phone_error = "Please enter your phone number.";
-    } elseif (!preg_match("/^[0-9]+$/", $customer_phone)) {
-        $phone_error = "Phone number must contain numbers only.";
+    } elseif (!preg_match("/^05[0-9]{8}$/", $customer_phone)) {
+        $phone_error = "Phone number must start with 05 and contain exactly 10 digits.";
     }
 
     if (empty($customer_email)) {
@@ -190,7 +190,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="customer_email">Email</label>
 
                 <input 
-                    type="emial" 
+                    type="email" 
                     id="customer_email" 
                     name="customer_email" 
                     placeholder="example@email.com"

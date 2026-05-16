@@ -1,7 +1,7 @@
 <?php
 /*
     Name: Dema Alghamdi
-    Purpose: Allows the admin to add a new product to the database.
+    Purpose: Allows the admin to add a new product to the database with validation messages.
 */
 
 session_start();
@@ -15,46 +15,119 @@ if (!isset($_SESSION['admin_username'])) {
 
 $admin_username = $_SESSION['admin_username'];
 
-/* Get admin ID automatically */
-
 $admin_sql = "SELECT admin_id FROM admin 
               WHERE username='$admin_username'";
 
 $admin_result = $conn->query($admin_sql);
-
 $admin = $admin_result->fetch_assoc();
-
 $admin_id = $admin['admin_id'];
+
+$product_id = "";
+$product_name = "";
+$category = "";
+$description = "";
+$price = "";
+$stock = "";
+$image = "";
+$best_seller = "0";
+
+$product_id_error = "";
+$product_name_error = "";
+$category_error = "";
+$price_error = "";
+$stock_error = "";
+$image_error = "";
+$best_seller_error = "";
+$general_error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $product_id = $_POST['product_id'];
-    $product_name = $_POST['product_name'];
-    $category = $_POST['category'];
-    $description = $_POST['description'];
-    $price = $_POST['price'];
-    $stock = $_POST['stock'];
-    $image = $_POST['image'];
-    $best_seller = $_POST['best_seller'];
+    $product_id = trim($_POST['product_id']);
+    $product_name = trim($_POST['product_name']);
+    $category = trim($_POST['category']);
+    $description = trim($_POST['description']);
+    $price = trim($_POST['price']);
+    $stock = trim($_POST['stock']);
+    $image = trim($_POST['image']);
+    $best_seller = trim($_POST['best_seller']);
 
-    $sql = "INSERT INTO products 
-    (product_id, product_name, category, description, price, stock, image, best_seller, admin_id)
+    if (empty($product_id)) {
+        $product_id_error = "Please enter product ID.";
+    } elseif (!ctype_digit($product_id)) {
+        $product_id_error = "Product ID must contain numbers only.";
+    }
 
-    VALUES
+    if (empty($product_name)) {
+        $product_name_error = "Please enter product name.";
+    } elseif (!preg_match("/^[A-Za-z\s]+$/", $product_name)) {
+        $product_name_error = "Product name must contain alphabet letters only.";
+    }
 
-    ('$product_id', '$product_name', '$category', '$description', '$price', '$stock', '$image', '$best_seller', '$admin_id')";
+    if (empty($category)) {
+        $category_error = "Please select category.";
+    }
 
-    if ($conn->query($sql) === TRUE) {
+    if (empty($price)) {
+        $price_error = "Please enter product price.";
+    } elseif (!is_numeric($price) || $price <= 0) {
+        $price_error = "Price must be a number greater than 0.";
+    }
 
-        $_SESSION['product_message'] = "Product added successfully";
+    if ($stock === "") {
+        $stock_error = "Please enter stock quantity.";
+    } elseif (!ctype_digit($stock) || $stock <= 0) {
+        $stock_error = "Stock must be a number only greater than 0.";
+    }
 
-        header("Location: Products.php");
-        exit();
+    if (empty($image)) {
+        $image_error = "Please enter image file name.";
+    } elseif (!preg_match("/\.(jpg|jpeg|png|gif|webp)$/i", $image)) {
+        $image_error = "Image file must end with .jpg, .jpeg, .png, .gif, or .webp.";
+    }
 
-    } else {
+    if ($best_seller !== "0" && $best_seller !== "1") {
+        $best_seller_error = "Please select best seller value.";
+    }
 
-        echo "Error: " . $conn->error;
+    if (
+        empty($product_id_error) &&
+        empty($product_name_error) &&
+        empty($category_error) &&
+        empty($price_error) &&
+        empty($stock_error) &&
+        empty($image_error) &&
+        empty($best_seller_error)
+    ) {
 
+        $check_sql = "SELECT * FROM products WHERE product_id = '$product_id'";
+        $check_result = $conn->query($check_sql);
+
+        if ($check_result->num_rows > 0) {
+
+            $general_error = "Product ID already exists.";
+
+        } else {
+
+            $sql = "INSERT INTO products 
+            (product_id, product_name, category, description, price, stock, image, best_seller, admin_id)
+
+            VALUES
+
+            ('$product_id', '$product_name', '$category', '$description', '$price', '$stock', '$image', '$best_seller', '$admin_id')";
+
+            if ($conn->query($sql) === TRUE) {
+
+                $_SESSION['product_message'] = "Product added successfully";
+
+                header("Location: Products.php");
+                exit();
+
+            } else {
+
+                $general_error = "Error: " . $conn->error;
+
+            }
+        }
     }
 }
 ?>
@@ -89,7 +162,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <section class="table-section">
 
-        <form class="login-form" method="POST">
+        <?php if (!empty($general_error)) { ?>
+            <p class="error-message"><?php echo $general_error; ?></p>
+        <?php } ?>
+
+        <form class="login-form" method="POST" novalidate>
 
             <div class="form-group">
 
@@ -100,8 +177,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="product_id" 
                     name="product_id" 
                     placeholder="Example: 101"
-                    required
+                    value="<?php echo htmlspecialchars($product_id); ?>"
                 >
+
+                <p class="error-message"><?php echo $product_id_error; ?></p>
 
             </div>
 
@@ -114,8 +193,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="product_name" 
                     name="product_name" 
                     placeholder="Example: Red Rose Bouquet"
-                    required
+                    value="<?php echo htmlspecialchars($product_name); ?>"
                 >
+
+                <p class="error-message"><?php echo $product_name_error; ?></p>
 
             </div>
 
@@ -123,21 +204,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <label for="category">Category</label>
 
-                <select id="category" name="category" required>
+                <select id="category" name="category">
 
                     <option value="">
                         Select category
                     </option>
 
-                    <option value="Cakes">
+                    <option value="Cakes" <?php if ($category == "Cakes") echo "selected"; ?>>
                         Cakes
                     </option>
 
-                    <option value="Flowers">
+                    <option value="Flowers" <?php if ($category == "Flowers") echo "selected"; ?>>
                         Flowers
                     </option>
 
                 </select>
+
+                <p class="error-message"><?php echo $category_error; ?></p>
 
             </div>
 
@@ -150,6 +233,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="description" 
                     name="description" 
                     placeholder="Short product description"
+                    value="<?php echo htmlspecialchars($description); ?>"
                 >
 
             </div>
@@ -163,10 +247,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="price" 
                     name="price" 
                     placeholder="Example: 120"
-                    min="1"
-                    step="0.01"
-                    required
+                    value="<?php echo htmlspecialchars($price); ?>"
                 >
+
+                <p class="error-message"><?php echo $price_error; ?></p>
 
             </div>
 
@@ -179,9 +263,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="stock" 
                     name="stock" 
                     placeholder="Example: 10"
-                    min="0"
-                    required
+                    value="<?php echo htmlspecialchars($stock); ?>"
                 >
+
+                <p class="error-message"><?php echo $stock_error; ?></p>
 
             </div>
 
@@ -194,8 +279,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="image" 
                     name="image" 
                     placeholder="Example: rose_bouquet.jpg"
-                    required
+                    value="<?php echo htmlspecialchars($image); ?>"
                 >
+
+                <p class="error-message"><?php echo $image_error; ?></p>
 
             </div>
 
@@ -203,17 +290,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <label for="best_seller">Best Seller</label>
 
-                <select id="best_seller" name="best_seller" required>
+                <select id="best_seller" name="best_seller">
 
-                    <option value="0">
+                    <option value="0" <?php if ($best_seller == "0") echo "selected"; ?>>
                         No
                     </option>
 
-                    <option value="1">
+                    <option value="1" <?php if ($best_seller == "1") echo "selected"; ?>>
                         Yes
                     </option>
 
                 </select>
+
+                <p class="error-message"><?php echo $best_seller_error; ?></p>
 
             </div>
 
@@ -223,7 +312,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <input 
                     type="text"
-                    value="<?php echo $admin_id; ?>"
+                    value="<?php echo htmlspecialchars($admin_id); ?>"
                     readonly
                 >
 
