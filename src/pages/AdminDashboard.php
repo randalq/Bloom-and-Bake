@@ -46,11 +46,7 @@ $adminName = $_SESSION['admin_username'];
             </div>
 
             <div class="dashboard-header-action">
-
-                <a href="Login.php" class="logout-button">
-                    Logout
-                </a>
-
+                <a href="/Bloom-Bake/src/actions/Logout.php" class="customer-logout-btn">Logout</a>
             </div>
 
         </header>
