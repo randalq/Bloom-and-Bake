@@ -1,8 +1,9 @@
 <?php
-/**
- * Member: Renad Alqahtani
- * Purpose: Display all products saved to the logged-in customer's wishlist.
- */
+/*
+    Name: Renad Ali Alqahtani - 2230004629
+    Purpose: Handle wishlist operations for the logged-in customer.
+    Supports adding and removing products via POST, and fetching wishlist items via GET.
+*/
 session_start();
 require_once '../data/DbConnection.php';
 
@@ -18,6 +19,7 @@ if (!$customerId) {
     exit();
 }
 
+// Reads and parses JSON from the request body
 function readJsonPayload() {
     $data = file_get_contents('php://input');
     if (!$data) {
@@ -29,6 +31,7 @@ function readJsonPayload() {
 
 $requestData = array_merge($_POST, readJsonPayload());
 
+// Handle POST: add or remove a product from the wishlist
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $productId = isset($requestData['product_id']) ? (int) $requestData['product_id'] : 0;
     if ($productId <= 0) {
@@ -78,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit();
 }
 
+// Handle GET: return all wishlist items for the customer
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $stmt = $conn->prepare(
         'SELECT w.product_id, p.product_name, p.category AS product_type, w.created_at

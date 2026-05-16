@@ -1,31 +1,20 @@
 ﻿<?php
-/**
- 
- * Author: Renad Ali Alqahtani - 2230004629
- * 
- * Purpose: Display detailed information for a single product selected by the user.
- * Handles product information display, quantity selection, note addition, and cart management.
- * Uses PHP sessions to store user notes and shopping cart items with product details.
- */
+/*
+    Name: Renad Ali Alqahtani - 2230004629
+    Purpose: Display detailed information for a single product selected by the user.
+    Handles product information display, quantity selection, note addition, and cart management.
+    Uses PHP sessions to store user notes and shopping cart items with product details.
+*/
 
 session_start();
 require_once '../data/DbConnection.php';
 
-//  UTILITY FUNCTIONS 
-/**
- * clean($value)
- * Sanitizes user-facing data by escaping HTML characters and removing extra whitespace
- * Prevents XSS attacks and ensures proper HTML rendering
- */
+// Sanitizes output to prevent XSS attacks
 function clean($value) {
     return htmlspecialchars(trim(str_replace(["\r", "\n"], '', $value)), ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * imageUrl($image, $category)
- * Constructs the proper image URL for product display
- * If the image file exists, returns the actual path; otherwise returns a default image based on category
- */
+// Returns the product image path, or a default image if not found
 function imageUrl($image, $category) {
     $image = trim(str_replace(["\r", "\n"], '', $image));
     $file = __DIR__ . '/../assets/images/' . $image;
@@ -48,11 +37,7 @@ function getStockStatusLabel($stock) {
     return ['label' => 'Available Now', 'class' => 'status-available'];
 }
 
-/**
- * loadProduct($conn, $id)
- * Fetches a single product from the database by ID using prepared statement
- * Returns the product array on success, null if not found
- */
+// Fetches a single product from the database by ID
 function loadProduct($conn, $id) {
     $stmt = $conn->prepare('SELECT * FROM products WHERE product_id = ? LIMIT 1');
     $stmt->bind_param('i', $id);
@@ -61,8 +46,7 @@ function loadProduct($conn, $id) {
     return $result ? $result->fetch_assoc() : null;
 }
 
-//  INITIALIZE PAGE VARIABLES 
-// Get product ID from URL query parameter, validate as integer
+// Initialize page variables
 $productId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $postProductId = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
 $product = null;
@@ -72,18 +56,15 @@ $orderNote = '';
 $customerId = isset($_SESSION['customer_id']) ? (int) $_SESSION['customer_id'] : null;
 $isWishlisted = false;
 
-// Get note for current product if it exists
 if ($productId) {
     $orderNote = $_SESSION['order_note'][$productId] ?? '';
 }
 
-//  HANDLE FORM SUBMISSIONS 
+// Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
-    // Fetch the product from database
     $product = loadProduct($conn, $postProductId);
     
-    //  SAVE ORDER NOTE 
-    // Ensure notes are stored per product ID and not as a single shared string
+    // Store order notes per product ID
     if (!isset($_SESSION['order_note']) || !is_array($_SESSION['order_note'])) {
         $_SESSION['order_note'] = [];
     }
@@ -92,7 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
     }
     $orderNote = $_SESSION['order_note'][$postProductId] ?? '';
     
-    // Validate and set quantity (must be at least 1)
     $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);
     $quantity = $quantity && $quantity > 0 ? $quantity : 1;
 
@@ -104,7 +84,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
             $stock = (int) $product['stock'];
             $orderNote = $_SESSION['order_note'][$postProductId] ?? '';
             
-            // Validate quantity before adding to cart
             if ($quantity < 1) {
                 $messages[] = ['type' => 'error', 'text' => 'Please choose at least one item to add to cart.'];
             } elseif ($quantity > $stock) {
@@ -113,12 +92,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
 
                 $unitPrice = (float) $product['price'];
 
-                // Initialize cart array if it doesn't exist
                 if (!isset($_SESSION['cart'])) {
                     $_SESSION['cart'] = [];
                 }
                 
-                // Check if product already exists in cart and update quantity
+                // Update quantity if product already in cart
                 $found = false;
                 foreach ($_SESSION['cart'] as &$item) {
                     if (isset($item['product_id']) && $item['product_id'] == $product['product_id']) {
@@ -131,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                     }
                 }
                 
-                // Add product as new cart item if not already in cart
+                // Add as new cart item if not found
                 if (!$found) {
                     $_SESSION['cart'][] = [
                         'product_id' => (int)$product['product_id'],
@@ -214,6 +192,7 @@ if (!$product) {
     $pageTitle = clean($product['product_name']) . ' - Bloom & Bake';
 }
 
+// Fetch related product recommendations
 function getRecommendations($conn, $currentId, $category) {
     $stmt = $conn->prepare('SELECT product_id, product_name, price, image, category, description FROM products WHERE product_id != ? AND category = ? ORDER BY RAND() LIMIT 4');
     $stmt->bind_param('is', $currentId, $category);
@@ -240,245 +219,11 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
     <script src="../assets/accessibility.js" defer></script>
-    <style>
-        .image-card { position: relative; }
-        .product-help-icon {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.78);
-            border: 1px solid rgba(255,255,255,0.92);
-            color: #2c2c2c;
-            font-weight: 700;
-            font-size: 1rem;
-            font-style: normal;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-        .product-help-icon:hover { background: rgba(255,255,255,0.95); transform: translateY(-1px); }
-        .product-help-popup {
-            position: absolute;
-            top: 3rem;
-            right: 0;
-            width: 220px;
-            background: rgba(255,255,255,0.98);
-            border: 1px solid #e0e0e0;
-            border-radius: 16px;
-            padding: 0.85rem 1rem;
-            box-shadow: 0 16px 32px rgba(0,0,0,0.10);
-            color: #333333;
-            font-size: 0.95rem;
-            line-height: 1.4;
-            display: none;
-            z-index: 10;
-        }
-        .product-help-popup::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            right: 1rem;
-            border-width: 0 8px 8px 8px;
-            border-style: solid;
-            border-color: transparent transparent #ffffff transparent;
-        }
-        .help-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-        .help-modal {
-            position: relative;
-            width: min(560px, 100%);
-            background: #ffffff;
-            border-radius: 22px;
-            padding: 1.75rem 1.75rem 1.5rem;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
-            color: #2c2c2c;
-            font-family: inherit;
-            line-height: 1.6;
-        }
-        .help-modal h4 {
-            margin-top: 0;
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-        }
-        .help-modal ul {
-            margin: 0;
-            padding-left: 1.25rem;
-            color: #4d4d4d;
-        }
-        .help-modal li {
-            margin-bottom: 0.75rem;
-        }
-        .modal-close-btn {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            color: #44423f;
-            cursor: pointer;
-            line-height: 1;
-        }
-        .modal-close-btn:hover {
-            color: #000000;
-        }
-
-        /* Success Modal Styles */
-        .success-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-        .success-modal {
-            position: relative;
-            width: min(400px, 100%);
-            background: #ffffff;
-            border-radius: 22px;
-            padding: 2rem 1.75rem 1.5rem;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
-            color: #2c2c2c;
-            font-family: inherit;
-            line-height: 1.6;
-            text-align: center;
-        }
-        .success-modal h4 {
-            margin-top: 0;
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-            color: #8B9E80;
-        }
-        .success-modal p {
-            margin: 0;
-            color: #4d4d4d;
-            font-size: 1rem;
-        }
-
-        .note-label {
-            display: block;
-            margin: 1.5rem 0 0.5rem;
-            font-weight: 600;
-            color: #333333;
-        }
-        .note-input-group {
-            position: relative;
-            margin-bottom: 1rem;
-        }
-        .note-textarea {
-            width: 100%;
-            min-height: 160px;
-            border: 1px solid #d4d4d4;
-            border-radius: 14px;
-            padding: 1rem;
-            padding-bottom: 4.5rem;
-            background: #fafafa;
-            color: #333333;
-            font-family: inherit;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            resize: vertical;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
-        }
-        .note-submit-button {
-            position: absolute;
-            right: 1rem;
-            bottom: 1rem;
-            background: #ffffff;
-            color: #b07060;
-            border: 1px solid #c4897a;
-            border-radius: 50px;
-            padding: 0.95rem 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        .note-submit-button:hover {
-            background: #c4897a;
-            color: #ffffff;
-        }
-        .quantity-stock-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 0.75rem;
-        }
-        .product-stock {
-            margin: 0;
-            font-size: 0.95rem;
-            color: #666666;
-        }
-        .product-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 1.25rem;
-            align-items: stretch;
-        }
-        .product-actions > button {
-            background: #ffffff;
-            color: #b07060;
-            border: 1px solid transparent;
-            border-radius: 50px;
-            padding: 0.95rem 1.2rem;
-            width: 100%;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            box-shadow: none;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        .product-actions > button:hover {
-            background: #c4897a;
-            color: #ffffff;
-        }
-        .product-actions > button.add-to-cart {
-            background: var(--brand-green);
-            color: #ffffff;
-        }
-        .product-actions > button.add-to-cart:hover {
-            background: #c4897a;
-            color: #ffffff;
-        }
-        .product-actions > button:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-        .secondary-action,
-        .help-action,
-        .primary-button {
-            flex: none;
-        }
-    </style>
+   
+    
 </head>
 
 <body>
-
 
 <?php include '../components/Navbar.php'; ?>
 
@@ -599,7 +344,6 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                         </div>
                     </div>
 
-                    <!-- Success Modal for Cart and Notes -->
                     <div id="success-modal-overlay" class="success-modal-overlay" style="display: none;">
                         <div class="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
                             <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
@@ -657,6 +401,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                     <ul class="category-grid">
                         <?php while ($related = $recommendations->fetch_assoc()): ?>
                             <?php
+                                // Extract and clean related product fields
                                 $relatedId = (int) $related['product_id'];
                                 $relatedName = clean($related['product_name']);
                                 $relatedPrice = number_format((float) $related['price'], 2);
@@ -691,7 +436,6 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
     </section>
 
     <?php include '../components/Footer.php'; ?>
-
 
     <script>
         const decreaseButton = document.getElementById('decrease-qty');
@@ -728,7 +472,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
         decreaseButton?.addEventListener('click', () => updateQuantity(-1));
         increaseButton?.addEventListener('click', () => updateQuantity(1));
 
-        // Validate quantity only for Add to Cart submissions using client-side JavaScript
+        // Validate quantity before add to cart submission
         productForm?.addEventListener('submit', event => {
             const submitter = event.submitter || document.activeElement;
             if (!submitter || submitter.name !== 'add_to_cart') {
@@ -738,49 +482,46 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
             const quantity = parseInt(qtyInput.value, 10) || 0;
             if (quantity < 1 || quantity > maxStock) {
                 event.preventDefault();
-                showInfoModal('Quantity must be between 1 and the available stock.');            }
+                showInfoModal('Quantity must be between 1 and the available stock.');
+            }
         });
 
-        // Show the help modal when the Help ? button is clicked
+        // Show/hide help modal
         helpToggle?.addEventListener('click', () => {
             if (!helpModalOverlay) return;
             helpModalOverlay.style.display = 'flex';
         });
 
-        // Close the help modal when the close button is clicked
         helpModalClose?.addEventListener('click', () => {
             if (!helpModalOverlay) return;
             helpModalOverlay.style.display = 'none';
         });
 
-        // Close modal when clicking outside the modal content
         helpModalOverlay?.addEventListener('click', event => {
             if (event.target === helpModalOverlay) {
                 helpModalOverlay.style.display = 'none';
             }
         });
 
+        // Show/hide product description popup on hover
         document.querySelectorAll('.product-help-icon').forEach(button => {
             button.addEventListener('mouseenter', () => {
                 const popup = button.nextElementSibling;
                 if (!popup) return;
-                // Show popup on hover
                 popup.style.display = 'block';
             });
             button.addEventListener('mouseleave', () => {
                 const popup = button.nextElementSibling;
                 if (!popup) return;
-                // Hide popup when mouse leaves
                 popup.style.display = 'none';
             });
         });
 
-        // Success modal handling
+        // Show success modal based on session flag
         const successModalOverlay = document.getElementById('success-modal-overlay');
         const successModalClose = document.querySelector('#success-modal-overlay .modal-close-btn');
         const successModalMessage = document.getElementById('success-modal-message');
 
-        // Show success modal if session indicates success
         <?php if ($showCartSuccess): ?>
             successModalMessage.textContent = 'Added to cart successfully';
             successModalOverlay.style.display = 'flex';
@@ -791,13 +532,11 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
             successModalOverlay.style.display = 'flex';
         <?php endif; ?>
 
-        // Close success modal when close button is clicked
         successModalClose?.addEventListener('click', () => {
             if (!successModalOverlay) return;
             successModalOverlay.style.display = 'none';
         });
 
-        // Close success modal when clicking outside the modal content
         successModalOverlay?.addEventListener('click', event => {
             if (event.target === successModalOverlay) {
                 successModalOverlay.style.display = 'none';
@@ -807,5 +546,3 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 </body>
 
 </html>
-
-

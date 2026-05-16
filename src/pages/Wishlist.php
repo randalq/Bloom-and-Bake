@@ -1,17 +1,19 @@
 <?php
-/**
- * Member: Renad Alqahtani
- * Purpose: Display all products saved to the logged-in customer's wishlist.
- * Wishlist items are loaded from the database and removed via AJAX.
- */
+/*
+    Name: Renad Ali Alqahtani - 2230004629
+    Purpose: Display all products saved to the logged-in customer's wishlist.
+    Wishlist items are loaded from the database and removed via AJAX.
+*/
 
 session_start();
 require_once '../data/DbConnection.php';
 
+// Sanitizes output to prevent XSS attacks
 function clean($value) {
     return htmlspecialchars(trim(str_replace(["\r", "\n"], '', $value)), ENT_QUOTES, 'UTF-8');
 }
 
+// Returns the product image path, or a default image if not found
 function imageUrl($image, $category) {
     $image = trim(str_replace(["\r", "\n"], '', $image));
     $file = __DIR__ . '/../assets/images/' . $image;
@@ -21,6 +23,7 @@ function imageUrl($image, $category) {
     return $category === 'Flowers' ? '../assets/images/flower-1.jpeg' : '../assets/images/cake-1.jpeg';
 }
 
+// Initialize page variables and fetch wishlist products
 $pageTitle = 'Wishlist - Bloom & Bake';
 $customerId = isset($_SESSION['customer_id']) ? (int) $_SESSION['customer_id'] : null;
 $products = [];
@@ -53,74 +56,8 @@ if ($customerId) {
     <title><?= $pageTitle ?></title>
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
-<script src="../assets/accessibility.js" defer></script>
-    <style>
-        .image-card { position: relative; }
-        .product-help-icon {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.75);
-            border: 1px solid rgba(255,255,255,0.9);
-            color: #2c2c2c;
-            font-weight: 700;
-            font-size: 1rem;
-            font-style: normal;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-        .product-help-icon:hover { background: rgba(255,255,255,0.95); transform: translateY(-1px); }
-        .product-help-popup {
-            position: absolute;
-            top: 3rem;
-            right: 0;
-            width: 220px;
-            background: rgba(255,255,255,0.98);
-            border: 1px solid #e0e0e0;
-            border-radius: 16px;
-            padding: 0.85rem 1rem;
-            box-shadow: 0 16px 32px rgba(0,0,0,0.10);
-            color: #333333;
-            font-size: 0.95rem;
-            line-height: 1.4;
-            display: none;
-            z-index: 10;
-        }
-        .product-help-popup::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            right: 1rem;
-            border-width: 0 8px 8px 8px;
-            border-style: solid;
-            border-color: transparent transparent #ffffff transparent;
-        }
-        .remove-button {
-            width: 100%;
-            background: #ffffff;
-            color: #b07060;
-            border: 1px solid #c4897a;
-            border-radius: 50px;
-            padding: 0.95rem 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        .remove-button:hover {
-            background: #c4897a;
-            color: #ffffff;
-        }
-    </style>
+    <script src="../assets/accessibility.js" defer></script>
+   
 </head>
 
 <body>
@@ -142,6 +79,7 @@ if ($customerId) {
                 <ul class="category-grid">
                     <?php foreach ($products as $product): ?>
                         <?php
+                            // Extract and clean product fields
                             $productId = (int) $product['product_id'];
                             $name = clean($product['product_name']);
                             $price = number_format((float) $product['price'], 2);
@@ -179,4 +117,3 @@ if ($customerId) {
 </body>
 
 </html>
-

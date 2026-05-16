@@ -1127,7 +1127,147 @@ figcaption {
     color: #7b685d;
     line-height: 1.6;
 }
+.note-label {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+    font-weight: 600;
+    color: #333333;
+}
 
+.note-input-group {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.note-textarea {
+    width: 100%;
+    min-height: 160px;
+    border: 1px solid #d4d4d4;
+    border-radius: 14px;
+    padding: 1rem;
+    padding-bottom: 4.5rem;
+    background: #fafafa;
+    color: #333333;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.note-submit-button {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    background: #ffffff;
+    color: #b07060;
+    border: 1px solid #c4897a;
+    border-radius: 50px;
+    padding: 0.95rem 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.note-submit-button:hover {
+    background: #c4897a;
+    color: #ffffff;
+}
+
+.quantity-stock-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 1.25rem;
+    align-items: stretch;
+}
+
+.product-actions > button {
+    background: #ffffff;
+    color: #b07060;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    padding: 0.95rem 1.2rem;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.product-actions > button:hover {
+    background: #c4897a;
+    color: #ffffff;
+}
+
+.product-actions > button.add-to-cart {
+    background: var(--brand-green);
+    color: #ffffff;
+}
+
+.product-actions > button.add-to-cart:hover {
+    background: #c4897a;
+    color: #ffffff;
+}
+
+.product-actions > button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.help-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.help-modal {
+    position: relative;
+    width: min(560px, 100%);
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 1.75rem 1.75rem 1.5rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+    color: #2c2c2c;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+.help-modal h4 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.help-modal ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #4d4d4d;
+}
+
+.help-modal li {
+    margin-bottom: 0.75rem;
+}
 
 /* ── 10. Homepage Hero ────────────────────────────────────── */
 
