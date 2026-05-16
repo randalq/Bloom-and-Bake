@@ -102,7 +102,7 @@ unset($_SESSION['success_message']);
 
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
     <main class="checkout-page">
         <section class="checkout-header">

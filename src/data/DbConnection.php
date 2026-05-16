@@ -1,4 +1,7 @@
 <?php
+/*
+    Members: Rand Alqarni and Muneera Alkhaldi
+*/
 $servername = "localhost";
 $username = "root";
 $password = "";

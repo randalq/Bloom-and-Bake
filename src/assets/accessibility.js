@@ -1,3 +1,7 @@
+/**
+ * Member: All Group
+ */
+
 const ACCESSIBILITY_FONT_STORAGE_KEY = 'bloom_bake_font_size';
 const ACCESSIBILITY_DEFAULT_SIZE = 16;
 const ACCESSIBILITY_MAX_SIZE = 22;

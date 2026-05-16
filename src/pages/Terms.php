@@ -4,7 +4,7 @@
 // goal is to explain the rules and conditions for using the website.
 ?>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
 <main class="terms-page">
 

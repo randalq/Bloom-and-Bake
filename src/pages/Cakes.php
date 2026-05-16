@@ -6,7 +6,7 @@
  * Purpose: Display all cake products from the database with images, names, prices, and stock information.
  * Allows users to view product details, add items to cart, and manage their shopping experience.
  */
-
+session_start();
 include '../data/DbConnection.php';
 
 // DATABASE QUERY 
@@ -105,7 +105,7 @@ function imageUrl($image, $category) {
 
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
 
     <main>

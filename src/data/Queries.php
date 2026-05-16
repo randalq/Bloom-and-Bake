@@ -1,4 +1,6 @@
 <?php
+// Member: Rand Alqarni and Muneera Alkhaldi
+// Purpose: To Manage Database Queires
 include 'DbConnection.php';
 
 // Function to get all products from the database
@@ -28,13 +30,13 @@ function addProduct($conn, $name, $category, $description, $price, $stock, $imag
     return $conn->query($sql);
 }
 
-// 2. Function to Delete a product (Member 6 - Task 2)
+// 2. Function to Delete a product 
 function deleteProduct($conn, $id) {
     $sql = "DELETE FROM products WHERE product_id = $id";
     return $conn->query($sql);
 }
 
-// 3. Function to Update product details (Member 6 - Task 1)
+// 3. Function to Update product details 
 function updateProduct($conn, $id, $name, $category, $description, $price, $stock, $imageName) {
     $sql = "UPDATE products SET 
             product_name='$name', category='$category', description='$description', 

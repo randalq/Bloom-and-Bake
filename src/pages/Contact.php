@@ -14,7 +14,7 @@
 
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
     <main class="contact-page">
         <h2> Contact Us </h2>

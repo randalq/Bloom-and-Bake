@@ -1,4 +1,8 @@
-﻿function loginUser(event) {
+﻿/**
+ * Member: All Group
+ */
+
+function loginUser(event) {
     event.preventDefault();
 
     var username = document.getElementById("username").value;

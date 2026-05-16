@@ -14,7 +14,7 @@
 
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
     <main class="about-page">
         <h2>About Bloom & Bake</h2>
