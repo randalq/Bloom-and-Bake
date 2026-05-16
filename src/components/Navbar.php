@@ -7,7 +7,16 @@ goal is to provide branding and navigation.
 - Cart icon with checkout link
 - User login / logout link
 -->
-<<<<<<< HEAD
+<!-- Member: Shaden Alqahtani -->
+<!-- 
+Header Section:
+goal is to provide branding and navigation.
+- Website name (Bloom & Bake)
+- Navigation menu to move between pages
+- Cart icon with checkout link
+- User login / logout link
+-->
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -15,10 +24,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $basePath = "/Bloom-Bake/src/pages/";
 $actionPath = "/Bloom-Bake/src/actions/";
-=======
-<?php 
 $currentPage = basename($_SERVER['PHP_SELF']);
->>>>>>> ec482079260bcb928d5a585bfcaed422615a7c90
 ?>
 
 <link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
@@ -28,8 +34,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <nav>
         <a href="<?php echo $basePath; ?>HomePage.php" class="<?= $currentPage == 'HomePage.php' ? 'active' : '' ?>">Home</a>
-        <a href="<?php echo $basePath; ?>Flowers.php" class="<?= $currentPage == 'Flowers.php' ? 'active' : '' ?>">Flowers</a>
-        <a href="<?php echo $basePath; ?>Cakes.php" class="<?= $currentPage == 'Cakes.php' ? 'active' : '' ?>">Cakes</a>
+        <a href="<?php echo $basePath; ?>Flowers.php"  class="<?= $currentPage == 'Flowers.php'  ? 'active' : '' ?>">Flowers</a>
+        <a href="<?php echo $basePath; ?>Cakes.php"    class="<?= $currentPage == 'Cakes.php'    ? 'active' : '' ?>">Cakes</a>
         <a href="<?php echo $basePath; ?>Wishlist.php" class="<?= $currentPage == 'Wishlist.php' ? 'active' : '' ?>">Wishlist</a>
     </nav>
 
@@ -41,9 +47,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <div class="user-icon">
             <img src="/Bloom-Bake/src/assets/icons/user.png" alt="User Icon">
-
             <?php if (isset($_SESSION['customer_name'])): ?>
-                <a href="<?php echo $basePath; ?>Profile.php" class="login-link" style="text-decoration:none; font-weight:bold;">
+                <a href="<?php echo $basePath; ?>Login.php" class="login-link">
                     Hi, <?= htmlspecialchars($_SESSION['customer_name']); ?>
                 </a>
                 <a href="/Bloom-Bake/src/actions/Logout.php" class="customer-logout-btn">Logout</a>
