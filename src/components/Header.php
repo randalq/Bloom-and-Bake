@@ -7,14 +7,18 @@ goal is to provide branding and navigation.
 - Cart icon with checkout link
 - User login / logout link
 -->
+<?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
+
 <link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
+
 <header>
-    <h1>Bloom & Bake</h1>
+    <h1>Bloom &amp; Bake</h1>
 
     <nav>
-        <a href="../pages/HomePage.php" class="active">Home</a>
-        <a href="../pages/Flowers.php">Flowers</a>
-        <a href="../pages/Cakes.php">Cakes</a>
+        <a href="../pages/HomePage.php" class="<?php echo $currentPage == 'HomePage.php' ? 'active' : ''; ?>">Home</a>
+        <a href="../pages/Flowers.php"  class="<?php echo $currentPage == 'Flowers.php'  ? 'active' : ''; ?>">Flowers</a>
+        <a href="../pages/Cakes.php"    class="<?php echo $currentPage == 'Cakes.php'    ? 'active' : ''; ?>">Cakes</a>
+        <a href="../pages/Wishlist.php"    class="<?php echo $currentPage == 'Wishlist.php'    ? 'active' : ''; ?>">Wishlist</a>
     </nav>
 
     <div class="header-actions">
@@ -24,38 +28,15 @@ goal is to provide branding and navigation.
             <a href="../pages/Checkout.php">Checkout</a>
         </div>
 
-        <!-- 
-        Authentication Link:
-        goal is to allow the user to login or logout.
-        - Shows "Login" if user is not logged in
-        - Changes to "Logout" after successful login
-        -->
         <div class="user-icon">
             <img src="../assets/icons/user.png" alt="User Icon">
-            <a href="../pages/Login.php" id="authLink">Login</a>
+            <?php if (isset($_SESSION['customer_name'])): ?>
+                <span class="login-link">Hi, <?php echo $_SESSION['customer_name']; ?></span>
+                <a href="../actions/Logout.php" class="customer-logout-btn">Logout</a>
+            <?php else: ?>
+                <a href="../pages/Login.php" class="login-link">Login</a>
+            <?php endif; ?>
         </div>
+
     </div>
 </header>
-
-<!-- 
-Authentication Script:
-goal is to control login state using localStorage.
-- Checks if user is logged in
-- Changes link text from Login to Logout
-- Handles logout action and redirects user
--->
-<script>
-    const authLink = document.getElementById("authLink");
-
-    // Check login state
-    if (localStorage.getItem("isLoggedIn") === "true") {
-        authLink.textContent = "Logout";
-        authLink.href = "#";
-
-        authLink.onclick = function() {
-            localStorage.removeItem("isLoggedIn");
-            alert("Logged out successfully");
-            window.location.href = "../pages/HomePage.php";
-        };
-    }
-</script>
