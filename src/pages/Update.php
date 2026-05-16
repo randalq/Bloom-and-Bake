@@ -68,14 +68,12 @@ elseif ($type == "user") {
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $customer_name    = $_POST['customer_name'];
-        $password         = $_POST['password'];
         $customer_phone   = $_POST['customer_phone'];
         $customer_email   = $_POST['customer_email'];
         $customer_address = $_POST['customer_address'];
 
         $update_sql = "UPDATE customers SET
             customer_name='$customer_name',
-            Password='$password',
             customer_phone='$customer_phone',
             customer_email='$customer_email',
             customer_address='$customer_address'
@@ -257,17 +255,6 @@ elseif ($type == "order") {
                     value="<?php echo htmlspecialchars($data['customer_name']); ?>"
                     pattern="[A-Za-z\s]+"
                     title="Full name must contain letters only"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input
-                    type="text"
-                    id="password"
-                    name="password"
-                    value="<?php echo htmlspecialchars($data['Password']); ?>"
                     required
                 >
             </div>
