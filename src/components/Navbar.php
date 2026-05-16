@@ -8,7 +8,6 @@ goal is to provide branding and navigation.
 - User login / logout link
 -->
 <?php 
-session_start();
 $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 
