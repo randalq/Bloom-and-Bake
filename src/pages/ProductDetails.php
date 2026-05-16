@@ -553,7 +553,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                             <button type="submit" name="add_to_cart" class="secondary-button add-to-cart" <?= $stock <= 0 ? 'disabled' : '' ?>>ADD TO CART</button>
                             <button type="button" id="wishlistToggleButton" class="secondary-button <?= $isWishlisted ? 'wishlist-active' : '' ?>" onclick="toggleWishlist(<?= (int)$product['product_id'] ?>, this)"><?= $isWishlisted ? 'REMOVE FROM WISHLIST' : 'ADD TO WISHLIST' ?></button>
                             <button type="button" id="help-toggle" class="secondary-button">Help ?</button>
-                            <a href="HomePage.php" class="secondary-button">Back to Homeg</a>
+                            <a href="HomePage.php" class="secondary-button">Back to Homepage</a>
                         </div>
                         <input type="hidden" id="quantity-input" name="quantity" value="<?= $quantity ?>">
                     </form>
