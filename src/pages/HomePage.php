@@ -17,43 +17,7 @@ include '../data/DbConnection.php';
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
     <script src="../assets/accessibility.js" defer></script>
-    <style>
-        .image-card { position: relative; }
-        .product-help-icon {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.75);
-            border: 1px solid rgba(255,255,255,0.9);
-            color: #2c2c2c;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
-        }
-        .product-help-popup {
-            position: absolute;
-            top: 3rem;
-            right: 0;
-            width: 220px;
-            background: rgba(255,255,255,0.98);
-            border: 1px solid #e0e0e0;
-            border-radius: 16px;
-            padding: 0.85rem 1rem;
-            box-shadow: 0 16px 32px rgba(0,0,0,0.10);
-            color: #333333;
-            font-size: 0.95rem;
-            line-height: 1.4;
-            display: none;
-            z-index: 10;
-        }
-    </style>
+    
 </head>
 
 
@@ -247,16 +211,7 @@ include '../data/DbConnection.php';
 </main>
 
     <?php include '../components/Footer.php'; ?>
-    <script>
-    document.querySelectorAll('.product-help-icon').forEach(button => {
-        button.addEventListener('mouseenter', () => {
-            button.nextElementSibling.style.display = 'block';
-        });
-        button.addEventListener('mouseleave', () => {
-            button.nextElementSibling.style.display = 'none';
-        });
-    });
-    </script>
+   
 </body>
 
 </html>

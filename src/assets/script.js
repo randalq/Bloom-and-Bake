@@ -52,7 +52,7 @@ function showInfoModal(message) {
     closeBtn.innerHTML = '&times;';
     closeBtn.setAttribute('aria-label', 'Close');
     closeBtn.style.cssText = 'position:absolute;top:0.75rem;right:0.75rem;background:none;border:none;font-size:1.4rem;color:#44423f;cursor:pointer;line-height:1;';
-    closeBtn.addEventListener('click', function () { overlay.remove(); });
+    closeBtn.addEventListener('click', function() { overlay.remove(); });
 
     var msg = document.createElement('p');
     msg.textContent = message;
@@ -73,7 +73,7 @@ function showInfoModal(message) {
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 
-    overlay.addEventListener('click', function (e) {
+    overlay.addEventListener('click', function(e) {
         if (e.target === overlay) overlay.remove();
     });
 }
@@ -193,3 +193,11 @@ function openOrderDetails(id) {
 function closeOrderDetails(id) {
     document.getElementById(id).style.display = "none";
 }
+document.querySelectorAll('.product-help-icon').forEach(button => {
+    button.addEventListener('mouseenter', () => {
+        button.nextElementSibling.style.display = 'block';
+    });
+    button.addEventListener('mouseleave', () => {
+        button.nextElementSibling.style.display = 'none';
+    });
+});
