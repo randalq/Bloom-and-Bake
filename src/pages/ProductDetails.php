@@ -144,7 +144,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                 }
                 $customer_id = isset($_SESSION['customer_id']) ? (int)$_SESSION['customer_id'] : 1;
 $product_id = (int)$product['product_id'];
-
+if (!isset($_SESSION['customer_id'])) {
+    header("Location: Login.php");
+    exit();
+}
 $cart_sql = "SELECT cart_id FROM cart WHERE customer_id = ?";
 $cart_stmt = $conn->prepare($cart_sql);
 $cart_stmt->bind_param("i", $customer_id);
