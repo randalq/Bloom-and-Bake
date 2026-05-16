@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <button type="submit" class="secondary-button">Login</button>
 
                 <?php if (isset($error)) { ?>
-                    <p><?php echo $error; ?></p>
+                    <p class="error-message"><?php echo $error; ?></p>
                 <?php } ?>
 
                 <p>
