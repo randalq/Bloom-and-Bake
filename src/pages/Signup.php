@@ -79,12 +79,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         } else {
 
-            $sql = "INSERT INTO customers 
-            (customer_name, Password, customer_phone, customer_email, customer_address)
+           $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-            VALUES 
+         $sql = "INSERT INTO customers 
+         (customer_name, Password, customer_phone, customer_email, customer_address)
 
-            ('$customer_name', '$password', '$customer_phone', '$customer_email', '$customer_address')";
+         VALUES 
+
+         ('$customer_name', '$hashed_password', '$customer_phone', '$customer_email', '$customer_address')";
 
             if ($conn->query($sql) === TRUE) {
 
