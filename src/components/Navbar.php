@@ -7,15 +7,7 @@ goal is to provide branding and navigation.
 - Cart icon with checkout link
 - User login / logout link
 -->
-<!-- Member: Shaden Alqahtani -->
-<!-- 
-Header Section:
-goal is to provide branding and navigation.
-- Website name (Bloom & Bake)
-- Navigation menu to move between pages
-- Cart icon with checkout link
-- User login / logout link
--->
+
 
 <?php
 if (session_status() === PHP_SESSION_NONE) {
@@ -47,8 +39,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <div class="user-icon">
             <img src="/Bloom-Bake/src/assets/icons/user.png" alt="User Icon">
-            <?php if (isset($_SESSION['customer_name'])): ?>
-                <a href="<?php echo $basePath; ?>Login.php" class="login-link">
+            <?php if (isset($_SESSION['customer_id'])): ?>
+                <a href="<?php echo $basePath; ?>Profile.php" class="login-link">
                     Hi, <?= htmlspecialchars($_SESSION['customer_name']); ?>
                 </a>
                 <a href="/Bloom-Bake/src/actions/Logout.php" class="customer-logout-btn">Logout</a>

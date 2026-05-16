@@ -479,7 +479,8 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 
 <body>
 
-<?php include '../components/navbar.php'; ?>
+
+<?php include '../components/Navbar.php'; ?>
 
     <section class="section">
 
@@ -556,7 +557,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                             <button type="submit" name="add_to_cart" class="secondary-button add-to-cart" <?= $stock <= 0 ? 'disabled' : '' ?>>ADD TO CART</button>
                             <button type="button" id="wishlistToggleButton" class="secondary-button <?= $isWishlisted ? 'wishlist-active' : '' ?>" onclick="toggleWishlist(<?= (int)$product['product_id'] ?>, this)"><?= $isWishlisted ? 'REMOVE FROM WISHLIST' : 'ADD TO WISHLIST' ?></button>
                             <button type="button" id="help-toggle" class="secondary-button">Help ?</button>
-                            <a href="HomePage.php" class="secondary-button">Back to Homepage</a>
+            
                         </div>
                         <input type="hidden" id="quantity-input" name="quantity" value="<?= $quantity ?>">
                     </form>
@@ -689,36 +690,8 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 
     </section>
 
-    <footer>
-        <div class="footer-container">
-            <section class="footer-col">
-                <h3>Shop</h3>
-                <nav>
-                    <a href="Flowers.php">Flowers</a>
-                    <a href="Cakes.php">Cakes</a>
-                </nav>
-            </section>
-            <section class="footer-col">
-                <h3>Company</h3>
-                <nav>
-                    <a href="About.html">About</a>
-                    <a href="Contact.html">Contact</a>
-                    <a href="Contact.html">Help &amp; FAQs</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </section>
-            <section class="footer-col">
-                <h3>Join Our Family</h3>
-                <form action="#" class="subscribe-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-            </section>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bloom &amp; Bake Gift Shop | Follow us on social media!</p>
-        </div>
-    </footer>
+    <?php include '../components/Footer.php'; ?>
+
 
     <script>
         const decreaseButton = document.getElementById('decrease-qty');
