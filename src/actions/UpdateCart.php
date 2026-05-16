@@ -1,4 +1,8 @@
 <?php
+/**
+ * Member: Reenad Alotaibi
+ * Purpose: update the cart
+ */
 session_start();
 
 $index = $_POST['index'];

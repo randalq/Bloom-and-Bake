@@ -1,4 +1,8 @@
 <?php
+/**
+ * Member: Renad Alqahtani
+ * Purpose: Display all products saved to the logged-in customer's wishlist.
+ */
 session_start();
 require_once '../data/DbConnection.php';
 

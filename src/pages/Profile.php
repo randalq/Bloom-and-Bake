@@ -1,4 +1,8 @@
 <?php
+/*
+    Name: Rand Alqarni
+    Purpose: To track orders and profile information display
+*/
 session_start();
 include '../data/DbConnection.php';
 

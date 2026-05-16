@@ -1,4 +1,8 @@
 <?php
+/**
+ * Member: Reenad Alotaibi
+ * Purpose: remove item from the cart 
+ */
 session_start();
 
 $index = $_POST['index'];

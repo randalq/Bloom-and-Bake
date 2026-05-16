@@ -1,5 +1,6 @@
 <?php
 /**
+ * Member: Renad Alqahtani
  * Purpose: Display all products saved to the logged-in customer's wishlist.
  * Wishlist items are loaded from the database and removed via AJAX.
  */
