@@ -61,6 +61,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 <body>
+   <?php if (isset($_SESSION['signup_success'])): ?>
+<div id="signup-success-overlay" style="
+    display:flex;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    z-index:9999;
+    align-items:center;
+    justify-content:center;
+">
+    <div style="
+        background:#ffffff;
+        border-radius:24px;
+        padding:2.5rem 3rem;
+        width:min(420px,90%);
+        text-align:center;
+        box-shadow:0 8px 32px rgba(123,104,93,0.15);
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:1rem;
+        border:1px solid #e7dfd5;
+    ">
+        <div style="
+            width:60px;height:60px;
+            background-color:#8B9E80;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:28px;
+            color:#ffffff;
+        ">✓</div>
+
+        <h3 style="font-size:22px;font-weight:normal;color:#4a3a30;margin:0;">Account Created!</h3>
+
+        <p style="font-size:14px;color:#7b685d;margin:0;line-height:1.6;">
+            Your account has been created successfully.<br>You can now log in.
+        </p>
+
+        <button onclick="document.getElementById('signup-success-overlay').style.display='none'"
+            style="
+                margin-top:0.5rem;
+                padding:11px 28px;
+                background-color:#8B9E80;
+                color:#ffffff;
+                border:none;
+                border-radius:999px;
+                font-size:14px;
+                font-weight:600;
+                font-family:Georgia,'Times New Roman',serif;
+                cursor:pointer;
+                letter-spacing:0.5px;
+                transition:background-color 0.3s;
+            "
+            onmouseover="this.style.backgroundColor='#788a70'"
+            onmouseout="this.style.backgroundColor='#8B9E80'"
+        >
+            Continue to Login
+        </button>
+    </div>
+</div>
+<?php unset($_SESSION['signup_success']); endif; ?>
     <main class="login-page">
         <section class="login-card">
             <div class="login-logo">
