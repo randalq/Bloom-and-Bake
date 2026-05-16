@@ -7,6 +7,7 @@ goal is to provide branding and navigation.
 - Cart icon with checkout link
 - User login / logout link
 -->
+<<<<<<< HEAD
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -14,6 +15,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $basePath = "/Bloom-Bake/src/pages/";
 $actionPath = "/Bloom-Bake/src/actions/";
+=======
+<?php 
+$currentPage = basename($_SERVER['PHP_SELF']);
+>>>>>>> ec482079260bcb928d5a585bfcaed422615a7c90
 ?>
 
 <link rel="stylesheet" href="/Bloom-Bake/src/assets/Style.css">
