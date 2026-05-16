@@ -11,9 +11,7 @@ unset($_SESSION['success_message']);
 ?>
 
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
     <style>
 .success-modal-overlay {
