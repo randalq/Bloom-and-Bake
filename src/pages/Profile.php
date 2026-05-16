@@ -100,7 +100,7 @@ $orders_result = $orders_stmt->get_result();
 </head>
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/Navbar.php'; ?>
 
 <div class="profile-wrapper">
    <aside class="profile-sidebar">
