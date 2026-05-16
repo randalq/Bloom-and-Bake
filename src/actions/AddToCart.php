@@ -4,6 +4,7 @@
     Purpose: Add to cart - SESSION ONLY.
 */
 session_start();
+include '../data/DbConnection.php';
 
 // Check if data is coming through POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

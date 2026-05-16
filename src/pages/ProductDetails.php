@@ -142,6 +142,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $postProductId) {
                         'note' => $orderNote
                     ];
                 }
+                $customer_id = isset($_SESSION['customer_id']) ? (int)$_SESSION['customer_id'] : 1;
+$product_id = (int)$product['product_id'];
+
+$cart_sql = "SELECT cart_id FROM cart WHERE customer_id = ?";
+$cart_stmt = $conn->prepare($cart_sql);
+$cart_stmt->bind_param("i", $customer_id);
+$cart_stmt->execute();
+$cart_result = $cart_stmt->get_result();
+
+if ($cart_result->num_rows > 0) {
+    $cart_row = $cart_result->fetch_assoc();
+    $cart_id = $cart_row['cart_id'];
+} else {
+    $create_cart_sql = "INSERT INTO cart (customer_id) VALUES (?)";
+    $create_cart_stmt = $conn->prepare($create_cart_sql);
+    $create_cart_stmt->bind_param("i", $customer_id);
+    $create_cart_stmt->execute();
+    $cart_id = $conn->insert_id;
+}
+
+$check_item_sql = "SELECT cart_item_id, quantity FROM cart_items WHERE cart_id = ? AND product_id = ?";
+$check_item_stmt = $conn->prepare($check_item_sql);
+$check_item_stmt->bind_param("ii", $cart_id, $product_id);
+$check_item_stmt->execute();
+$check_item_result = $check_item_stmt->get_result();
+
+if ($check_item_result->num_rows > 0) {
+    $item_row = $check_item_result->fetch_assoc();
+    $new_quantity = $item_row['quantity'] + $quantity;
+
+    $update_item_sql = "UPDATE cart_items SET quantity = ? WHERE cart_item_id = ?";
+    $update_item_stmt = $conn->prepare($update_item_sql);
+    $update_item_stmt->bind_param("ii", $new_quantity, $item_row['cart_item_id']);
+    $update_item_stmt->execute();
+} else {
+    $insert_item_sql = "INSERT INTO cart_items (cart_id, product_id, quantity) VALUES (?, ?, ?)";
+    $insert_item_stmt = $conn->prepare($insert_item_sql);
+    $insert_item_stmt->bind_param("iii", $cart_id, $product_id, $quantity);
+    $insert_item_stmt->execute();
+}
                 
 
                 $_SESSION['cart_success'] = true;
