@@ -1966,21 +1966,21 @@ figcaption {
     font-family: Georgia, "Times New Roman", serif;
 }
 
-.status-pending {
+.status-badge.status-pending {
     background-color: rgba(248, 191, 73, 0.15);
     color: #b47d12;
     border: 1px solid rgba(248, 191, 73, 0.3);
 }
 
-.status-processing {
+.status-badge.status-processing {
     background-color: rgba(109, 164, 255, 0.15);
     color: #365f96;
     border: 1px solid rgba(109, 164, 255, 0.3);
 }
 
-.status-shipped {
+.status-badge.status-shipped {
     background-color: rgba(139, 158, 128, 0.15);
-    color: #4d6b3f;
+    color: #4a673c;
     border: 1px solid rgba(139, 158, 128, 0.3);
 }
 
