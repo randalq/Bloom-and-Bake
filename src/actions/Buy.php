@@ -116,8 +116,23 @@ $item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price
     $conn->commit();
 
 
-    unset($_SESSION['cart']);
     $_SESSION['success_message'] = "Your order #$order_id has been placed successfully!";
+
+    if (isset($_SESSION['cart'])) {
+        $past = [];
+        foreach ($_SESSION['cart'] as $item) {
+            $past[] = [
+                'id' => $item['product_id'],
+                'name' => $item['name'],
+                'image' => $item['image'],
+                'price' => $item['price']
+            ];
+        }
+        setcookie("past_purchases", json_encode($past), time() + (86400 * 7), "/");
+    }
+    
+    unset($_SESSION['cart']);
+    
     header("Location: ../pages/Checkout.php");
     exit();
 

@@ -25,6 +25,8 @@ include '../data/DbConnection.php';
 
 <?php include '../components/Navbar.php'; ?>
 
+
+
 <main>
     <section class="hero-section">
         <div class="hero-content">
@@ -38,6 +40,42 @@ include '../data/DbConnection.php';
         </div>
     </section>
 
+ <!-- Past Purchase: 
+    Cookies were used to store past purchases locally so that users can view their previous
+  orders even after leaving and returning to the website.-->
+
+  <?php if (isset($_SESSION['customer_id']) && isset($_COOKIE['past_purchases'])): ?>
+
+<?php $past = json_decode($_COOKIE['past_purchases'], true); ?>
+
+<section class="past-purchases-section">
+    <h2 class="section-title">Your Past Purchases</h2>
+
+    <div class="products-grid">
+
+    <?php foreach ($past as $item): ?>
+
+<?php
+$query = "SELECT image FROM products WHERE image = '{$item['image']}' LIMIT 1";
+$result = mysqli_query($conn, $query);
+
+if (!$result || mysqli_num_rows($result) == 0) {
+    continue;
+}
+?>
+
+<div class="past-item">
+    <p><?php echo $item['name']; ?> - <?php echo $item['price']; ?> SAR</p>
+</div>
+
+<?php endforeach; ?>
+
+    </div>
+</section>
+
+<?php endif; ?>
+
+<!--Featured items -->
     <section class="category-section">
         <header class="category-section-header">
             <h2 class="section-heading">Featured</h2>
