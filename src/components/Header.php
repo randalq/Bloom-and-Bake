@@ -18,6 +18,7 @@ goal is to provide branding and navigation.
         <a href="../pages/HomePage.php" class="<?php echo $currentPage == 'HomePage.php' ? 'active' : ''; ?>">Home</a>
         <a href="../pages/Flowers.php"  class="<?php echo $currentPage == 'Flowers.php'  ? 'active' : ''; ?>">Flowers</a>
         <a href="../pages/Cakes.php"    class="<?php echo $currentPage == 'Cakes.php'    ? 'active' : ''; ?>">Cakes</a>
+        <a href="../pages/Wishlist.php"    class="<?php echo $currentPage == 'Wishlist.php'    ? 'active' : ''; ?>">Wishlist</a>
     </nav>
 
     <div class="header-actions">
