@@ -1,7 +1,7 @@
 <?php
 /*
     Author: Rand Alqarni
-    Purpose: Profile display and order history tracking
+    Purpose: Profile display and order history tracking 
 */
 session_start();
 include '../data/DbConnection.php';
@@ -36,7 +36,8 @@ $orders_result = $orders_stmt->get_result();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile - Bloom & Bake</title>
-    <link rel="stylesheet" href="../assets/Style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../assets/Style.css">
+    <link rel="stylesheet" href="../assets/ProfileStyle.css?v=<?php echo time(); ?>">
 </head>
 <body>
 
@@ -86,12 +87,20 @@ $orders_result = $orders_stmt->get_result();
                             <td><?= number_format($row['total_price'], 2) ?> SAR</td>
                             <td>
                                 <?php 
-                                    $statusClass = 'status-pending';
-                                    if ($row['order_status'] == 'Completed') $statusClass = 'status-completed';
-                                    if ($row['order_status'] == 'Cancelled') $statusClass = 'status-cancelled';
+                                    $status = $row['order_status'];
+                                    $statusClass = 'status-pending'; // Default case
+
+                                    // Dynamic class assignment based on database value
+                                    if ($status == 'Pending') {
+                                        $statusClass = 'status-pending';
+                                    } elseif ($status == 'Processing') {
+                                        $statusClass = 'status-processing';
+                                    } elseif ($status == 'Shipped') {
+                                        $statusClass = 'status-shipped';
+                                    }
                                 ?>
                                 <span class="status-tag <?= $statusClass ?>">
-                                    <?= htmlspecialchars($row['order_status']) ?>
+                                    <?= htmlspecialchars($status) ?>
                                 </span>
                             </td>
                         </tr>

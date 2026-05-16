@@ -541,7 +541,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
                         <label for="order-notes" class="note-label">Notes for your order</label>
                         <div class="note-input-group">
                             <textarea id="order-notes" name="order_note" class="note-textarea" placeholder="Add a personal note or special request..."><?= htmlspecialchars($orderNote ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-                            <button type="submit" name="save_note" class="note-submit-button">Save</button>
+                            
                         </div>
 
                         <div class="quantity-stock-row">
