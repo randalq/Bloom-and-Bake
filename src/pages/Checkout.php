@@ -3,6 +3,8 @@ goal of this page is to make sure checkout goes smoothly and show every detail o
 <?php
 session_start();
 
+include '../data/DbConnection.php';
+
 $cart = $_SESSION['cart'] ?? [];
 $totalItems = 0;
 $totalPrice = 0;
@@ -136,7 +138,11 @@ unset($_SESSION['success_message']);
 <?php
 $price = (float)$item['price'];
 $quantity = (int)$item['quantity'];
-$stock = isset($item['stock']) ? (int)$item['stock'] : 100;
+$product_id = (int)$item['product_id'];
+$stock_sql = "SELECT stock FROM products WHERE product_id = $product_id";
+$stock_result = $conn->query($stock_sql);
+$stock_row = $stock_result->fetch_assoc();
+$stock = (int)$stock_row['stock'];
 $itemTotal = $price * $quantity;
 
 $totalItems += $quantity;
