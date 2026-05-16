@@ -476,7 +476,7 @@ unset($_SESSION['cart_success'], $_SESSION['note_success']);
 
 <body>
 
-<?php include '../components/Header.php'; ?>
+<?php include '../components/navbar.php'; ?>
 
     <section class="section">
 
