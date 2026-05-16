@@ -146,59 +146,60 @@ if (isset($_SESSION['product_message'])) {
                 <tbody>
 
                 <?php
-                if ($result->num_rows > 0) {
+if ($result->num_rows > 0) {
 
-                    while ($row = $result->fetch_assoc()) {
+    while ($row = $result->fetch_assoc()) {
+?>
 
-                        echo "
-                        <tr>
+<tr>
 
-                            <td>{$row['product_id']}</td>
+    <td><?php echo $row['product_id']; ?></td>
 
-                            <td>{$row['product_name']}</td>
+    <td><?php echo $row['product_name']; ?></td>
 
-                            <td>{$row['category']}</td>
+    <td><?php echo $row['category']; ?></td>
 
-                            <td>{$row['price']}</td>
+    <td><?php echo $row['price']; ?></td>
 
-                            <td>{$row['stock']}</td>
+    <td><?php echo $row['stock']; ?></td>
 
-                            <td>{$row['image']}</td>
+    <td>
+        <img src="../assets/images/<?php echo $row['image']; ?>" class="product-img">
+    </td>
 
-                            <td>{$row['admin_id']}</td>
+    <td><?php echo $row['admin_id']; ?></td>
 
-                            <td>
-                            <a 
-                                href='Update.php?type=product&id={$row['product_id']}'
-                                class='primary-action'
-                            >
-                                Update
-                            </a>
+    <td>
+        <a 
+            href="Update.php?type=product&id=<?php echo $row['product_id']; ?>"
+            class="primary-action"
+        >
+            Update
+        </a>
 
-                                <a 
-                                    href='Products.php?delete={$row['product_id']}'
-                                    class='logout-button'
-                                    onclick=\"return confirm('Are you sure you want to delete this product?')\"
-                                >
-                                    Delete
-                                </a>
+        <a 
+            href="Products.php?delete=<?php echo $row['product_id']; ?>"
+            class="logout-button"
+            onclick="return confirm('Are you sure you want to delete this product?')"
+        >
+            Delete
+        </a>
+    </td>
 
-                            </td>
+</tr>
 
-                        </tr>
-                        ";
-                    }
+<?php
+    }
 
-                } else {
+} else {
 
-                    echo "
-                    <tr>
-                        <td colspan='8'>No products found</td>
-                    </tr>
-                    ";
-                }
-                ?>
-
+    echo "
+    <tr>
+        <td colspan='8'>No products found</td>
+    </tr>
+    ";
+}
+?>
                 </tbody>
 
             </table>
