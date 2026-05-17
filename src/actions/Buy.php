@@ -128,7 +128,11 @@ $item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price
                 'price' => $item['price']
             ];
         }
-        setcookie("past_purchases", json_encode($past), time() + (86400 * 7), "/");
+        
+        // --- MODIFIED CODE START: Link cookie to specific User ID ---
+        $cookie_name = "past_purchases_" . $customer_id;
+        setcookie($cookie_name, json_encode($past), time() + (86400 * 30), "/");
+        // --- MODIFIED CODE END ---
     }
     
     unset($_SESSION['cart']);

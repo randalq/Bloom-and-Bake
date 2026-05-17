@@ -1,7 +1,8 @@
 <!-- Member: Shaden Alqahtani -->
 <!-- This page introduces the website and shows featured products. -->
 
-<?php 
+<?php
+
 session_start();
 include '../data/DbConnection.php'; 
 ?>
@@ -39,14 +40,21 @@ include '../data/DbConnection.php';
             </div>
         </div>
     </section>
-
- <!-- Past Purchase: 
+    
+    
+    
+    <!-- Past Purchase: 
     Cookies were used to store past purchases locally so that users can view their previous
   orders even after leaving and returning to the website.-->
+  
+ <?php 
+  $user_id = isset($_SESSION['customer_id']) ? $_SESSION['customer_id'] : null;
+  $cookie_name = "past_purchases_" . $user_id;
 
-  <?php if (isset($_SESSION['customer_id']) && isset($_COOKIE['past_purchases'])): ?>
+  if ($user_id && isset($_COOKIE[$cookie_name])): 
+  ?>
 
-<?php $past = json_decode($_COOKIE['past_purchases'], true); ?>
+<?php $past = json_decode($_COOKIE[$cookie_name], true); ?>
 
 <section class="past-purchases-section">
     <h2 class="section-title">Your Past Purchases</h2>
@@ -75,8 +83,7 @@ if (!$result || mysqli_num_rows($result) == 0) {
 
 <?php endif; ?>
 
-<!--Featured items -->
-    <section class="category-section">
+<section class="category-section">
         <header class="category-section-header">
             <h2 class="section-heading">Featured</h2>
         </header>

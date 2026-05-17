@@ -2,7 +2,7 @@
 /*
     Members: Rand Alqarni and Muneera Alkhaldi
 */
-$servername = "127.0.0.1";
+$servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "bloom_bake";
