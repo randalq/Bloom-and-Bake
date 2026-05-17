@@ -202,3 +202,52 @@ document.querySelectorAll('.product-help-icon').forEach(button => {
         button.nextElementSibling.style.display = 'none';
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+const successModalOverlay = document.getElementById('success-modal-overlay');
+const successModalClose = document.querySelector('#success-modal-overlay .modal-close-btn');
+
+if (successModalClose && successModalOverlay) {
+        successModalClose.addEventListener("click", function () {
+            successModalOverlay.style.display = "none";
+        });
+
+ successModalOverlay.addEventListener("click", function (event) {
+            if (event.target === successModalOverlay) {
+                successModalOverlay.style.display = "none";
+            }
+        });
+    }
+});
+    
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".cart-table form").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+            const submitButton = event.submitter;
+
+            if (!submitButton || !submitButton.classList.contains("update-btn")) {
+                return;
+            }
+
+            const quantityInput = form.querySelector('input[name="quantity"]');
+
+            if (!quantityInput) {
+                return;
+            }
+
+            const quantity = parseInt(quantityInput.value, 10);
+            const maxStock = parseInt(quantityInput.max, 10);
+
+            if (quantity < 1) {
+                event.preventDefault();
+                alert("Quantity must be at least 1.");
+                return;
+            }
+
+            if (!Number.isNaN(maxStock) && quantity > maxStock) {
+                event.preventDefault();
+                alert("You exceeded the available stock for this product.");
+            }
+        });
+    });
+});
