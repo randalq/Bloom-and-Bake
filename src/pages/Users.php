@@ -9,7 +9,7 @@ session_start();
 
 include '../data/DbConnection.php';
 
-/* Delete user */
+// Delete user
 
 if (isset($_GET['delete'])) {
 

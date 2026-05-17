@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = trim($_POST['description']);
     $price = trim($_POST['price']);
     $stock = trim($_POST['stock']);
-    $image = trim($_POST['image']);
+    $image = $_FILES['image']['name'];
     $best_seller = trim($_POST['best_seller']);
 
     if (empty($product_id)) {
@@ -98,7 +98,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         empty($image_error) &&
         empty($best_seller_error)
     ) {
-
         $check_sql = "SELECT * FROM products WHERE product_id = '$product_id'";
         $check_result = $conn->query($check_sql);
 
@@ -107,6 +106,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $general_error = "Product ID already exists.";
 
         } else {
+            $target_folder = "../assets/images/";
+            $target_file = $target_folder . basename($image);
+            move_uploaded_file($_FILES['image']['tmp_name'], $target_file);
 
             $sql = "INSERT INTO products 
             (product_id, product_name, category, description, price, stock, image, best_seller, admin_id)
@@ -166,7 +168,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <p class="error-message"><?php echo $general_error; ?></p>
         <?php } ?>
 
-        <form class="login-form" method="POST" novalidate>
+        <form class="login-form" method="POST" enctype="multipart/form-data" novalidate>
 
             <div class="form-group">
 
@@ -272,14 +274,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="form-group">
 
-                <label for="image">Image File Name</label>
+                <label for="image">Upload Product Image</label>
 
                 <input 
-                    type="text" 
+                    type="file" 
                     id="image" 
-                    name="image" 
-                    placeholder="Example: rose_bouquet.jpg"
-                    value="<?php echo htmlspecialchars($image); ?>"
+                    name="image"
+                    accept=".jpg,.jpeg,.png,.gif,.webp"
                 >
 
                 <p class="error-message"><?php echo $image_error; ?></p>

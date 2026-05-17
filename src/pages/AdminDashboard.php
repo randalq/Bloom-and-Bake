@@ -7,7 +7,6 @@
 
 session_start();
 
-// Protect page
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();

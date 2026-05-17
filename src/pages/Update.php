@@ -50,7 +50,10 @@ if ($type == "product") {
         $description = trim($_POST['description']);
         $price = trim($_POST['price']);
         $stock = trim($_POST['stock']);
-        $image = trim($_POST['image']);
+        $image = $data['image'];
+        if (!empty($_FILES['image']['name'])) {
+            $image = $_FILES['image']['name'];
+        }
         $best_seller = trim($_POST['best_seller']);
         $admin_id = $data['admin_id'];
 
@@ -76,10 +79,10 @@ if ($type == "product") {
             $stock_error = "Stock must be a number only greater than 0.";
         }
 
-        if (empty($image)) {
-            $image_error = "Please enter image file name.";
-        } elseif (!preg_match("/\.(jpg|jpeg|png|gif|webp)$/i", $image)) {
-            $image_error = "Image file must end with .jpg, .jpeg, .png, .gif, or .webp";
+        if (!empty($_FILES['image']['name'])) {
+            if (!preg_match("/\.(jpg|jpeg|png|gif|webp)$/i", $image)) {
+                $image_error = "Image file must end with .jpg, .jpeg, .png, .gif, or .webp";
+            }
         }
 
         if ($best_seller !== "0" && $best_seller !== "1") {
@@ -94,6 +97,12 @@ if ($type == "product") {
             empty($image_error) &&
             empty($best_seller_error)
         ) {
+
+            if (!empty($_FILES['image']['name'])) {
+                $target_folder = "../assets/images/";
+                $target_file = $target_folder . basename($image);
+                move_uploaded_file($_FILES['image']['tmp_name'], $target_file);
+            }
 
             $update_sql = "UPDATE products SET
                 product_name='$product_name',
@@ -286,7 +295,7 @@ elseif ($type == "order") {
         <!-- PRODUCT FORM -->
         <?php if ($type == "product"): ?>
 
-        <form method="POST" class="login-form" novalidate>
+        <form method="POST" class="login-form" enctype="multipart/form-data" novalidate>
 
             <div class="form-group">
                 <label for="product_name">Product Name</label>
@@ -322,8 +331,22 @@ elseif ($type == "order") {
             </div>
 
             <div class="form-group">
-                <label for="image">Image File Name</label>
-                <input type="text" id="image" name="image" value="<?php echo htmlspecialchars($data['image']); ?>">
+                <label>Current Image</label>
+                <input 
+                    type="text" 
+                    value="<?php echo htmlspecialchars($data['image']); ?>" 
+                    readonly
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload New Image</label>
+                <input 
+                    type="file" 
+                    id="image" 
+                    name="image"
+                    accept=".jpg,.jpeg,.png,.gif,.webp"
+                >
                 <p class="error-message"><?php echo $image_error; ?></p>
             </div>
 

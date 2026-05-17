@@ -16,10 +16,8 @@ if (!isset($_SESSION['admin_username'])) {
 if (isset($_GET['delete'])) {
     $order_id = intval($_GET['delete']);
     
-    /* Delete child records first */
     $conn->query("DELETE FROM order_items WHERE order_id = $order_id");
     
-    /* Delete parent record */
     if ($conn->query("DELETE FROM orders WHERE order_id = $order_id")) {
         $_SESSION['order_message'] = "Order deleted successfully";
     } else {
