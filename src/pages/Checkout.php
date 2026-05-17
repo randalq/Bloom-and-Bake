@@ -142,7 +142,9 @@ class="qty-input">
 </main>
 
 <div 
-id="success-modal-overlay" class="success-modal-overlay"style="<?php echo !empty($successMessage) ? 'display:flex;' : ''; ?>"
+id="success-modal-overlay" 
+class="success-modal-overlay" 
+style="<?php echo !empty($successMessage) ? 'display:flex;' : ''; ?>"
 >
 <div class="success-modal">
 <button type="button" class="modal-close-btn">&times;</button>
