@@ -2,13 +2,11 @@
 <!-- This page introduces the website and shows featured products. -->
 
 <?php
-
 session_start();
 include '../data/DbConnection.php'; 
 ?>
 <!DOCTYPE html>
 <html lang="en">
- 
 
 <head>
     <meta charset="UTF-8">
@@ -18,15 +16,11 @@ include '../data/DbConnection.php';
     <link rel="stylesheet" href="../assets/Style.css">
     <script src="../assets/script.js" defer></script>
     <script src="../assets/accessibility.js" defer></script>
-    
 </head>
-
 
 <body>
 
 <?php include '../components/Navbar.php'; ?>
-
-
 
 <main>
     <section class="hero-section">
@@ -40,50 +34,40 @@ include '../data/DbConnection.php';
             </div>
         </div>
     </section>
-    
-    
-    
-    <!-- Past Purchase: 
-    Cookies were used to store past purchases locally so that users can view their previous
-  orders even after leaving and returning to the website.-->
-  
- <?php 
-  $user_id = isset($_SESSION['customer_id']) ? $_SESSION['customer_id'] : null;
-  $cookie_name = "past_purchases_" . $user_id;
 
-  if ($user_id && isset($_COOKIE[$cookie_name])): 
-  ?>
+    <!-- Past Purchase: Cookies were used to store past purchases locally so that users can view their previous orders even after leaving and returning to the website. -->
 
-<?php $past = json_decode($_COOKIE[$cookie_name], true); ?>
+    <?php 
+    $user_id = isset($_SESSION['customer_id']) ? $_SESSION['customer_id'] : null;
+    $cookie_name = "past_purchases_" . $user_id;
+    if ($user_id && isset($_COOKIE[$cookie_name])): 
+    $past = json_decode($_COOKIE[$cookie_name], true);
+    ?>
 
-<section class="past-purchases-section">
-    <h2 class="section-title">Your Past Purchases</h2>
+    <section class="category-section">
+        <header class="category-section-header">
+            <h2 class="section-heading">Your Past Purchases</h2>
+        </header>
+        <ul class="category-grid">
+            <?php foreach ($past as $item): ?>
+                <li class="product-card">
+                    <figure class="image-card">
+                        <img src="../assets/images/<?php echo $item['image']; ?>" alt="<?php echo $item['name']; ?>">
+                    </figure>
+                    <div class="product-details">
+                        <div class="name-price">
+                            <h4 class="product-name"><?php echo $item['name']; ?></h4>
+                            <p class="product-price"><?php echo $item['price']; ?> SAR</p>
+                        </div>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
 
-    <div class="products-grid">
+    <?php endif; ?>
 
-    <?php foreach ($past as $item): ?>
-
-<?php
-$query = "SELECT image FROM products WHERE image = '{$item['image']}' LIMIT 1";
-$result = mysqli_query($conn, $query);
-
-if (!$result || mysqli_num_rows($result) == 0) {
-    continue;
-}
-?>
-
-<div class="past-item">
-    <p><?php echo $item['name']; ?> - <?php echo $item['price']; ?> SAR</p>
-</div>
-
-<?php endforeach; ?>
-
-    </div>
-</section>
-
-<?php endif; ?>
-
-<section class="category-section">
+    <section class="category-section">
         <header class="category-section-header">
             <h2 class="section-heading">Featured</h2>
         </header>
@@ -255,8 +239,7 @@ if (!$result || mysqli_num_rows($result) == 0) {
     </section>
 </main>
 
-    <?php include '../components/Footer.php'; ?>
-   
-</body>
+<?php include '../components/Footer.php'; ?>
 
+</body>
 </html>
