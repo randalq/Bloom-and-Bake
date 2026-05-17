@@ -9,7 +9,7 @@ session_start();
 
 include '../data/DbConnection.php';
 
-/* Delete product */
+// Delete product
 
 if (isset($_GET['delete'])) {
 
@@ -32,10 +32,14 @@ if (isset($_GET['delete'])) {
     exit();
 }
 
+// Allow only logged-in admins to access this page
+
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();
 }
+
+// Retrieve all products from the database
 
 $sql = "SELECT * FROM products";
 $result = $conn->query($sql);

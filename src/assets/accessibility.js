@@ -1,21 +1,28 @@
-/**
- * Member: All Group
- */
+/* Member: All Group */
+
+
+// Accessibility settings for controlling text size
 
 const ACCESSIBILITY_FONT_STORAGE_KEY = 'bloom_bake_font_size';
 const ACCESSIBILITY_DEFAULT_SIZE = 16;
 const ACCESSIBILITY_MAX_SIZE = 22;
 const ACCESSIBILITY_STEP = 2;
 
+// Get saved font size from local storage
+
 function getSavedFontSize() {
     const saved = parseInt(localStorage.getItem(ACCESSIBILITY_FONT_STORAGE_KEY), 10);
     return Number.isNaN(saved) ? ACCESSIBILITY_DEFAULT_SIZE : saved;
 }
 
+// Apply font size to the whole website
+
 function applyFontSize(size) {
     document.documentElement.style.fontSize = `${size}px`;
     localStorage.setItem(ACCESSIBILITY_FONT_STORAGE_KEY, size);
 }
+
+// Update button states depending on the current font size
 
 function updateWidgetState(size, increaseButton, resetButton) {
     increaseButton.disabled = size >= ACCESSIBILITY_MAX_SIZE;
@@ -29,6 +36,8 @@ function updateWidgetState(size, increaseButton, resetButton) {
     resetButton.style.color = resetButton.disabled ? '#b8aea0' : '#44423f';
     resetButton.style.cursor = resetButton.disabled ? 'not-allowed' : 'pointer';
 }
+
+// Create reusable buttons for the accessibility widget
 
 function createButton(label, ariaLabel) {
     const button = document.createElement('button');
@@ -73,6 +82,8 @@ function createButton(label, ariaLabel) {
 
     return button;
 }
+
+// Build and display the accessibility widget
 
 function buildAccessibilityWidget() {
     if (document.getElementById('accessibility-widget')) {

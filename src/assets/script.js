@@ -1,6 +1,6 @@
-﻿/**
- * Member: All Group
- */
+﻿/* Member: All Group */
+
+// Handle admin login validation
 
 function loginUser(event) {
     event.preventDefault();
@@ -36,6 +36,8 @@ function loginUser(event) {
         alert("Invalid username or password");
     }
 }
+
+// Show popup messages for wishlist and login actions
 
 function showInfoModal(message) {
     var existing = document.getElementById('wishlist-info-modal-overlay');
@@ -77,6 +79,8 @@ function showInfoModal(message) {
         if (e.target === overlay) overlay.remove();
     });
 }
+
+// Add or remove products from wishlist
 
 async function toggleWishlist(productId, button) {
     if (!productId) {
@@ -124,6 +128,8 @@ async function toggleWishlist(productId, button) {
     }
 }
 
+// Search users inside the users table
+
 function searchUsers() {
     let input = document.getElementById("searchInput");
     if (!input) return;
@@ -137,6 +143,8 @@ function searchUsers() {
         rows[i].style.display = rowText.includes(query) ? "" : "none";
     }
 }
+
+// Search products inside the products table
 
 function searchProducts() {
     let input = document.getElementById("productSearchInput");
@@ -152,6 +160,8 @@ function searchProducts() {
     }
 }
 
+// Filter products based on category
+
 function filterProducts(category) {
     let table = document.getElementById("productsTable");
     if (!table) return;
@@ -164,6 +174,8 @@ function filterProducts(category) {
         rows[i].style.display = category === "all" || productCategory === category ? "" : "none";
     }
 }
+
+// Filter orders based on order status
 
 function filterOrders(status) {
     let table = document.getElementById("ordersTable");
@@ -186,13 +198,19 @@ function filterOrders(status) {
     }
 }
 
+// Open order details popup
+
 function openOrderDetails(id) {
     document.getElementById(id).style.display = "block";
 }
 
+// Close order details popup
+
 function closeOrderDetails(id) {
     document.getElementById(id).style.display = "none";
 }
+
+// Show and hide product help popup
 
 document.querySelectorAll('.product-help-icon').forEach(button => {
     button.addEventListener('mouseenter', () => {
@@ -202,6 +220,8 @@ document.querySelectorAll('.product-help-icon').forEach(button => {
         button.nextElementSibling.style.display = 'none';
     });
 });
+
+// Handle success modal closing actions
 
 document.addEventListener("DOMContentLoaded", function () {
 const successModalOverlay = document.getElementById('success-modal-overlay');
@@ -219,7 +239,9 @@ if (successModalClose && successModalOverlay) {
         });
     }
 });
-    
+ 
+// Validate quantity updates in checkout page
+
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".cart-table form").forEach(function (form) {
         form.addEventListener("submit", function (event) {

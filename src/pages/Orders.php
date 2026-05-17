@@ -7,12 +7,15 @@
 session_start();
 include '../data/DbConnection.php';
 
+// Allow only logged-in admins to access the orders page
+
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();
 }
 
-/* Delete Logic */
+// Delete selected order and its related order items
+
 if (isset($_GET['delete'])) {
     $order_id = intval($_GET['delete']);
     
@@ -27,6 +30,8 @@ if (isset($_GET['delete'])) {
     header("Location: Orders.php");
     exit();
 }
+
+// Retrieve all orders from the database
 
 $sql = "SELECT * FROM orders";
 $result = $conn->query($sql);
@@ -44,6 +49,8 @@ $result = $conn->query($sql);
 <body>
 
 <?php
+// Show success or error messages after deleting orders
+
 if (isset($_SESSION['order_message'])) {
     echo "<script>alert('" . htmlspecialchars($_SESSION['order_message']) . "');</script>";
     unset($_SESSION['order_message']);
@@ -87,6 +94,8 @@ if (isset($_SESSION['order_message'])) {
             <tbody>
 
             <?php
+            // Display all orders inside the table
+
             if ($result && $result->num_rows > 0) {
 
                 while ($row = $result->fetch_assoc()) {
@@ -130,6 +139,7 @@ if (isset($_SESSION['order_message'])) {
                                     <hr>
                     ";
 
+                    // Retrieve order items and notes for each order
                     $items_sql = "SELECT p.product_name, oi.quantity, oi.item_note
                                   FROM order_items oi 
                                   JOIN products p 
@@ -163,7 +173,7 @@ if (isset($_SESSION['order_message'])) {
                         ";
                     }
 
-
+                    // Popup close button and action buttons
                     echo "
                                     <button 
                                         class='logout-button' 

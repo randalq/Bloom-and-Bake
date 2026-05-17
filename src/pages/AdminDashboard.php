@@ -7,10 +7,14 @@
 
 session_start();
 
+// Make sure only logged-in admins can access the dashboard
+
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();
 }
+
+// Get the logged-in admin username from the session
 
 $adminName = $_SESSION['admin_username'];
 ?>
@@ -43,13 +47,15 @@ $adminName = $_SESSION['admin_username'];
                 <p>Bloom &amp; Bake Admin Panel</p>
 
             </div>
-
+            
+            <!-- Logout button for ending the admin session -->
             <div class="dashboard-header-action">
                 <a href="/Bloom-Bake/src/actions/Logout.php" class="customer-logout-btn">Logout</a>
             </div>
 
         </header>
 
+        <!-- Dashboard navigation cards -->
         <section class="dashboard-sections">
 
             <a href="Users.php" class="dashboard-card">

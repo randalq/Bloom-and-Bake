@@ -8,6 +8,8 @@ session_start();
 
 include '../data/DbConnection.php';
 
+// Make sure only logged-in admins can access this page
+
 if (!isset($_SESSION['admin_username'])) {
     header("Location: Login.php");
     exit();
@@ -15,12 +17,16 @@ if (!isset($_SESSION['admin_username'])) {
 
 $admin_username = $_SESSION['admin_username'];
 
+// Get the current admin ID automatically from the database
+
 $admin_sql = "SELECT admin_id FROM admin 
               WHERE username='$admin_username'";
 
 $admin_result = $conn->query($admin_sql);
 $admin = $admin_result->fetch_assoc();
 $admin_id = $admin['admin_id'];
+
+// Prepare default values for the form fields and error messages
 
 $product_id = "";
 $product_name = "";
@@ -39,6 +45,8 @@ $stock_error = "";
 $image_error = "";
 $best_seller_error = "";
 $general_error = "";
+
+// Handle form submission and validate all product inputs
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 

@@ -15,6 +15,7 @@ if (isset($_GET['delete'])) {
 
     $customer_id = intval($_GET['delete']);
 
+    // Remove customer wishlist items
     $conn->query("DELETE FROM wishlists WHERE customer_id = $customer_id");
 
     $conn->query("
@@ -26,6 +27,7 @@ if (isset($_GET['delete'])) {
 
     $conn->query("DELETE FROM cart WHERE customer_id = $customer_id");
 
+    // Retrieve customer orders
     $orders_sql = "SELECT order_id FROM orders WHERE customer_id = $customer_id";
     $orders_result = $conn->query($orders_sql);
 
@@ -35,9 +37,10 @@ if (isset($_GET['delete'])) {
 
             $order_id = $order['order_id'];
 
+            // Delete items linked to each order
             $conn->query("DELETE FROM order_items WHERE order_id = $order_id");
         }
-
+        // Delete customer orders
         $conn->query("DELETE FROM orders WHERE customer_id = $customer_id");
     }
 

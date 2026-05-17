@@ -6,12 +6,14 @@
 session_start();
 include '../data/DbConnection.php';
 
+// Ensure the request comes from the Buy button
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['confirm_purchase'])) {
     header("Location: ../pages/Checkout.php");
     exit();
 }
 
+// Allow only logged-in customers to complete purchases
 
 if (!isset($_SESSION['customer_id'])) {
     echo "
@@ -43,6 +45,7 @@ if (!isset($_SESSION['customer_id'])) {
     exit();
 }
 
+// Prevent checkout if the cart is empty
 
 if (!isset($_SESSION['cart']) || empty($_SESSION['cart'])) {
     $_SESSION['error_message'] = "Your cart is empty.";
@@ -54,11 +57,13 @@ $customer_id = (int)$_SESSION['customer_id'];
 
 $totalPrice = 0;
 
+// Calculate total order price
 
 foreach ($_SESSION['cart'] as $item) {
     $totalPrice += (float)$item['price'] * (int)$item['quantity'];
 }
 
+// Start transaction for safe order processing
 
 $conn->begin_transaction();
 

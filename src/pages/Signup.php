@@ -8,6 +8,8 @@
 session_start();
 include '../data/DbConnection.php';
 
+// Prepare default values for form fields and error messages
+
 $customer_name = "";
 $password = "";
 $customer_phone = "";
@@ -20,6 +22,8 @@ $phone_error = "";
 $email_error = "";
 $address_error = "";
 $general_error = "";
+
+// Handle signup form submission and validate customer inputs
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
