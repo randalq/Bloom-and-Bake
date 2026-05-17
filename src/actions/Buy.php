@@ -53,26 +53,21 @@ if (!isset($_SESSION['cart']) || empty($_SESSION['cart'])) {
 $customer_id = (int)$_SESSION['customer_id'];
 
 $totalPrice = 0;
-$orderNotes = [];
+
 
 foreach ($_SESSION['cart'] as $item) {
     $totalPrice += (float)$item['price'] * (int)$item['quantity'];
-
-    if (!empty($item['note'])) {
-        $orderNotes[] = $item['name'] . ": " . $item['note'];
-    }
 }
 
-$notesText = implode(" | ", $orderNotes);
 
 $conn->begin_transaction();
 
 try {
     
-    $order_sql = "INSERT INTO orders (customer_id, admin_id, total_price, order_date, order_status, notes) 
-              VALUES (?, NULL, ?, NOW(), 'Pending', ?)";
-              $order_stmt = $conn->prepare($order_sql);
-              $order_stmt->bind_param("ids", $customer_id, $totalPrice, $notesText);
+    $order_sql = "INSERT INTO orders (customer_id, admin_id, total_price, order_date, order_status) 
+                  VALUES (?, NULL, ?, NOW(), 'Pending')";
+    $order_stmt = $conn->prepare($order_sql);
+    $order_stmt->bind_param("id", $customer_id, $totalPrice);
     
     if (!$order_stmt->execute()) {
         throw new Exception("Order Creation Failed: " . $order_stmt->error);
@@ -86,7 +81,7 @@ try {
         $quantity = (int)$item['quantity'];
         $unit_price = (float)$item['price'];
         $item_total = $unit_price * $quantity;
-        
+        $item_note = isset($item['note']) ? $item['note'] : "";
 
         
         $stock_sql = "SELECT stock FROM products WHERE product_id = ?";
@@ -102,12 +97,11 @@ try {
 
 
 
-$item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price, item_total) 
-             VALUES (?, ?, ?, ?, ?)";
-
-$item_stmt = $conn->prepare($item_sql);
-$item_stmt->bind_param("iiidd", $order_id, $product_id, $quantity, $unit_price, $item_total);
-
+$item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price, item_total, item_note) 
+                     VALUES (?, ?, ?, ?, ?, ?)";
+        $item_stmt = $conn->prepare($item_sql);
+        $item_stmt->bind_param("iiidds", $order_id, $product_id, $quantity, $unit_price, $item_total, $item_note);
+        
         if (!$item_stmt->execute()) {
             throw new Exception("Failed to save order items: " . $item_stmt->error);
         }
