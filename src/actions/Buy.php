@@ -97,11 +97,12 @@ try {
 
 
 
-$item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price, item_total, item_note) 
-                     VALUES (?, ?, ?, ?, ?, ?)";
-        $item_stmt = $conn->prepare($item_sql);
-        $item_stmt->bind_param("iiidds", $order_id, $product_id, $quantity, $unit_price, $item_total, $item_note);
-        
+$item_sql = "INSERT INTO order_items (order_id, product_id, quantity, unit_price, item_total) 
+             VALUES (?, ?, ?, ?, ?)";
+
+$item_stmt = $conn->prepare($item_sql);
+$item_stmt->bind_param("iiidd", $order_id, $product_id, $quantity, $unit_price, $item_total);
+
         if (!$item_stmt->execute()) {
             throw new Exception("Failed to save order items: " . $item_stmt->error);
         }
