@@ -86,7 +86,7 @@ try {
         $quantity = (int)$item['quantity'];
         $unit_price = (float)$item['price'];
         $item_total = $unit_price * $quantity;
-        $item_note = isset($item['note']) ? $item['note'] : "";
+        
 
         
         $stock_sql = "SELECT stock FROM products WHERE product_id = ?";
